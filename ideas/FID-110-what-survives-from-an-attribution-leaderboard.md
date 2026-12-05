@@ -10,7 +10,7 @@ Application domains: `cross-domain`
 
 Primary need: model-attribution modeling, competition reproduction, held-out data generation, and GPU compute
 
-[Find or create the call discussion](https://github.com/FideAI/fide-research/discussions/categories/research-calls) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-110%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/244) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-110%22+in%3Atitle)
 
 [Program map](../research/model-identity-and-provenance-evidence.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-110) · [Source review](../research/reviews/model-identity-and-provenance-2026.md)
 
