@@ -23,6 +23,10 @@ needs an agreed protocol, consent process, and reviewer before recruitment.
 | Policy, technical writing, or documentary evidence | [FID-105](#fid-105) | One sourced deployment decision record | 1–2 hours |
 | Python, data review, or reproducibility | [FID-106](#fid-106) | One offline result check | 30–60 minutes |
 | Research coordination, technical writing, or mentoring | [FID-107](#fid-107) | One starter task dry-run and a targeted revision | 30–60 minutes |
+| Evaluation engineering or statistics | [FID-108](#fid-108) | One provenance-receipt schema checked on 20 passages | 1–2 hours |
+| ML training or model provenance | [FID-109](#fid-109) | One lineage test plan and a critique of a similarity claim | 1–2 hours |
+| Benchmark design or research methods | [FID-110](#fid-110) | One preregistration of transfer shifts | 1–2 hours |
+| Policy, ethics, education, or ministry leadership | [FID-111](#fid-111) | One public detection policy mapped to a use grid | 1–2 hours |
 
 Check the **Related tasks** link in the call brief. If a task matches, use that
 issue to offer your first output and rough availability. If none matches, use
@@ -482,6 +486,93 @@ produce, and the proposed edit or reason the existing packet suffices. A
 reviewer can check the artifact against its completion criteria. A coordinator
 can estimate the time to keep the revision current. This individual dry-run
 is separate from any comparative study with participants.
+
+## FID-108
+
+[Which Model Served This Answer?](../ideas/FID-108-which-model-served-this-answer.md)
+
+**Start with what an API returns.** Read the abstracts of Model Equality Testing
+and the model-substitution audit, then the call's identity-level table in the
+[program map](model-identity-and-provenance-evidence.md#what-which-model-means).
+[Model Equality Testing](https://arxiv.org/abs/2410.20247) ·
+[Auditing Model Substitution in LLM APIs](https://arxiv.org/abs/2504.04715)
+
+**Draft a provenance receipt and test it on 20 passages.** List the fields a
+receipt should record for one generated passage: request, returned model
+identifier, response ID, provider, timestamp, sampling settings, system prompt,
+and reasoning setting. Generate about 10 short passages from each of two sibling
+versions of an open model you can run locally, or from a hosted API you already
+use. Record which fields each source actually returned and which a third party
+could corroborate.
+
+**Done** means a one-page schema and a table showing, for each passage, which
+fields were returned and whether its label survives a "corroborated provenance
+only" rule. An evaluation engineer can say whether the schema fits their records,
+and a statistician can say what sample sizes the sibling comparison would need.
+
+## FID-109
+
+[Does Stylistic Similarity Establish Model Lineage?](../ideas/FID-109-stylistic-similarity-and-model-lineage.md)
+
+**Start with one public lineage claim.** Read the abstract and method of the
+distillation-quantification preprint, then the homogeneity study as a rival
+explanation.
+[Quantification of LLM Distillation](https://arxiv.org/abs/2501.12619) ·
+[Artificial Hivemind](https://arxiv.org/abs/2510.22954)
+
+**Write a lineage test plan on paper.** Specify five training conditions for a
+small open student: teacher A's outputs at two data shares, teacher B's outputs,
+topic-matched human text, and a third model's outputs that imitate teacher A.
+Name the attribution method, the held-out prompts, and how false attribution
+among independent models will be measured. Then list which rival explanations
+the public claim you read can and cannot rule out.
+
+**Done** means a one-page plan and a short critique. Someone with fine-tuning
+experience can estimate compute for the smallest useful version, and a reviewer
+can check whether the plan separates distillation from convergence. No model
+training is needed for this first artifact.
+
+## FID-110
+
+[What Survives From an Attribution Leaderboard?](../ideas/FID-110-what-survives-from-an-attribution-leaderboard.md)
+
+**Start with the competition's terms.** Read the overview, evaluation, and rules
+of the 2026 competition and one benchmark that reports generator-attribution
+shifts.
+[Name That LLM](https://www.kaggle.com/competitions/name-that-llm/overview) ·
+[M4GT-Bench](https://aclanthology.org/2024.acl-long.218)
+
+**Preregister the shifts before solutions are released.** List each shift to test
+one at a time: new prompt families, system prompts, reasoning on and off,
+temperature, later model versions, and models outside the candidate set. For each,
+state the metric, the expected direction, and the smallest change worth reporting.
+Describe how passages will be scored independently of the rest of a test set, and
+how the new evaluation set will be generated and licensed without reusing
+competition data.
+
+**Done** means a preregistration another contributor could run without asking
+questions, posted before winning solutions are released. A benchmark researcher
+can challenge the shifts, and a competitor can say which inference steps depend on
+the test set's structure.
+
+## FID-111
+
+[When Is It Legitimate to Attribute a Text to a Model?](../ideas/FID-111-legitimate-attribution-of-text-to-models.md)
+
+**Start with the error evidence.** Read the abstracts of the detector-bias study
+and the test of 14 detection tools.
+[GPT detectors are biased against non-native English writers](https://doi.org/10.1016/j.patter.2023.100779) ·
+[Testing of detection tools for AI-generated text](https://doi.org/10.1007/s40979-023-00146-z)
+
+**Map one public policy onto the use grid.** Choose one published policy on AI
+detection or AI disclosure from a school, university, employer, denomination, or
+ministry. Classify each permitted use by who audits, who is audited, whether the
+person consents, and what follows from a positive result. Note where the policy
+discloses error rates, offers recourse, or relies on a single score.
+
+**Done** means a one-page analysis of a public document, with no information about
+individuals. An educator or pastor can say whether the grid matches how decisions
+are made, and an ethicist can test the account of harm under error.
 
 ### Two-source option for FID-045 and FID-107
 

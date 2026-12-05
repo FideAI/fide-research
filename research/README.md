@@ -27,6 +27,8 @@ research/
                          # Faith program map, expert validation, and stewardship
   funding-inspired-call-map.md
                          # External funding priorities that informed selected calls
+  model-identity-and-provenance-evidence.md
+                         # Program map for model identity, lineage, and attribution
   reviews/               # Short annotations for selected sources
 templates/
   source-note.md         # Template for adding a reviewed source note
@@ -167,3 +169,13 @@ human-control questions. The [source review](reviews/mechanisms-of-trustworthy-b
 records relevant prior work and limits. These are collaboration calls, not
 completed studies; retain the distinction between prediction, causal evidence,
 and usefulness to an auditor.
+
+## Model identity and provenance evidence
+
+The [program map](model-identity-and-provenance-evidence.md) connects FID-108
+through FID-111 with existing evidence-sufficiency, delegation, procurement, and
+truthful-communication questions. Source records under the `model-provenance` tag
+cover API auditing, lineage testing, attribution benchmarks, detector harms, and
+watermarking. Keep the distinction between identity levels, between behavioral
+evidence and attestation, and between auditing systems and attributing people's
+writing.

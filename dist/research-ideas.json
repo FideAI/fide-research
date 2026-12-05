@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-24T02:39:06.979Z",
+  "generated_at": "2026-12-05T02:33:53.138Z",
   "source_repo": "https://github.com/FideAI/fide-research",
   "source_branch": "main",
-  "idea_count": 107,
+  "idea_count": 111,
   "taxonomy": {
     "schema_version": 1,
     "research_areas": [
@@ -6007,6 +6007,229 @@
       "public_claim_boundary": "This proposal concerns a bounded study of research tasks. It does not establish a hiring, admissions, compensation, affiliation, or mentorship offer.",
       "source_path": "ideas/FID-107-designing-useful-first-research-contributions.md",
       "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-107-designing-useful-first-research-contributions.md"
+    },
+    {
+      "id": "FID-108",
+      "title": "Which Model Served This Answer?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "governance-readiness",
+        "grounding-truthfulness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "governance-readiness",
+        "grounding-truthfulness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "civil-society-and-nonprofits"
+      ],
+      "primary_need": "statistical hypothesis testing, multi-provider model access, evaluation infrastructure, and inference attestation",
+      "summary": "When an evaluation report, a vendor contract, or a procurement decision depends on which model produced a set of outputs, what evidence lets an independent party confirm or reject that claim, at what level of identity, and with how many samples?",
+      "why_it_matters": "Evaluation results, incident reports, and vendor claims each name a model. The name usually comes from the request, the provider's response metadata, or the operator's account. Few records show independently what ran. Providers update models behind stable names, route requests between versions, and change serving precision, system prompts, or reasoning settings. In a public 2026 attribution competition, participants reported that requests for one model version were being served by its successor, and the host had to confirm which training labels predated the change.",
+      "ways_to_help": [
+        "In 1–2 hours, generate about 50 passages each from two models in different families and two sibling versions from one developer, on held-out prompts with full receipts. Report whether a simple stylometric classifier separates the siblings as well as the families.",
+        "Review the statistical design: sequential testing, error control, and stopping rules.",
+        "Offer expertise in inference attestation or confidential computing."
+      ],
+      "hypothesis": "Passive behavioral evidence aggregated across many responses from one route can confirm or reject a claimed named model with modest samples when the alternative is a different family. It will need many more samples, or fail, when the alternative is a sibling version or the same weights served differently. Active probing will reduce the samples needed but will not be available for many records that matter. Behavioral evidence and attestation will catch different failures: behavior catches careless rerouting that metadata misreports, while attestation is needed against a substitute engineered to evade testing. The null is that returned metadata is as reliable as behavioral testing at the budgets tested.",
+      "proposed_method": [
+        "State the decision and the identity level before testing, for example accepting a vendor's claim that a route serves a named model, or confirming the snapshot an evaluation used.",
+        "Build a labeled reference set with provenance receipts. For each passage, record the request, returned model identifier, response ID, provider, timestamp, sampling settings, system prompt, and reasoning setting. Treat passages whose provenance cannot be corroborated as unlabeled, and report how many labels survive this rule.",
+        "Construct substitution scenarios on routes the investigator controls, with ground truth known by construction: the same model twice, a different family, a sibling version, the same model under a changed system prompt, sampling, or reasoning setting, and, where feasible, open weights served at different precision.",
+        "At equal budgets, compare provider metadata alone, a trained attribution classifier with calibrated likelihood ratios applied passively to existing outputs, distributional two-sample tests, designed probe queries, and the combination. Reuse published auditing methods as baselines rather than rebuilding them. Use sequential tests with prespecified error rates and stopping rules.",
+        "Score false acceptance and false rejection at each identity level, samples to decision, cost, and the share of cases left undecided. Repeat after a provider update to measure how quickly a reference fingerprint decays."
+      ],
+      "needed_controls": [
+        "Group every split by prompt and hold out prompt families, topics, and styles.",
+        "Include benign look-alikes: announced updates, sampling nondeterminism, load-dependent behavior, and caching.",
+        "Fix and disclose sampling settings, and test sensitivity to temperature and system prompts.",
+        "Test only routes and accounts the investigator controls or has permission to test. Follow provider terms and make no attempt to defeat provider security.",
+        "Date every result, record which models can no longer be queried, and archive raw outputs where terms permit."
+      ],
+      "relationship_to_existing_ideas": "FID-102 compares lineage evidence with behavioral retesting for model-update decisions; this call asks the same question about serving. FID-077 and FID-106 concern evidence sufficiency and reproducing claims, and a reproduction must establish which model it reproduced. FID-069 asks which principal is acting in a delegation chain; this asks which model. FID-034 asks what institutions can request from vendors. FID-109 asks what resemblance between models establishes about lineage.",
+      "outputs": [
+        "A map from decisions to the identity level each one needs.",
+        "A provenance-receipt schema for labeling generated text.",
+        "A substitution casebook with known ground truth.",
+        "Samples-to-decision curves by identity level and method, with a public safe subset where provider terms allow."
+      ],
+      "open_questions": [
+        "Can a black-box verifier with a fixed budget succeed against a provider that knows it is being tested?",
+        "What minimal per-response metadata should providers return to make identity claims checkable?",
+        "How quickly does a reference fingerprint decay after a provider update?"
+      ],
+      "public_claim_boundary": "This seed proposes tests of evidence about model identity. It does not claim that any provider has substituted a model, does not rank providers, and does not establish that behavioral tests can verify exact weights or detect a determined adversary.",
+      "source_path": "ideas/FID-108-which-model-served-this-answer.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-108-which-model-served-this-answer.md"
+    },
+    {
+      "id": "FID-109",
+      "title": "Does Stylistic Similarity Establish Model Lineage?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "frontier-capabilities",
+        "governance-readiness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "frontier-capabilities",
+        "governance-readiness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "legal-and-justice",
+        "workplace-and-enterprise"
+      ],
+      "primary_need": "open-weight fine-tuning, controlled distillation experiments, statistical lineage testing, and licensing expertise",
+      "summary": "When one model's outputs resemble another's, what evidence distinguishes training on that model's outputs from shared training data, shared synthetic data from a third model, or convergent post-training? What can each kind of evidence support in a licensing dispute, a safety review, or a public claim?",
+      "why_it_matters": "Attribution classifiers confuse some models across developers. In a public 2026 attribution competition, participants reported a classifier assigning one developer's model to another developer's family. Resemblance of this kind is often cited as evidence that one model was distilled from another. It has rival explanations: overlapping public data, synthetic data drawn from the same teacher, similar post-training objectives, and convergence among frontier models.",
+      "ways_to_help": [
+        "In 1–2 hours, fine-tune a small open model on a few thousand outputs from one public open model and, separately, on a matched human corpus. Test whether an off-the-shelf attribution classifier assigns the first student to its teacher.",
+        "Review licensing and dispute standards for claims of derivation from model outputs.",
+        "Offer compute or open-weight training experience."
+      ],
+      "hypothesis": "Output similarity will reliably detect direct fine-tuning on a teacher's outputs above some share of training data. Without controlled comparisons, it will not distinguish direct distillation from shared upstream synthetic data or similar post-training. Lineage claims based on similarity alone will have high false-attribution rates among independently trained models with convergent training. The null is that stylistic attribution separates these explanations without further evidence.",
+      "proposed_method": [
+        "Train small open-weight students under controlled lineages: fine-tuned on teacher A's outputs at several data shares; on teacher B's outputs; on topic-matched human writing; on a third model's outputs that themselves imitate teacher A; and under independent post-training recipes with similar objectives.",
+        "Apply output-attribution classifiers, distributional tests, and weight-based tests where access allows. Measure how the lineage signal scales with data share and decays with further training, including preference or reinforcement learning stages.",
+        "Describe resemblance among public frontier models only as similarity, never as a lineage finding.",
+        "Optional arm: test whether stylistic distance between models predicts correlated errors on held-out tasks, beyond what capability alone predicts. If similar-sounding models also fail alike, similarity may be a cheap screen for shared blind spots when choosing models to check each other."
+      ],
+      "needed_controls": [
+        "Use only lineages known by construction for any lineage conclusion.",
+        "Match data volume, topic, and length across conditions, and hold out prompts.",
+        "Report false attribution among independently trained models, not only detection of true lineage.",
+        "Follow the licenses and terms of every model used as a teacher."
+      ],
+      "relationship_to_existing_ideas": "FID-108 asks which model served an answer; this call asks what resemblance between models establishes. FID-102 compares lineage evidence with behavioral retesting for model updates. FID-099 studies how training changes dispositions. The optional arm connects to FID-103's question of when AI-assisted review shares blind spots.",
+      "outputs": [
+        "A lineage casebook with ground truth by construction.",
+        "Detection curves by data share and training stage, with false-attribution rates.",
+        "Guidance on what a similarity finding can and cannot support."
+      ],
+      "open_questions": [
+        "Does a lineage signal survive reinforcement learning or later post-training?",
+        "Can a distilled model be made stylistically distinct while keeping the teacher's capabilities? What would that mean for output-based lineage claims?",
+        "What threshold of evidence should a licensing dispute or regulatory determination use?"
+      ],
+      "public_claim_boundary": "This seed makes no claim that any named model was trained on another model's outputs. Findings from small controlled models may not transfer to frontier training, and resemblance between public models is not evidence of lineage under this call.",
+      "source_path": "ideas/FID-109-stylistic-similarity-and-model-lineage.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-109-stylistic-similarity-and-model-lineage.md"
+    },
+    {
+      "id": "FID-110",
+      "title": "What Survives From an Attribution Leaderboard?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "grounding-truthfulness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "grounding-truthfulness"
+      ],
+      "application_domains": [
+        "cross-domain"
+      ],
+      "primary_need": "model-attribution modeling, competition reproduction, held-out data generation, and GPU compute",
+      "summary": "How much of a model-attribution competition's winning performance carries over to the conditions an auditor faces: new prompt styles, system prompts, newer model versions, models outside the candidate set, and decisions about one route's outputs made without the rest of the test set?",
+      "why_it_matters": "Kaggle's Name That LLM competition, open from October 2026 to January 2027, asks participants to attribute passages of 40 to 250 words to one of 18 named models from six developers. Submissions are scored by balanced accuracy on passages written for prompts absent from the training data. More than 8,000 teams have entered, and prize winners must release their code under an open license. Its results will likely be cited as evidence of how well current models can be told apart.",
+      "ways_to_help": [
+        "After the competition, score one released solution with each passage processed independently and compare with its published score. This takes about 1–2 hours once the solution runs.",
+        "Competitors: share ablations or write-ups describing which components mattered.",
+        "Contribute prompt families or system prompts that differ from the competition's."
+      ],
+      "hypothesis": "Winning solutions will lose substantial performance when each passage is scored independently, when prompts come from a different style or carry a system prompt, and when model versions change. They will misattribute passages from models outside the candidate set rather than abstain. Balanced accuracy will overstate the reliability of verification decisions relative to calibrated error rates. The null is that performance transfers within stated uncertainty.",
+      "proposed_method": [
+        "After the competition closes and solutions are released, reproduce top solutions from their published code under their licenses. Do not redistribute competition data. Generate a new, separately licensed evaluation set with provenance receipts (see FID-108).",
+        "Preregister the shifts, metrics, and analysis before running released solutions on the new set.",
+        "Ablate test-set relationships by scoring each passage independently and comparing with the published inference procedure.",
+        "Shift conditions one at a time: new prompt families, system prompts and personas, reasoning on and off, temperature, later versions of the same named models, and models outside the candidate set.",
+        "Report calibration, abstention on unknown models, and route-level samples to decision alongside balanced accuracy."
+      ],
+      "needed_controls": [
+        "Record the exact model identifiers, dates, and settings used for the new set, and note any candidate model that can no longer be queried.",
+        "Separate the effect of each shift; avoid combining shifts that cannot be attributed afterwards.",
+        "Credit competitors, follow solution licenses, and do not rank individuals or question rules compliance.",
+        "Estimate the noise floor from the competition's own public and private split."
+      ],
+      "relationship_to_existing_ideas": "FID-108 supplies the receipts and the verification decision against which transfer is measured. FID-104 asks what a negative capability evaluation can establish; this call asks what a positive leaderboard result establishes. FID-106 concerns independent reproduction of specific claims.",
+      "outputs": [
+        "A transfer report with an ablation table for each shift.",
+        "A shifted evaluation set with provenance receipts, released where provider terms allow.",
+        "Guidance for reporting model-attribution results so they support verification claims."
+      ],
+      "open_questions": [
+        "Which ingredients transfer: data volume, model architecture, or use of test-set structure?",
+        "Should verification-oriented competitions use a metric other than balanced accuracy?",
+        "Could a future competition be designed so the leaderboard measures what an auditor needs?"
+      ],
+      "public_claim_boundary": "This seed does not evaluate any competitor's skill or rules compliance and is not affiliated with Kaggle or the competition host. Findings concern transfer to the stated conditions only, and the call depends on solutions being released after the competition closes.",
+      "source_path": "ideas/FID-110-what-survives-from-an-attribution-leaderboard.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-110-what-survives-from-an-attribution-leaderboard.md"
+    },
+    {
+      "id": "FID-111",
+      "title": "When Is It Legitimate to Attribute a Text to a Model?",
+      "status": "seed",
+      "primary_area": "human-agency-formation",
+      "additional_areas": [
+        "governance-readiness",
+        "faith-religious-life"
+      ],
+      "research_areas": [
+        "human-agency-formation",
+        "governance-readiness",
+        "faith-religious-life"
+      ],
+      "application_domains": [
+        "education-and-youth",
+        "faith-and-religious-life",
+        "workplace-and-enterprise",
+        "legal-and-justice"
+      ],
+      "specific_context": "Schools, churches, and ministries asked to judge whether student work, sermons, letters, or applications were written with AI",
+      "primary_need": "education and employment policy, ethics and moral theology, measurement of error rates across writer populations, and institutional leadership",
+      "summary": "Methods built to audit AI systems can also be applied to text a person presents as their own. Which uses of model attribution are legitimate, what disclosure of error and what recourse should accompany them, and on whom do the harms of false attribution fall?",
+      "why_it_matters": "Detectors of AI-generated text have documented false positives. In one study, seven detectors flagged a majority of essays by non-native English writers as machine-written while classifying native writers' essays almost perfectly. A test of 14 detection tools found none accurate or reliable, and simple obfuscation made them worse. Reports of students and employees accused on the basis of such scores appear mainly in journalism; peer-reviewed evidence on how often accusations occur, and what follows, is thin.",
+      "ways_to_help": [
+        "Share a public institutional policy on AI detection or AI disclosure.",
+        "In 1–2 hours, assemble a small consented set of human-written liturgical or other formulaic texts and test one public detector on it.",
+        "Theologians and ethicists: review the account of false witness and accusation standards."
+      ],
+      "hypothesis": "Attribution tools will show different error rates across writer populations and genres, including second-language writers, formulaic genres such as liturgy and legal templates, and human text edited with AI assistance. Institutions will over-trust a single score. Policies that limit attribution to systems and suppliers, require error disclosure, and provide recourse will reduce wrongful accusations at small cost to legitimate audit uses. The null is that error disclosure and use limits do not change institutional decisions.",
+      "proposed_method": [
+        "Map uses on a grid: who audits (an individual, institution, vendor, or the public), who is audited (an AI system, a supplier, or a person), consent, and consequence. Identify which cells carry high harm under error.",
+        "With consented corpora, measure false attribution on human-written and mixed-authorship text across writer populations and genres, including prayers, liturgy, and other formulaic religious writing.",
+        "With teachers, pastors, and managers as reviewers, test how people interpret attribution scores with and without error disclosure in synthetic cases. Measure wrongful-accusation decisions and requests for further evidence.",
+        "Draft use guidance and compare it with public institutional policies on AI detection."
+      ],
+      "needed_controls": [
+        "Obtain consent and ethics review for any human-written corpus or reviewer study.",
+        "Never attribute an identifiable real person's text in a publication.",
+        "Use synthetic cases for decision studies, with known ground truth.",
+        "Keep normative reasoning separate from empirical findings, and involve the groups most exposed to false attribution in defining harms."
+      ],
+      "relationship_to_existing_ideas": "FID-108 to FID-110 supply the technical evidence about what attribution can and cannot establish. FID-036 treats truth as a common good in Christian AI communication, and FID-015 concerns AI in sermon, liturgy, and teaching generation. FID-084 studies learning and agency in AI-assisted education. FID-034 concerns what institutions should ask of AI vendors.",
+      "outputs": [
+        "A framework classifying uses of model attribution by legitimacy and harm under error.",
+        "An error-rate report across writer populations and genres.",
+        "Disclosure and recourse guidance for schools, churches, and workplaces.",
+        "A set of synthetic decision cases for training reviewers."
+      ],
+      "open_questions": [
+        "Is there any legitimate case for attributing an individual's text to a specific model rather than asking for voluntary disclosure?",
+        "When are honesty norms better served by disclosure practices than by detection?",
+        "How should Christian teaching on truthful witness and accusation inform evidentiary standards in church settings?"
+      ],
+      "public_claim_boundary": "This seed does not endorse detecting the authorship of individual people's writing. It makes no claim that any tool is accurate or biased beyond conditions a study tests, and it is not legal advice.",
+      "source_path": "ideas/FID-111-legitimate-attribution-of-text-to-models.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-111-legitimate-attribution-of-text-to-models.md"
     }
   ]
 }

@@ -37,6 +37,8 @@ tags:
     description: Human review, expert panels, model judges, inter-rater reliability, and adjudication.
   mental-health-adjacent:
     description: Chatbot use near mental health, crisis, dependency, overvalidation, and escalation.
+  model-provenance:
+    description: Evidence about which model produced an output, model substitution behind APIs, lineage and distillation, attribution of generated text, and its limits.
   model-introspection:
     description: Model self-report, internal-state access, semantic invariance, metacognition, and introspection evaluation.
   model-persona:

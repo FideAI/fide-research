@@ -3008,3 +3008,409 @@ sources:
     added_by: fide-ai
     added_at: "2026-11-18"
     last_reviewed_at: "2026-11-18"
+
+  - id: gao-model-equality-testing-2025
+    title: "Model Equality Testing: Which Model Is This API Serving?"
+    authors: ["Irena Gao", "Percy Liang", "Carlos Guestrin"]
+    year: 2025
+    type: paper
+    venue: "ICLR 2025"
+    url: https://arxiv.org/abs/2410.20247
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-108"]
+    summary: >
+      Frames detection of a substituted, quantized, watermarked, or fine-tuned model
+      behind an API as a two-sample test, and reports that several commercial
+      endpoints for an open model served output distributions different from the
+      reference weights.
+    limitations:
+      - Requires a reference model to sample from; results concern the endpoints and dates tested.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: cai-auditing-model-substitution-2025
+    title: "Are You Getting What You Pay For? Auditing Model Substitution in LLM APIs"
+    authors: ["Will Cai", "Tianneng Shi", "Xuandong Zhao", "Dawn Song"]
+    year: 2025
+    type: preprint
+    venue: "NeurIPS 2025 Regulatable ML workshop"
+    url: https://arxiv.org/abs/2504.04715
+    status: to-review
+    relevance: ["model-provenance", "ai-governance"]
+    related_ideas: ["FID-108"]
+    summary: >
+      Tests detectors of model substitution in LLM APIs against quantization,
+      randomized substitution, and benchmark evasion, finds software-only checks
+      unreliable, and argues that hardware attestation offers stronger integrity
+      guarantees.
+    limitations:
+      - Workshop paper; adversarial scenarios are constructed by the authors.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: zhu-rank-based-uniformity-test-2025
+    title: "Auditing Black-Box LLM APIs with a Rank-Based Uniformity Test"
+    authors: ["Xiaoyuan Zhu et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2506.06975
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-108"]
+    summary: >
+      Proposes a query-efficient rank-based test of whether a black-box API behaves
+      like a locally run reference model, designed to resist providers that reroute
+      or mix responses when they detect testing.
+    limitations:
+      - Assumes access to an authentic local reference model.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: pasquini-llmmap-2025
+    title: "LLMmap: Fingerprinting For Large Language Models"
+    authors: ["Dario Pasquini", "Evgenios M. Kornaropoulos", "Giuseppe Ateniese"]
+    year: 2025
+    type: paper
+    venue: "USENIX Security 2025"
+    url: https://arxiv.org/abs/2407.15847
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-108"]
+    summary: >
+      Identifies the model behind an LLM application from a small number of crafted
+      queries, including an open-set variant for models not seen in training.
+    limitations:
+      - Active fingerprinting requires the ability to send designed queries.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: gubri-trap-2024
+    title: "TRAP: Targeted Random Adversarial Prompt Honeypot for Black-Box Identification"
+    authors: ["Martin Gubri", "Dennis Ulmer", "Hwaran Lee", "Sangdoo Yun", "Seong Joon Oh"]
+    year: 2024
+    type: paper
+    venue: "Findings of ACL 2024"
+    url: https://aclanthology.org/2024.findings-acl.683
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-108"]
+    summary: >
+      Uses optimized adversarial prompts that elicit a fixed answer from a reference
+      model to identify that model behind a black-box interface.
+    limitations:
+      - Targets identification of a specific reference model rather than open-ended attribution.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: sun-idiosyncrasies-llms-2025
+    title: "Idiosyncrasies in Large Language Models"
+    authors: ["Mingjie Sun", "Yida Yin", "Zhiqiu Xu", "J. Zico Kolter", "Zhuang Liu"]
+    year: 2025
+    type: paper
+    venue: "ICML 2025"
+    url: https://arxiv.org/abs/2502.12150
+    status: to-review
+    relevance: ["model-provenance", "model-persona"]
+    related_ideas: ["FID-109", "FID-110"]
+    summary: >
+      Shows that a classifier separates outputs from several developers' chat models
+      with high accuracy and that the signal survives rewriting, translation, and
+      summarization.
+    limitations:
+      - Distinguishes a small set of developers' models; sibling versions and serving changes are not the focus.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: zhu-independence-tests-2025
+    title: "Independence Tests for Language Models"
+    authors: ["Sally Zhu", "Ahmed Ahmed", "Rohith Kuditipudi", "Percy Liang"]
+    year: 2025
+    type: paper
+    venue: "ICML 2025"
+    url: https://arxiv.org/abs/2502.12292
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-109"]
+    summary: >
+      Develops tests with exact p-values, using model weights, of whether two
+      language models were trained from independent initializations.
+    limitations:
+      - Requires weight access; tests shared initialization rather than training on another model's outputs.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: nikolic-model-provenance-testing-2025
+    title: "Model Provenance Testing for Large Language Models"
+    authors: ["Ivica Nikolic", "Teodora Baluta", "Prateek Saxena"]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025"
+    url: https://arxiv.org/abs/2502.00706
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-109"]
+    summary: >
+      Proposes a black-box hypothesis test of whether a model was fine-tuned from a
+      given base model and evaluates it across hundreds of models.
+    limitations:
+      - Addresses fine-tuning from a base model, not distillation from another model's outputs.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: shi-knowledge-distillation-detection-2025
+    title: "Knowledge Distillation Detection for Open-weights Models"
+    authors: ["Qin Shi", "Amber Yijia Zheng", "Qifan Song", "Raymond A. Yeh"]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025"
+    url: https://arxiv.org/abs/2510.02302
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-109"]
+    summary: >
+      Detects whether a student model was distilled from a teacher, given the
+      student's weights and access to the teacher.
+    limitations:
+      - Evaluated on image classification and text-to-image models, not language models.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: lee-quantification-llm-distillation-2025
+    title: "Quantification of Large Language Model Distillation"
+    authors: ["Sunbowen Lee et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2501.12619
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-109"]
+    summary: >
+      Estimates distillation among public LLMs from identity-claim contradictions
+      and response similarity.
+    limitations:
+      - Infers lineage from similarity and self-reports, the kind of inference FID-109 proposes to test against known lineages.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: jiang-artificial-hivemind-2025
+    title: "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)"
+    authors: ["Liwei Jiang et al."]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025 Datasets and Benchmarks"
+    url: https://arxiv.org/abs/2510.22954
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-109"]
+    summary: >
+      Finds that language models repeat themselves on open-ended queries and that
+      different models produce strikingly similar outputs.
+    limitations:
+      - Measures homogeneity of open-ended responses; does not establish its causes.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: goel-great-models-think-alike-2025
+    title: "Great Models Think Alike and this Undermines AI Oversight"
+    authors: ["Shashwat Goel et al."]
+    year: 2025
+    type: paper
+    venue: "ICML 2025"
+    url: https://arxiv.org/abs/2502.04313
+    status: to-review
+    relevance: ["model-provenance", "human-calibration"]
+    related_ideas: ["FID-109", "FID-103"]
+    summary: >
+      Reports that models' mistakes become more similar as capability rises and that
+      model judges favor models similar to themselves.
+    limitations:
+      - Similarity is measured on benchmark mistakes, not on writing style.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: wang-m4-2024
+    title: "M4: Multi-generator, Multi-domain, and Multi-lingual Black-Box Machine-Generated Text Detection"
+    authors: ["Yuxia Wang et al."]
+    year: 2024
+    type: paper
+    venue: "EACL 2024"
+    url: https://aclanthology.org/2024.eacl-long.83
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-110"]
+    summary: >
+      Builds a multi-generator, multi-domain, multilingual benchmark and finds that
+      detectors of machine-generated text generalize poorly to unseen domains and
+      generators.
+    limitations:
+      - Focuses mainly on human versus machine detection rather than attribution to a specific model.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: wang-m4gt-bench-2024
+    title: "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection"
+    authors: ["Yuxia Wang et al."]
+    year: 2024
+    type: paper
+    venue: "ACL 2024"
+    url: https://aclanthology.org/2024.acl-long.218
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-110"]
+    summary: >
+      Includes a task identifying which generator wrote a text and reports sharp
+      drops on unseen domains and generators.
+    limitations:
+      - Generators predate the models in the 2026 competition.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: dugan-raid-2024
+    title: "RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors"
+    authors: ["Liam Dugan", "Alyssa Hwang", "Filip Trhlik", "Josh Magnus Ludan", "Andrew Zhu", "Hainiu Xu", "Daphne Ippolito", "Chris Callison-Burch"]
+    year: 2024
+    type: paper
+    venue: "ACL 2024"
+    url: https://aclanthology.org/2024.acl-long.674
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-110"]
+    summary: >
+      Provides a large shared benchmark showing that detectors of machine-generated
+      text are fooled by adversarial attacks, decoding changes, and unseen
+      generators.
+    limitations:
+      - Evaluates detection rather than attribution among models.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: li-mage-2024
+    title: "MAGE: Machine-generated Text Detection in the Wild"
+    authors: ["Yafu Li et al."]
+    year: 2024
+    type: paper
+    venue: "ACL 2024"
+    url: https://aclanthology.org/2024.acl-long.3
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-110"]
+    summary: >
+      Assembles text from many models and domains and finds detection hardest for
+      out-of-domain text and unfamiliar models.
+    limitations:
+      - Reported headline accuracy differs between versions of the paper; check the version cited.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: huang-authorship-attribution-llms-2024
+    title: "Authorship Attribution in the Era of LLMs: Problems, Methodologies, and Challenges"
+    authors: ["Baixiang Huang", "Canyu Chen", "Kai Shu"]
+    year: 2024
+    type: paper
+    venue: "SIGKDD Explorations"
+    url: https://arxiv.org/abs/2408.08946
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-108", "FID-110"]
+    summary: >
+      Surveys authorship attribution in the era of LLMs, including attribution of
+      LLM-generated text, and names generalization and explainability as open
+      challenges.
+    limitations:
+      - A survey; does not report new experiments.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: krishna-paraphrasing-evades-detectors-2023
+    title: "Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense"
+    authors: ["Kalpesh Krishna", "Yixiao Song", "Marzena Karpinska", "John Wieting", "Mohit Iyyer"]
+    year: 2023
+    type: paper
+    venue: "NeurIPS 2023"
+    url: https://arxiv.org/abs/2303.13408
+    status: to-review
+    relevance: ["model-provenance", "benchmark-validity"]
+    related_ideas: ["FID-110", "FID-111"]
+    summary: >
+      Shows that paraphrasing sharply reduces the accuracy of detectors and
+      watermarks for AI-generated text, and proposes retrieval as a defense.
+    limitations:
+      - Evaluates detectors available at the time; retrieval requires provider cooperation.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: liang-gpt-detectors-biased-2023
+    title: "GPT detectors are biased against non-native English writers"
+    authors: ["Weixin Liang", "Mert Yuksekgonul", "Yining Mao", "Eric Wu", "James Zou"]
+    year: 2023
+    type: paper
+    venue: "Patterns"
+    url: https://doi.org/10.1016/j.patter.2023.100779
+    status: to-review
+    relevance: ["model-provenance", "youth-education"]
+    related_ideas: ["FID-111"]
+    summary: >
+      Finds that several GPT detectors misclassified a majority of essays by
+      non-native English writers as machine-generated while classifying native
+      writers' essays almost perfectly.
+    limitations:
+      - Tests detectors and essay sets from 2023.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: weber-wulff-testing-detection-tools-2023
+    title: "Testing of Detection Tools for AI-Generated Text"
+    authors: ["Debora Weber-Wulff", "Alla Anohina-Naumeca", "Sonja Bjelobaba", "Tomáš Foltýnek", "Jean Guerrero-Dib", "Olumide Popoola", "Petr Šigut", "Lorna Waddington"]
+    year: 2023
+    type: paper
+    venue: "International Journal for Educational Integrity"
+    url: https://doi.org/10.1007/s40979-023-00146-z
+    status: to-review
+    relevance: ["model-provenance", "youth-education"]
+    related_ideas: ["FID-111"]
+    summary: >
+      Tests fourteen detection tools for AI-generated text and finds none accurate
+      or reliable, with obfuscation further reducing accuracy.
+    limitations:
+      - Tools and versions tested in 2023.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: kirchenbauer-watermark-llms-2023
+    title: "A Watermark for Large Language Models"
+    authors: ["John Kirchenbauer", "Jonas Geiping", "Yuxin Wen", "Jonathan Katz", "Ian Miers", "Tom Goldstein"]
+    year: 2023
+    type: paper
+    venue: "ICML 2023"
+    url: https://arxiv.org/abs/2301.10226
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-111"]
+    summary: >
+      Proposes a watermark that softly favors a pseudo-random set of tokens during
+      sampling so outputs can be detected statistically without the model.
+    limitations:
+      - Requires the provider to apply the watermark; paraphrasing can weaken it.
+    added_by: fide-ai
+    added_at: "2026-12-04"
+
+  - id: dathathri-synthid-text-2024
+    title: "Scalable watermarking for identifying large language model outputs"
+    authors: ["Sumanth Dathathri et al."]
+    year: 2024
+    type: paper
+    venue: "Nature"
+    url: https://www.nature.com/articles/s41586-024-08025-4
+    status: to-review
+    relevance: ["model-provenance"]
+    related_ideas: ["FID-111"]
+    summary: >
+      Describes SynthID-Text, a sampling-based watermark evaluated on live
+      production responses and deployed in a commercial model.
+    limitations:
+      - Detection depends on the provider's watermark and key; it does not attribute unwatermarked text.
+    added_by: fide-ai
+    added_at: "2026-12-04"
