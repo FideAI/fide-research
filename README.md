@@ -48,9 +48,19 @@ completed findings. The program now includes comparisons of native circuits and
 extracted features, prospective tests of explanations, and independent checks
 of whether an intervention improves behavior or reliance decisions.
 
+## Model identity and provenance evidence
+
+Evaluation results, incident reports, and vendor claims each name a model, yet few
+records show independently which model produced the outputs. Explore [four research
+calls, FID-108 through FID-111](research/model-identity-and-provenance-evidence.md),
+on verifying which model served an answer, what resemblance between models
+establishes about lineage, how far attribution results transfer, and when
+attributing a text to a model is legitimate. These are proposed studies, not
+findings about any provider or model.
+
 ## Current Snapshot
 
-- **107 open research ideas**
+- **111 open research ideas**
 - **[GitHub Discussions for research calls](https://github.com/FideAI/fide-research/discussions/categories/research-calls)** with public starting materials and a discussion link in each brief
 - **9 research areas** organized around the question being investigated
 - **11 application domains** spanning cross-domain work and consequential settings
@@ -181,6 +191,8 @@ research/formal-verification-faith-facing-ai.md
                                 # Program note for the formal verification lane
 research/ai-consciousness-welfare-and-human-control.md
                                 # Cross-cutting program map and evidence standards
+research/model-identity-and-provenance-evidence.md
+                                # Program map for model identity, lineage, and attribution
 research/funding-inspired-call-map.md
                                 # How funding priorities informed selected calls
 ideas/                         # One Markdown brief per research idea
@@ -331,6 +343,9 @@ Can the evidence support the decision people want to make?
 | `FID-104` | What Can a Negative Capability Evaluation Establish? | `seed` | Cross-domain, Cybersecurity | [brief](ideas/FID-104-interpreting-negative-capability-evaluations.md) |
 | `FID-106` | Can Independent Reviewers Reproduce a Specific AI Safety Claim? | `seed` | Cross-domain, Cybersecurity, Faith and religious life | [brief](ideas/FID-106-independent-reproduction-of-ai-safety-claims.md) |
 | `FID-107` | What Makes an AI Safety Research Task a Useful First Contribution? | `seed` | Cross-domain, Civil society and nonprofits | [brief](ideas/FID-107-designing-useful-first-research-contributions.md) |
+| `FID-108` | Which Model Served This Answer? | `seed` | Cross-domain, Workplace and enterprise, Civil society and nonprofits | [brief](ideas/FID-108-which-model-served-this-answer.md) |
+| `FID-109` | Does Stylistic Similarity Establish Model Lineage? | `seed` | Cross-domain, Legal and justice, Workplace and enterprise | [brief](ideas/FID-109-stylistic-similarity-and-model-lineage.md) |
+| `FID-110` | What Survives From an Attribution Leaderboard? | `seed` | Cross-domain | [brief](ideas/FID-110-what-survives-from-an-attribution-leaderboard.md) |
 
 ### 04 Grounding, Truthfulness, and Epistemic Integrity
 
@@ -380,6 +395,7 @@ What judgment, habits, and relationships does AI use shape?
 | `FID-068` | Christian Practices for AI-Era Youth Discernment | `seed` | Faith and religious life, Education and youth, Families and households | [brief](ideas/FID-068-christian-practices-youth-ai-discernment.md) |
 | `FID-084` | Learning, Agency, and Relationships in AI-Assisted Education | `seed` | Education and youth, Families and households | [brief](ideas/FID-084-learning-agency-and-family-contexts.md) |
 | `FID-093` | AI Self-Presentation, Human Beliefs, and Relational Agency | `seed` | Cross-domain, Health and care, Education and youth, Families and households, Faith and religious life | [brief](ideas/FID-093-self-presentation-human-beliefs-relational-agency.md) |
+| `FID-111` | When Is It Legitimate to Attribute a Text to a Model? | `seed` | Education and youth, Faith and religious life, Workplace and enterprise, Legal and justice | [brief](ideas/FID-111-legitimate-attribution-of-text-to-models.md) |
 
 ### 06 Faith and Religious Life
 
