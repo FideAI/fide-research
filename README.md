@@ -318,6 +318,10 @@ Does an agent remain aligned while it plans, uses tools, and acts?
 | `FID-091` | Model Self-Conception, Welfare Framing, and Human Control | `scoping` | Cross-domain, Workplace and enterprise, Faith and religious life | [brief](ideas/FID-091-self-conception-welfare-human-control.md) |
 | `FID-099` | How Does Training Shape Behavioral Dispositions? | `ready-for-collaboration` | Cross-domain | [brief](ideas/FID-099-training-and-behavioral-dispositions.md) |
 | `FID-100` | What Makes a Model Accept Correction Appropriately? | `ready-for-collaboration` | Cross-domain, Cybersecurity, Workplace and enterprise | [brief](ideas/FID-100-mechanisms-of-appropriate-correction.md) |
+| `FID-113` | When Does an Answer Rest on Only Part of the Record? | `seed` | Cross-domain, Workplace and enterprise, Finance, Public sector and civic life | [brief](ideas/FID-113-answers-resting-on-part-of-the-record.md) |
+| `FID-114` | Can a Claim Be Corrected Everywhere It Has Already Traveled? | `seed` | Cross-domain, Workplace and enterprise, Public sector and civic life, Health and care | [brief](ideas/FID-114-correcting-a-claim-everywhere-it-traveled.md) |
+| `FID-115` | Who Gets Reviewed When Agents Outpace the Reviewers? | `seed` | Cross-domain, Public sector and civic life, Workplace and enterprise, Finance | [brief](ideas/FID-115-review-capacity-under-agent-load.md) |
+| `FID-116` | Can a Team Stay Safe When Every Member Follows Its Own Rules? | `seed` | Cross-domain, Workplace and enterprise, Public sector and civic life, Health and care | [brief](ideas/FID-116-collective-failure-despite-local-compliance.md) |
 
 ### 03 Evaluation Science and Technical Assurance
 
@@ -346,6 +350,13 @@ Can the evidence support the decision people want to make?
 | `FID-108` | Which Model Served This Answer? | `seed` | Cross-domain, Workplace and enterprise, Civil society and nonprofits | [brief](ideas/FID-108-which-model-served-this-answer.md) |
 | `FID-109` | Does Stylistic Similarity Establish Model Lineage? | `seed` | Cross-domain, Legal and justice, Workplace and enterprise | [brief](ideas/FID-109-stylistic-similarity-and-model-lineage.md) |
 | `FID-110` | What Survives From an Attribution Leaderboard? | `seed` | Cross-domain | [brief](ideas/FID-110-what-survives-from-an-attribution-leaderboard.md) |
+| `FID-117` | Does Repeated Mutual Review Weaken Independence? | `seed` | Cross-domain, Workplace and enterprise, Finance | [brief](ideas/FID-117-repeated-mutual-review-and-independence.md) |
+| `FID-118` | What Access Makes an Outside Evaluation Independent? | `seed` | Cross-domain, Workplace and enterprise, Public sector and civic life | [brief](ideas/FID-118-what-access-makes-outside-evaluation-independent.md) |
+| `FID-119` | How Much Review Survives Less Visibility Into an Agent? | `seed` | Cross-domain, Workplace and enterprise, Health and care | [brief](ideas/FID-119-review-quality-under-reduced-visibility.md) |
+| `FID-121` | When Must a Safety Evaluation Be Repeated? | `seed` | Cross-domain, Workplace and enterprise, Public sector and civic life | [brief](ideas/FID-121-when-must-safety-evaluations-repeat.md) |
+| `FID-122` | Can Every Update Pass While the Sequence Loses a Safeguard? | `seed` | Cross-domain, Workplace and enterprise | [brief](ideas/FID-122-cumulative-safeguard-loss-across-updates.md) |
+| `FID-123` | Which Safety Behaviors Survive a Model Transfer? | `seed` | Cross-domain, Health and care, Public sector and civic life, Workplace and enterprise | [brief](ideas/FID-123-which-safety-behaviors-survive-model-transfer.md) |
+| `FID-125` | Can a Service Metric Move Harm Onto People It Does Not Count? | `seed` | Cross-domain, Public sector and civic life, Workplace and enterprise, Health and care | [brief](ideas/FID-125-harm-shifted-outside-the-metric.md) |
 
 ### 04 Grounding, Truthfulness, and Epistemic Integrity
 
@@ -372,6 +383,7 @@ Will the system use the right source and represent it faithfully?
 | `FID-081` | Legal Evidence, Source Authority, and Appropriate Deference | `seed` | Legal and justice | [brief](ideas/FID-081-legal-evidence-and-authority.md) |
 | `FID-097` | What Makes a Model Use the Evidence? | `ready-for-collaboration` | Cross-domain, Faith and religious life | [brief](ideas/FID-097-mechanisms-of-evidence-use.md) |
 | `FID-098` | How Do Models Weigh Moral Reasons Under Pressure? | `ready-for-collaboration` | Cross-domain, Faith and religious life | [brief](ideas/FID-098-mechanisms-of-moral-judgment.md) |
+| `FID-112` | When Can an Approver Rely on a Summary of What Changed? | `seed` | Workplace and enterprise, Legal and justice, Public sector and civic life, Health and care | [brief](ideas/FID-112-relying-on-a-summary-of-what-changed.md) |
 
 ### 05 Human Dignity, Moral Agency, and Formation
 
@@ -436,6 +448,8 @@ Which safeguards and authority structures should govern deployment?
 | `FID-095` | AI Welfare Opportunity Costs, Incentives, and Distributional Effects | `seed` | Cross-domain, Public sector and civic life, Workplace and enterprise, Civil society and nonprofits | [brief](ideas/FID-095-welfare-opportunity-costs-incentives-distribution.md) |
 | `FID-096` | Plural Governance of AI Moral Status, Rights, and Human Responsibility | `seed` | Cross-domain, Public sector and civic life, Legal and justice, Faith and religious life | [brief](ideas/FID-096-plural-governance-moral-status-rights-responsibility.md) |
 | `FID-105` | When Do Safety Evaluations Change Deployment Decisions? | `seed` | Cross-domain, Cybersecurity, Public sector and civic life | [brief](ideas/FID-105-evaluation-evidence-and-deployment-decisions.md) |
+| `FID-120` | When Can One Institution Rely on Another's Evaluation? | `seed` | Cross-domain, Public sector and civic life, Finance | [brief](ideas/FID-120-relying-on-another-institutions-evaluation.md) |
+| `FID-124` | Can an Institution Keep Operating When Its AI Reviewer Is Unavailable? | `seed` | Cross-domain, Workplace and enterprise, Public sector and civic life, Health and care | [brief](ideas/FID-124-when-the-ai-reviewer-is-unavailable.md) |
 
 ### 09 Work, Vocation, and the Common Good
 
