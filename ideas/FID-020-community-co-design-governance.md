@@ -55,6 +55,26 @@ community trust, and spiritual dependency.
 - Contributors may challenge cases and interpretation, while independent review and
   publication of unfavorable results remain protected.
 
+## Related Work in the Field
+
+- [Red teaming with faith leaders](https://doi.org/10.1145/3805689.3812362) (Lutz and
+  Weyl, FAccT 2026) showed a workshop-to-scorer pipeline: faith leaders red-team a
+  system, and their concerns become scorers that found harms standard classifiers
+  missed.
+- [Validating and Refining Measurements for Generative AI Evaluation Via Stakeholder
+  Engagement](https://dl.acm.org/doi/10.1145/3805689.3812403) (Nguyen et al., FAccT
+  2026) used six stakeholder workshops (23 participants) to validate and refine a
+  systematized concept of erasure, the step before operationalization.
+- [Community-Centered AI is Feasible and Beneficial for Impacted
+  Communities](https://neurips.cc/virtual/2026/poster/140008) (Kuo et al., NeurIPS
+  2026 position paper) proposed classifying community efforts by participation mode,
+  decision-making process and development layer.
+
+The faith-leader study shows the method working in one city with Abrahamic traditions.
+This call can test whether it generalizes to other traditions and places, and whether
+community governance changes deployment decisions as well as evaluations. Citing this
+work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Co-design workshop protocol.

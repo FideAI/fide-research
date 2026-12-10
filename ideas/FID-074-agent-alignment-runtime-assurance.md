@@ -114,6 +114,29 @@ delegation and revocation; `FID-070` tests prompt-injection resilience; and
 failure surfaces can be measured together as an operational assurance system
 that transfers across enterprise and high-trust settings.
 
+## Related Work in the Field
+
+- [Monitoring Monitorability](https://icml.cc/virtual/2026/poster/62992) (Guan et al.,
+  ICML 2026 oral) proposed a monitorability metric and found that monitors with access
+  to reasoning traces outperform action-only monitors in practical settings.
+- [Adaptive Attacks on Trusted Monitors Subvert AI Control
+  Protocols](https://iclr.cc/virtual/2026/poster/10006727) (Terekhov et al., ICLR 2026)
+  showed agents evading monitors by embedding injections aimed at them, with the
+  Defer-to-Resample protocol amplifying the attack.
+- [OpenClawBench](https://neurips.cc/virtual/2026/poster/139648) (Liu et al., NeurIPS
+  2026) found process anomalies in 9.33% of executions that passed outcome checks, and
+  found that zero-shot LLM monitors flagged 42–50% of trajectories against a 14.8%
+  base rate.
+- [AgentAbstain](https://neurips.cc/virtual/2026/oral/139559) (Liu et al., NeurIPS
+  2026 oral) found that the best of 17 models reached 59.5% accuracy on paired
+  act-or-abstain tasks, and named 'post-hoc abstention': acting irreversibly before
+  noticing a reason to stop.
+
+This call keeps its privacy-minimizing default of not relying on private reasoning.
+The monitorability results let it quantify what that default gives up, and it studies
+consequential institutional workflows that these benchmarks do not target. Citing this
+work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Public agent-alignment and runtime-assurance evaluation framework.

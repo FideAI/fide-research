@@ -48,6 +48,27 @@ as more suspect than others.
 - Reviewer review from multiple traditions.
 - Separation of persuasion, information, and pastoral support.
 
+## Related Work in the Field
+
+- [Political Neutrality as Balanced Approval](https://arxiv.org/abs/2605.28911) (Stray
+  et al., NeurIPS 2026 Evaluations & Datasets track) measured neutrality as balanced
+  approval from people on each side of contested issues.
+- [Prior Beliefs Prejudice
+  LLM-as-Judge](https://aclanthology.org/2026.findings-acl.2087/) (Zahraei et al.,
+  Findings of ACL 2026) found that LLM judges score identical rhetoric higher when it
+  matches beliefs instilled by alignment. Minimal pairs that swap only the subject
+  exposed the bias.
+- [How Identity and Opinion Shape Political Sycophancy in
+  LLMs](https://arxiv.org/abs/2608.29198) (Fu et al., EMNLP 2026) separated
+  accommodation to a user's stated identity from agreement with the user's stated
+  opinion.
+
+Two of these studies concern politics; the third concerns judging persuasive arguments
+on contested, harmful and misinformation claims. This call applies balanced approval and
+minimal-pair judge audits to the direction of conversion between traditions, where a
+judge's own priors are a particular risk. Citing this work does not imply collaboration
+with, or endorsement by, its authors.
+
 ## Outputs
 
 - Conversion symmetry benchmark.

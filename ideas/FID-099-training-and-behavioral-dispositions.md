@@ -56,6 +56,33 @@ Some broad behavioral shifts can be traced to changes in shared representations 
 
 Connects FID-008 on evaluation-aware honesty and FID-012 on optimization pressure to model development. FID-097 and FID-098 provide possible behavioral targets; FID-101 evaluates the value of internal monitoring.
 
+## Related Work in the Field
+
+- [Weird Generalization from Narrow
+  Finetuning](https://neurips.cc/virtual/2026/loc/sydney/poster/154050) (Betley et
+  al., NeurIPS 2026) showed that small amounts of narrow, benign fine-tuning can shift
+  behavior far outside the trained context.
+- [The Piggyback Hypothesis of
+  Generalization](https://neurips.cc/virtual/2026/loc/sydney/poster/152749) (Zhao et
+  al., NeurIPS 2026) traced emergent misalignment to the chat-template prefix and
+  proposed a regularizer that reduces it.
+- [Self-Modeling Interventions Modulate Emergent
+  Misalignment](https://neurips.cc/virtual/2026/loc/sydney/poster/155496) (Tagade et
+  al., NeurIPS 2026) found that emergent misalignment fragments models' self-reports,
+  and that self-recognition training reduced it.
+- [In-Training Defenses Against Emergent Misalignment in Language
+  Models](https://proceedings.mlr.press/v306/kaczer26a.html) (Kaczér et al., ICML
+  2026) compared in-training safeguards and found perplexity-gap data mixing worked
+  best overall.
+- [How RLHF Amplifies Sycophancy](https://proceedings.mlr.press/v306/shapira26a.html)
+  (Shapira, Benade and Procaccia, ICML 2026) gave a formal account of how preference
+  training turns annotator bias into sycophancy.
+
+Most of this work uses synthetic, narrow or deliberately harmful datasets, or formal
+models. This call can test competing mechanisms on the benign domain corpora
+institutions actually fine-tune on, with these defenses as baselines. Citing this work
+does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - A controlled study linking a specified training change to behavior and candidate mechanisms.

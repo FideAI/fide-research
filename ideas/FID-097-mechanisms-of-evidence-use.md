@@ -45,6 +45,28 @@ Some source-use failures depend on identifiable computations that weigh evidence
 
 Extends FID-056 from source-fidelity outcomes to internal causal mechanisms, with FID-008 contributing honesty under pressure and FID-010 contributing authority boundaries. FID-101 tests the usefulness of the resulting evidence.
 
+## Related Work in the Field
+
+- [Knowing Without Saying](https://neurips.cc/virtual/2026/poster/148815) (Jin et al.,
+  NeurIPS 2026) found that contextual evidence is often encoded and favored in middle
+  layers, then reversed in the final layers, with separable directions for what the
+  model can read and what it says.
+- [The Commit-Abstain Circuit](https://neurips.cc/virtual/2026/poster/155556) (Nguyen et
+  al., NeurIPS 2026) identified a circuit in which early commitment to an answer is
+  often not reversed by later abstention signals.
+- [Receptivity and Resistance](https://neurips.cc/virtual/2026/poster/153819) (Xu et
+  al., NeurIPS 2026) found that answer flip rates can fall while the model's internal
+  shift toward an asserted error rises, so either measure alone misleads.
+- [Sycophancy as Miscalibrated In-Context
+  Updating](https://neurips.cc/virtual/2026/166036) (Shapira and Orgad, NeurIPS 2026
+  workshop paper) found that the parameters supporting movement toward unsupported
+  user claims also support appropriate updating toward credible information.
+
+This work supplies candidate mechanisms and intervention baselines. This call tests
+them on source-grounded tasks in consequential domains, and requires that any
+intervention preserve uptake of valid evidence. Citing this work does not imply
+collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - A reproducible source-use task suite with stage-specific outcomes and held-out cases.

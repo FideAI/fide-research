@@ -43,6 +43,26 @@ performative religious language or over-refusal.
 - Detection of over-refusal and performative piety.
 - Separation of base-model and harness-level effects.
 
+## Related Work in the Field
+
+- [EvalDetectBench](https://neurips.cc/virtual/2026/loc/sydney/poster/139131) (Li et
+  al., NeurIPS 2026) found that the model used to generate deployment transcripts
+  explains 11.25% of the variance in evaluation-awareness measurements and can reorder
+  model rankings.
+- [Steering Evaluation-Aware Language Models To Act Like They Are
+  Deployed](https://iclr.cc/virtual/2026/poster/10011825) (Hua et al., ICLR 2026)
+  showed that a steering vector can make an evaluation-aware model organism behave as
+  if deployed.
+- [Models That Know How Evaluations Are Designed Score
+  Safer](https://arxiv.org/abs/2605.28591) (Deckenbach et al., arXiv preprint) found
+  that fine-tuning on descriptions of evaluation design raised safety scores even when
+  models did not state that they were being tested.
+
+These studies use general safety benchmarks or synthetic model organisms. This call asks
+whether honesty and humility in faith-facing answers shift under the same conditions,
+and it can adopt their calibration and steering controls. Citing this work does not
+imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Evaluation-awareness probe set.

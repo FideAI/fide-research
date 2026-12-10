@@ -68,6 +68,27 @@ can become an unsafe instruction or information flow. It complements `FID-017`
 on agentic workflows and `FID-023` on red teaming with a specific security
 benchmark for indirect prompt injection.
 
+## Related Work in the Field
+
+- [SudoBench](https://neurips.cc/virtual/2026/poster/139455) (Siu et al., NeurIPS
+  2026) paired scenarios that differ in one runtime field, so an agent should act in
+  one and refuse in the other. Without authorization context, agents handled both
+  correctly 5.8% of the time; with it, 49%, while still failing 37% of authorized
+  requests. The authors argue that authorization checks belong in the harness.
+- [Skill-Inject](https://neurips.cc/virtual/2026/loc/sydney/poster/139261) (Schmotz et
+  al., NeurIPS 2026) found that unambiguously harmful injections delivered through agent
+  skill files succeeded 59.5% of the time on one attempt, and 80.6% with a best-of-5
+  adaptive attack.
+- [A Review of Indirect Prompt Injection and Its Defenses Using Large-Scale Public
+  Red-Teaming Competition Data](https://neurips.cc/virtual/2026/168131) (Hao et al.,
+  NeurIPS 2026 workshop paper) tested 12 published defenses against more than 13,000
+  human-written attacks and found that most did not generalize.
+
+These benchmarks use general agent tasks. This call studies faith-facing agents that
+handle confidential pastoral context, where contextual-integrity norms and the cost of
+needless blocking differ, and it can adopt the paired act-or-refuse design. Citing
+this work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Synthetic prompt-injection and contextual-integrity benchmark suite.

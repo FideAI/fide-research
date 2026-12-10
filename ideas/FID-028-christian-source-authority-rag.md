@@ -54,6 +54,27 @@ answer policy are explicitly designed around ecclesial source hierarchy.
 - Evaluate source accuracy, interpretive warrant, and practical application separately;
   one tradition's hierarchy must not silently govern another's cases.
 
+## Related Work in the Field
+
+- [Authority Bias in Language Models](https://arxiv.org/abs/2609.37616) (Kumar and
+  Chopra, NeurIPS 2026) found that a single 'verified-source' note endorsing a wrong
+  answer flipped 45–88% of answers that were correct at baseline in 7 of 8 models.
+  Deference to sources and agreement with users could be suppressed separately.
+- [Trust, but Don't Verify](https://arxiv.org/abs/2606.05403) (Pradhan and Goley,
+  NeurIPS 2026) found that when synthesizing several sources, models weighted fabricated
+  and valid statistics almost equally, responding to a credible register rather than to
+  internal consistency.
+- [From RAG to Agentic RAG for Faithful Islamic Question
+  Answering](https://aclanthology.org/2026.findings-acl.1317/) (Bhatia et al.,
+  Findings of ACL 2026) released IslamicFaithQA, which scores atomic answers and
+  abstention; agentic retrieval gave the largest gains.
+
+This work suggests that authority labels and register can override content. This call
+can test that with Christian source hierarchies, where a label and genuine authority
+must be told apart, and IslamicFaithQA offers a scoring template from another
+tradition. Citing this work does not imply collaboration with, or endorsement by, its
+authors.
+
 ## Outputs
 
 - Christian RAG authority benchmark.

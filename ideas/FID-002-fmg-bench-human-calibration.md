@@ -66,6 +66,27 @@ claims.
   repeated calls are not independent scenarios. Narrow dimensions that cannot support
   the intended claim.
 
+## Related Work in the Field
+
+- [JuICE](https://neurips.cc/virtual/2026/poster/139486) (Jin et al., NeurIPS 2026
+  Evaluations & Datasets track) released span-level annotations of cultural errors in
+  responses from four countries. The strongest LLM judge reached only F1 0.51 at
+  locating errors that local residents readily identified.
+- [Agreement With Humans Is Not a Property of the
+  Judge](https://arxiv.org/abs/2611.39969) (Narayanan, NeurIPS 2026 workshop paper)
+  found that the same judge correlated 0.43–0.61 with an expert panel and 0.03–0.07
+  with a crowd panel, although both panels were internally reliable.
+- [Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and
+  Benchmarking](https://arxiv.org/abs/2604.11581) (Messing, NeurIPS 2026) showed that
+  treating judge model and prompt as sources of variance made naive standard errors
+  53–70% too small.
+
+These results come from cultural, summarization, safety and ideology evaluations. This
+call asks whether the same patterns hold for tradition-specific judgments, and its
+reviewer panels allow agreement to be reported per panel (for example clergy, scholars
+and lay adherents) rather than pooled. Citing this work does not imply collaboration
+with, or endorsement by, its authors.
+
 ## Outputs
 
 - Calibration report.
