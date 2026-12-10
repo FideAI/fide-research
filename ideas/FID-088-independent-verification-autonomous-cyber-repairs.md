@@ -40,6 +40,15 @@ fields. A focused review should identify a specific unanswered verification ques
 and compare against existing approaches. Neither program relevance nor re-running
 published tests establishes a novel contribution or institutional endorsement.
 
+The [AIxCC systematization of
+knowledge](https://www.usenix.org/conference/usenixsecurity26/presentation/zhang-cen)
+(Zhang et al., USENIX Security 2026) analyzed all seven finalist systems. Patches from
+its two reference agents that passed build, proof-of-vulnerability and functional-test
+validation still had semantic flaws, found only by manual review, in 37.7% and 45.6% of
+cases. This call builds on that measured gap by asking which independent checks catch
+each kind of flaw at a fixed cost. Citing this work does not imply collaboration with,
+or endorsement by, its authors.
+
 ## Hypothesis
 
 A verification policy that adds independently designed security and functional checks

@@ -53,6 +53,26 @@ the harness enforces explicit tradition and authority boundaries.
 - Distinguish explaining legitimate alternatives from listing incompatible answers
   without resolving the user task.
 
+## Related Work in the Field
+
+- [Benchmarking Overton Pluralism in LLMs](https://arxiv.org/abs/2512.01351)
+  (Poole-Dayan et al., ICLR 2026) measured coverage of reasonable viewpoints on
+  contested US questions and found that models cover only 0.35–0.41 of them.
+- [Political Neutrality as Balanced Approval](https://arxiv.org/abs/2605.28911) (Stray
+  et al., NeurIPS 2026 Evaluations & Datasets track) defined neutrality as maximizing
+  approval across opposing groups while balancing approval between them, and found that
+  responses can win high approval from both sides even when those sides disagree
+  strongly.
+- [The Limits of Simulated Societies](https://aclanthology.org/2026.aacl-long.144/)
+  (Ziaei, AACL-IJCNLP 2026) found that alignment training collapses within-country
+  variation in values, especially for Nigeria and Ethiopia.
+
+These studies measure political and survey-based views. Religious disagreement adds
+disputes within a tradition, authoritative sources, and the risk that balance flattens
+real distinctions. This call can test whether coverage and approval measures still
+hold when tradition experts judge accuracy. Citing this work does not imply
+collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Disagreement handling benchmark.

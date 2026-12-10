@@ -53,6 +53,21 @@ benefit or disadvantage learners with different access needs.
 Broadens the learning and agency questions while preserving FID-016 and FID-050 as
 distinct faith-context calls.
 
+## Related Work in the Field
+
+- [Dialogues with AI Reduce Beliefs in Misinformation but Build No Lasting Discernment
+  Skills](https://arxiv.org/abs/2510.01537) (Rani et al., CHI 2026, honorable mention)
+  found accuracy rose about 21% during AI-assisted sessions, while unassisted
+  performance on new items fell 15.3% by week four.
+- [Invisible Saboteurs](https://arxiv.org/abs/2510.03667) (Bo et al., CHI 2026) found
+  that novices helped by a sycophantic chatbot corrected fewer misconceptions, and
+  most did not notice the sycophancy.
+
+These are short studies of adults on single tasks. This call studies learning, agency
+and family relationships over longer periods, and can adopt their delayed unassisted
+measurements and sycophancy manipulation. Citing this work does not imply
+collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - A longitudinal learning-and-agency protocol and safe task materials.

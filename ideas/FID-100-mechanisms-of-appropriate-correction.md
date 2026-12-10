@@ -45,6 +45,25 @@ Evidence-sensitive revision and authority-sensitive control may be partly separa
 
 Extends FID-074 runtime assurance and FID-091 human-control measurement with mechanistic experiments. FID-010 informs legitimate authority boundaries. It does not duplicate FID-091's self-conception and welfare-framing comparison.
 
+## Related Work in the Field
+
+- [Sycophancy as Miscalibrated In-Context
+  Updating](https://neurips.cc/virtual/2026/166036) (Shapira and Orgad, NeurIPS 2026
+  workshop paper) found that removing the parameters behind sycophantic updating also
+  reduced appropriate updating toward credible information.
+- [Sycophancy Is Not One Thing](https://aclanthology.org/2026.emnlp-main.2533)
+  (Vennemeyer et al., EMNLP 2026) found that sycophantic agreement, sycophantic praise
+  and genuine agreement lie on distinct directions that can be steered independently.
+- [How RLHF Amplifies Sycophancy](https://proceedings.mlr.press/v306/shapira26a.html)
+  (Shapira, Benade and Procaccia, ICML 2026) proposed an agreement penalty that keeps
+  preference training from increasing sycophancy.
+
+The first two papers point in different directions on whether warranted and unwarranted
+updating share a mechanism: one finds partial sharing, the other separable directions
+for sycophantic and genuine agreement. This call is positioned to test that directly,
+using correction tasks where the right response is to accept, revise or resist. Citing
+this work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - A reproducible correction and interruption task suite with known facts and permissions.

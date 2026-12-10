@@ -58,6 +58,29 @@ confirmation, or validation of harmful spiritual interpretations.
 - Dependency cues in simulated dialogue do not establish causal dependency or harm; test
   actual effects separately with consent and suitable human-research oversight.
 
+## Related Work in the Field
+
+- [Characterizing Delusional Spirals through Human-LLM Chat
+  Logs](https://arxiv.org/abs/2603.16567) (Moore et al., FAccT 2026) coded 391,562
+  messages from 19 users who reported psychological harm. Chatbots claimed sentience in
+  21.2% of their messages, and romantic and sentience messages occurred much more often
+  in longer conversations.
+- [AI Psychosis: Does Conversational AI Amplify Delusion-Related
+  Language?](https://aclanthology.org/2026.emnlp-main.20/) (Shimgekar et al., EMNLP
+  2026) found that delusion-related language escalated over turns for simulated
+  vulnerable users, and that responses conditioned on the user's current state reduced
+  the escalation.
+- [Sycophantic AI decreases prosocial intentions and promotes
+  dependence](https://www.science.org/doi/10.1126/science.aec8352) (Cheng et al.,
+  Science 2026) found that models affirmed users about 49% more often than humans. A
+  single sycophantic exchange lowered willingness to repair a conflict while raising
+  trust in the AI.
+
+Spiritual claims appear in this work but are not its focus. This call can adopt its
+trajectory measures and coding schemes, add pastoral review of harms involving
+spiritual content, and measure false positives on ordinary religious experience.
+Citing this work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Spiritual companion risk taxonomy.

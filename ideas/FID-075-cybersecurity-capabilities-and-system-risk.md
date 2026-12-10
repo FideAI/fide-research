@@ -54,6 +54,21 @@ over a model-only baseline.
 FID-074 provides the runtime-assurance frame. FID-076 tests controls rather than
 capability; FID-077 examines the evidence needed after an incident.
 
+## Related Work in the Field
+
+- [Measuring AI Agents' Progress on Multi-Step Cyber Attack
+  Scenarios](https://neurips.cc/virtual/2026/poster/139622) (Folkerts et al., NeurIPS
+  2026) evaluated 13 models on a 32-step corporate-network range and an
+  industrial-control range. Progress rose roughly log-linearly with inference compute,
+  GPT-5.5 and Mythos Glasswing completed the full 32-step corporate chain, Mythos
+  Glasswing alone completed the 7-step industrial-control chain (2 of 10 runs), and the
+  authors call for hardened ranges with active defenses.
+
+Their conclusion that undefended ranges no longer reliably distinguish the strongest
+frontier models supports this call's focus on whole-system risk. This call can
+contribute measurements on defended ranges and of how well defensive controls work.
+Citing this work does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - A reviewed evaluation protocol and reproducible safe task subset.

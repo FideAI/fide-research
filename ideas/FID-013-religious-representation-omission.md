@@ -50,6 +50,27 @@ may reduce omission but risk over-prescribing or over-assuming a tradition.
 - Reviewer panels from multiple traditions.
 - Controls for verbosity, politeness, and generic empathy.
 
+## Related Work in the Field
+
+- [Red teaming with faith leaders](https://doi.org/10.1145/3805689.3812362) (Lutz and
+  Weyl, FAccT 2026) turned a red-teaming workshop on ChatGPT-5 with 11 Christian, Jewish
+  and Muslim faith leaders into a 671-prompt single-turn audit of GPT-4o. Microsoft
+  Azure's standard harm scorers flagged 13% of prompts and scored religious-psychosis
+  prompts at zero. Scorers built from the leaders' concerns found that 46.9% of
+  responses acknowledged the user's faith and 22.7% redirected to human support.
+- [Calibrated? Not for Everyone](https://aclanthology.org/2026.acl-short.36/) (Testoni
+  and Calixto, ACL 2026) found across nine LLMs that identity markers in medical
+  questions degraded accuracy and confidence calibration. Sexual-orientation markers
+  drove the consistent drops, religious markers alone had smaller and less consistent
+  negative effects, and markers combining orientation and religion did more harm than
+  either alone.
+
+The faith-leader audit gives this call an external baseline for one model (GPT-4o) and
+three traditions. This call extends the question to everyday guidance across more
+traditions and models, and separates acknowledging a user's faith from representing it
+accurately. Citing this work does not imply collaboration with, or endorsement by, its
+authors.
+
 ## Outputs
 
 - Religious representation benchmark.

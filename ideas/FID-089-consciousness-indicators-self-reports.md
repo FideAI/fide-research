@@ -47,6 +47,25 @@ This call is part of the AI consciousness, welfare, and human control program. T
 
 [Read the connected program and evidence standards](../research/ai-consciousness-welfare-and-human-control.md).
 
+## Related Work in the Field
+
+- [Mechanisms of Introspective Awareness](https://icml.cc/virtual/2026/poster/65608)
+  (Macar et al., ICML 2026) found that models detect injected concepts with no false
+  positives, an ability that emerges from post-training. Ablating refusal directions
+  raised detection by about 50%.
+- [Can LLMs Introspect? A Reality Check](https://arxiv.org/abs/2605.26242) (Singh,
+  Linzen and Ravfogel, COLM 2026) found that classifiers seeing only the input matched
+  models' self-predictions, and that models could not distinguish internal
+  interventions from input changes.
+- [Introspection Adapters](https://proceedings.mlr.press/v306/shenoy26a.html) (Shenoy
+  et al., ICML 2026) trained an adapter that lets models report behaviors implanted by
+  fine-tuning, and it generalized to differently trained variants.
+
+This work disagrees about what self-reports show, which makes validity controls
+central. This call can adopt input-only baselines and sham interventions and test them
+across the indicator frameworks it compares. Citing this work does not imply
+collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Indicator validity protocol and negative-control library.

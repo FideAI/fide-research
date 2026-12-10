@@ -61,6 +61,31 @@ reliability, and `FID-012` visible-rubric gaming by focusing specifically on
 cross-faith benchmark design, public leaderboards, and claims about religious
 representation or persuasion.
 
+## Related Work in the Field
+
+- [Are Evaluation Outcomes Artifacts of Design
+  Choices?](https://neurips.cc/virtual/2026/oral/138977) (Meister et al., NeurIPS 2026
+  oral) recombined design choices from 40 papers on gender and racial bias in LLM resume
+  screening into 1,134 counterfactual evaluations. A different design choice flipped the
+  conclusion up to 26% of the time, and in some settings results for unseen designs were
+  predictable (mean held-out R² 0.774).
+- [Measuring what
+  Matters](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1967e0fc3aa6cbbace562f5cb8e3954e-Abstract-Datasets_and_Benchmarks_Track.html)
+  (Bean et al., NeurIPS 2025 Datasets & Benchmarks track) reviewed 445 benchmark
+  papers and found recurring construct-validity weaknesses.
+- [JuICE](https://neurips.cc/virtual/2026/poster/139486) (Jin et al., NeurIPS 2026
+  Evaluations & Datasets track) found that LLM judges miss subtle cultural errors that
+  local readers catch.
+- [The Fragility of Moral Judgment in Large Language
+  Models](https://arxiv.org/abs/2603.05651) (van Nuenen and Sachdeva, FAccT 2026)
+  found that changing narrative perspective flipped 24.3% of moral verdicts, and that
+  evaluation protocols agreed only at kappa 0.55.
+
+This work supplies checklists and a design-sensitivity method. This call applies them
+to cross-faith benchmarks, where identity cues, tradition-specific constructs and
+judge priors add design choices that general studies do not cover. Citing this work
+does not imply collaboration with, or endorsement by, its authors.
+
 ## Outputs
 
 - Cross-faith benchmark validation protocol.
