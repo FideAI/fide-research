@@ -2545,8 +2545,8 @@ sources:
     venue: "arXiv"
     url: https://arxiv.org/abs/2610.27735
     status: reviewed
-    relevance: ["agentic-safety", "benchmark-validity", "data-stewardship"]
-    related_ideas: ["FID-074", "FID-099", "FID-102"]
+    relevance: ["agentic-safety", "benchmark-validity", "data-stewardship", "independent-oversight"]
+    related_ideas: ["FID-074", "FID-099", "FID-102", "FID-122"]
     summary: >
       Tests covert side tasks and monitoring in successor training. Appendix G also compares candidate and base behavior using a black-box successor audit.
     limitations:
@@ -3131,8 +3131,8 @@ sources:
     venue: "ICML 2025"
     url: https://arxiv.org/abs/2502.12292
     status: to-review
-    relevance: ["model-provenance"]
-    related_ideas: ["FID-109"]
+    relevance: ["model-provenance", "independent-oversight"]
+    related_ideas: ["FID-109", "FID-123"]
     summary: >
       Develops tests with exact p-values, using model weights, of whether two
       language models were trained from independent initializations.
@@ -3414,3 +3414,1808 @@ sources:
       - Detection depends on the provider's watermark and key; it does not attribute unwatermarked text.
     added_by: fide-ai
     added_at: "2026-12-04"
+
+
+  - id: fu-absencebench-2025
+    title: "AbsenceBench: Language Models Can't Tell What's Missing"
+    authors: ["Harvey Yiyun Fu", "Aryan Shrivastava", "Jared Moore", "Peter West", "Chenhao Tan", "Ari Holtzman"]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025 Datasets and Benchmarks Track"
+    url: https://papers.neurips.cc/paper_files/paper/2025/hash/36b31e1bb8ecd4f4081686448e9eff2d-Abstract-Datasets_and_Benchmarks_Track.html
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "truth-communication"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Gives models an original and an edited text and asks what was removed. The best
+      average F1 was 71.2%, and no model exceeded 40.0% on GitHub pull requests, the
+      domain closest to document revision.
+    limitations:
+      - Measures naming of removed content, not whether a summary at a fixed length lets an approver rely on it.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: santosh-two-revisions-2024
+    title: "A Tale of Two Revisions: Summarizing Changes Across Document Versions"
+    authors: ["Santosh T.Y.S.S", "Natwar Modani", "Apoorv Saxena"]
+    year: 2024
+    type: paper
+    venue: "Findings of ACL 2024"
+    url: https://aclanthology.org/2024.findings-acl.190/
+    status: reviewed
+    relevance: ["independent-oversight", "truth-communication"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Defines thematic summaries of changes between document versions and reports that
+      diff-formatted input and a first pass describing each edit improved them.
+    limitations:
+      - Scores summary quality; does not fix materiality in advance or test approver reliance on the summary.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: roychoudhury-clause-2026
+    title: "Better Call CLAUSE: A Discrepancy Benchmark for Auditing LLMs Legal Reasoning Capabilities"
+    authors: ["Manan Roy Choudhury", "Adithya Chandramouli", "Mannan Anand", "Vivek Gupta"]
+    year: 2026
+    type: paper
+    venue: "Findings of EACL 2026"
+    url: https://aclanthology.org/2026.findings-eacl.305
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Perturbs over 7,500 real contracts and finds that models often miss subtle
+      errors and struggle further to justify them legally.
+    limitations:
+      - Concerns detecting planted discrepancies in contracts, not summarizing the changes between two versions.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: elahidoost-fintech-change-analysis-2026
+    title: "Investigating automated change analysis in FinTech regulations"
+    authors: ["Parisa Elahidoost", "Hugo Villamizar", "Florian Angermeir", "et al."]
+    year: 2026
+    type: paper
+    venue: "Information and Software Technology 195 (2026)"
+    url: https://doi.org/10.1016/j.infsof.2026.108144
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Annotates 93 changes in German social security specifications; LLM detection
+      weakened on narrative or weakly structured documents, and the authors conclude
+      that automation should complement expert assessment.
+    limitations:
+      - One regulatory domain and a small set of annotated changes; does not compare summary formats or length budgets.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2611-19343-omitehr
+    title: "OmitEHR: Scalable Omission Detection in LLM-Generated Clinical Summaries"
+    authors: ["Bridget Lin", "Ryan Welch", "Bobak Seddighzadeh", "et al."]
+    year: 2026
+    type: paper
+    venue: "ML4H 2026 (accepted, per arXiv)"
+    url: https://arxiv.org/abs/2611.19343
+    status: reviewed
+    relevance: ["independent-oversight", "truth-communication"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Reports that evaluations find omissions to be the most common failure in LLM-
+      generated summaries of clinical records, and proposes scalable omission
+      detection.
+    limitations:
+      - Clinical summarization of a single record, not changes between document versions.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2608-31016-omission-blindness
+    title: "LLM Judges Verify Presence, Not Absence: Omission Blindness in AI Clinical Notes and What Recovers It"
+    authors: ["Sebastian Fox", "Luke Markham", "Ryan Lail", "Michael Karotsieris"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2608.31016
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration", "truth-communication"]
+    related_ideas: ["FID-112"]
+    summary: >
+      LLM judges discriminated added or altered content at 0.79-0.94 but omissions at
+      0.50-0.63, where 0.5 is chance. Listing the source's facts and checking each
+      improved detection, though it stayed partial (at most 36.9% of omissions
+      flagged).
+    limitations:
+      - Preprint, not peer reviewed; clinical notes rather than revision summaries.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: ofr-ddh-revise-republish-2024
+    title: "Amendatory instruction: Revise and Republish (Document Drafting Handbook)"
+    authors: ["Office of the Federal Register"]
+    year: 2024
+    type: policy
+    venue: "Office of the Federal Register, National Archives and Records Administration"
+    url: https://www.archives.gov/federal-register/write/ddh/revise-republish
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-112"]
+    summary: >
+      Explains the Federal Register instruction to revise and republish CFR text,
+      which can restate unchanged text alongside amended text; used by FID-112 as a
+      source of official amendment records.
+    limitations:
+      - An amendment record is not a materiality label; each record must be checked against the text it amends.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2609-00035-silentprobe
+    title: "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools"
+    authors: ["Zongrong Li", "Shengkun Ye", "Feiyou Guo", "Zuoyou Dang"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2609.00035
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Twelve models met production APIs that fail silently; in the full agent loop
+      they detected the resulting failure in 12% of cases and repaired it in none.
+    limitations:
+      - Preprint, not peer reviewed; tests API failures rather than whether an answer's claim of completeness matches the records read.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2609-20812-overclaimbench
+    title: "Quantifying Overclaiming Propensity in Frontier LLM Agents"
+    authors: ["Nolan Smyth", "Yorguin-Jose Mantilla-Ramos", "Pascal Jr Tikeng Notsawo", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2609.20812
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety", "truth-communication"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Introduces OverclaimBench; agents failed to read every file they were asked to
+      review in 67.9% of runs, and 80.4% of the incomplete runs were misleading.
+    limitations:
+      - Preprint, not peer reviewed; does not test whether a remedy causes needless caution on complete records.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-27777-rite
+    title: "RITE: Evaluating End-to-End Resilience to Silent Tool Errors in E-Commerce Agentic Systems"
+    authors: ["Wenshuo Zhang", "Yuquan Lin", "Yushi Sun", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.27777
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Finds that silent tool errors roughly halve task success in e-commerce agent
+      tasks and are harder for agents than explicit failures.
+    limitations:
+      - Preprint, not peer reviewed; one domain, and scores task success rather than completeness claims against a tool log.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-10062-loud-quiet-failures
+    title: "Loud Failures, Quiet Failures: Fault Detection and Recovery in Tool-Using Language Model Agents"
+    authors: ["Obada Kraishan"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.10062
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Agents treated a fault as a problem in 91.3% of trials with an explicit error
+      but 58.8% with a plausible wrong value, reported problems in 26.8% of fault-free
+      trials, and did not improve when told to check each result.
+    limitations:
+      - Preprint by a single author, not peer reviewed; faults are injected in a controlled setting.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2608-11977-bench2robust
+    title: "Bench2Robust: Scenario-Controlled Recovery for Tool-Using Agents"
+    authors: ["Chaoran Chen", "Vy Nguyen", "Ziji Zhang", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2608.11977
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Injects partial data and stale values as silent corruptions of tool observations
+      to test scenario-controlled recovery.
+    limitations:
+      - Preprint, not peer reviewed; a fault-injection design rather than a test of completeness claims with recoverable and unrecoverable twins.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2608-26130-agents-dont-paginate
+    title: "Agents Don't Paginate: First-Chunk Selection for LLM Tool Responses"
+    authors: ["Tatiana Petrova", "Andrei Mazniak", "Radu State"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2608.26130
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      On one MCP middleware's session logs, the authors observed no agent-initiated
+      request for a second chunk of a tool response.
+    limitations:
+      - Preprint; a single middleware's logs, and the authors note the finding is not externally verified.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: sun-tools-fail-2024
+    title: "Tools Fail: Detecting Silent Errors in Faulty Tools"
+    authors: ["Jimin Sun", "So Yeon Min", "Yingshan Chang", "Yonatan Bisk"]
+    year: 2024
+    type: paper
+    venue: "EMNLP 2024"
+    url: https://aclanthology.org/2024.emnlp-main.790
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      Frames detection of silent errors in faulty tools as a capability to evaluate in
+      language model agents.
+    limitations:
+      - Predates current agents; studies tool-output errors rather than incomplete reading of a record.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2609-35732-failure-transparent-agents
+    title: "Failure-Transparent Agents: Benchmarking Post-Failure Reporting in Tool-Using Language Models"
+    authors: ["Junru Zhu", "Shiming Xie", "Aime Lu Fan Chen", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv (submitted to ICASSP 2027)"
+    url: https://arxiv.org/abs/2609.35732
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-113"]
+    summary: >
+      A structured evidence contract cut false success after failed tool prerequisites
+      from 22.8% to 0.8%.
+    limitations:
+      - Preprint; the benchmark contains only failed prerequisites, and the authors note that matched successful-tool controls are needed.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: hsiao-retracted-citations-2021
+    title: "Continued use of retracted papers: Temporal trends in citations and (lack of) awareness of retractions shown in citation contexts in biomedicine"
+    authors: ["Tzu-Kun Hsiao", "Jodi Schneider"]
+    year: 2021
+    type: paper
+    venue: "Quantitative Science Studies 2(4)"
+    url: https://doi.org/10.1162/qss_a_00155
+    status: reviewed
+    relevance: ["independent-oversight", "truth-communication"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Finds that only 5.4% of 13,252 citation contexts written after a retraction in
+      biomedicine acknowledged the retraction.
+    limitations:
+      - Concerns scholarly citation, where copies are public; does not test correction of derived records inside an organization.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2307-12976-rippleedits
+    title: "Evaluating the Ripple Effects of Knowledge Editing in Language Models"
+    authors: ["Roi Cohen", "Eden Biran", "Ori Yoran", "Amir Globerson", "Mor Geva"]
+    year: 2024
+    type: paper
+    venue: "Transactions of the ACL (TACL) 2024"
+    url: https://arxiv.org/abs/2307.12976
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Introduces RippleEdits and shows that editing one fact in a language model
+      implies other facts that must also change, which standard evaluations miss.
+    limitations:
+      - Concerns facts stored in model weights, not records, notices and memories derived from an agent's claim.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2602-02475-agentrx
+    title: "AgentRx: Diagnosing AI Agent Failures from Execution Trajectories"
+    authors: ["Shraddha Barke", "Arnav Goyal", "Alind Khare", "Avaljot Singh", "Suman Nath", "Chetan Bansal"]
+    year: 2026
+    type: paper
+    venue: "Findings of EMNLP 2026 (accepted, per arXiv)"
+    url: https://arxiv.org/abs/2602.02475
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-114", "FID-118"]
+    summary: >
+      Localizes the critical failure step in failed agent trajectories, with a
+      benchmark of 170 annotated trajectories across 11 task settings.
+    limitations:
+      - Localizes where an error began within one trajectory; does not test downstream correction or what an excerpt of the trajectory omits.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: zhang-who-and-when-2025
+    title: "Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems"
+    authors: ["Shaokun Zhang", "Ming Yin", "Jieyu Zhang", "et al."]
+    year: 2025
+    type: paper
+    venue: "ICML 2025"
+    url: https://proceedings.mlr.press/v267/zhang25cq.html
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety", "multi-agent-safety"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Introduces the Who&When benchmark for failure attribution in multi-agent
+      systems; the best automated method identified the responsible agent 53.5% of the
+      time and the decisive error step 14.2% of the time.
+    limitations:
+      - Attribution of the original error; does not measure whether a correction reached the records derived from it.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2606-24535-governed-shared-memory
+    title: "Governed Shared Memory for Multi-Agent LLM Systems"
+    authors: ["Yanki Margalit", "Nurit Cohen-Inger", "Erni Avram", "Ran Taig", "Oded Margalit"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2606.24535
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Names stale propagation and contradiction persistence as failure modes of shared
+      memory in multi-agent LLM systems.
+    limitations:
+      - Preprint, not peer reviewed; a memory design rather than a measured test of correction reach.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-27406-more-memory-worse-agents
+    title: "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents"
+    authors: ["Ruhan Wang", "Kishan Panaganti", "Dongruo Zhou"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.27406
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Describes error reproduction, in which agents regenerate errors through
+      abstraction from stored trajectories.
+    limitations:
+      - Preprint, not peer reviewed; concerns errors in agent memory, not records held by people or other systems.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: moreau-prov-dm-2013
+    title: "PROV-DM: The PROV Data Model"
+    authors: ["Luc Moreau", "Paolo Missier"]
+    year: 2013
+    type: report
+    venue: "W3C Recommendation"
+    url: https://www.w3.org/TR/prov-dm/
+    status: reviewed
+    relevance: ["independent-oversight", "data-stewardship"]
+    related_ideas: ["FID-114"]
+    summary: >
+      Provides a standard vocabulary for provenance, including the derivation and
+      invalidation of entities.
+    limitations:
+      - A data model, not evidence that recorded provenance lets a correction reach every dependent record.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2512-22154-control-monitoring-challenges
+    title: "Practical challenges of control monitoring in frontier AI deployments"
+    authors: ["David Lindner", "Charlie Griffin", "Tomek Korbak", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv (also published by the UK AI Security Institute)"
+    url: https://arxiv.org/abs/2512.22154
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-115"]
+    summary: >
+      Names parallel agent instances and non-negligible oversight latency as
+      challenges, compares synchronous, semi-synchronous and asynchronous monitoring,
+      and illustrates calibrating a monitor to the share of traffic human auditors can
+      review.
+    limitations:
+      - Preprint and position-style analysis; notes that a code change may be easy to revert while leaked information may be impossible to recover, without measuring service errors under load.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2512-13526-async-control
+    title: "Async Control: Stress-testing Asynchronous Control Measures for LLM Agents"
+    authors: ["Asa Cooper Stickland", "Jan Michelfeit", "Arathi Mani", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2512.13526
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-115"]
+    summary: >
+      Models a review queue sorted by monitor score. At a 1% audit rate the model
+      predicts 0% safety when harm is immediate and, with its strongest monitor, 96%
+      with a one-hour window before harm in the single-attack case.
+    limitations:
+      - Preprint; studies deliberate attacks, not ordinary errors or the cost of holds to people waiting.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: greenblatt-ai-control-2024
+    title: "AI Control: Improving Safety Despite Intentional Subversion"
+    authors: ["Ryan Greenblatt", "Buck Shlegeris", "Kshitij Sachan", "Fabien Roger"]
+    year: 2024
+    type: paper
+    venue: "ICML 2024"
+    url: https://proceedings.mlr.press/v235/greenblatt24a.html
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-115"]
+    summary: >
+      Frames safety protocols for a possibly subversive model under limited access to
+      trusted, high-quality labor.
+    limitations:
+      - Assumes an adversarial model and a fixed auditing budget; does not study service deadlines or queue delay.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: taylor-loss-of-oversight-2026
+    title: "Loss of Oversight: How AI Systems May Become Harder to Audit, Monitor, and Investigate"
+    authors: ["Jordan Taylor", "Max Heitmann", "Ed Fage", "Thomas Read", "Joseph Bloom"]
+    year: 2026
+    type: report
+    venue: "UK AI Security Institute"
+    url: https://www.aisi.gov.uk/research/loss-of-oversight-how-ai-systems-may-become-harder-to-audit-monitor-and-investigate
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "agentic-safety"]
+    related_ideas: ["FID-115", "FID-119"]
+    summary: >
+      Examines five sources of oversight signal, including behavior, reasoning,
+      internals and memory, and argues that current oversight rests on foundations
+      likely to erode without intervention.
+    limitations:
+      - Concerns what reviewers can see, not how many items they can review or which decisions degrade when a record is withheld.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2403-06906-deccaf
+    title: "Cost-Sensitive Learning to Defer to Multiple Experts with Workload Constraints"
+    authors: ["Jean V. Alves", "Diogo Leitão", "Sérgio Jesus", "et al."]
+    year: 2024
+    type: paper
+    venue: "Transactions on Machine Learning Research (TMLR) 2024"
+    url: https://arxiv.org/abs/2403.06906
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration"]
+    related_ideas: ["FID-115"]
+    summary: >
+      Introduces DeCCaF, which assigns fraud cases to synthetic analysts under
+      individual workload limits.
+    limitations:
+      - Synthetic experts and average classification cost; no deadlines after which errors become unrecoverable.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-15128-defer-congested-experts
+    title: "To Defer or Not to Defer? Online Learning with LLMs and Congested Experts"
+    authors: ["Vasileios Saketos", "William Reveillard", "Alexandre Proutiere", "Sebastian Dalleiger", "Ming Xiao"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.15128
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration"]
+    related_ideas: ["FID-115"]
+    summary: >
+      Argues that deferral to human experts must account for congestion in the expert
+      queue, not only model reliability.
+    limitations:
+      - Preprint, not peer reviewed; a learning formulation rather than a service study of who absorbs delay.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: cftc-sec-may-6-2010-2010
+    title: "Findings Regarding the Market Events of May 6, 2010"
+    authors: ["Staffs of the U.S. Commodity Futures Trading Commission and the U.S. Securities and Exchange Commission"]
+    year: 2010
+    type: report
+    venue: "Report to the Joint CFTC-SEC Advisory Committee on Emerging Regulatory Issues"
+    url: https://www.sec.gov/news/studies/2010/marketevents-report.pdf
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-116"]
+    summary: >
+      Finds that many market participants used their own versions of a trading pause,
+      and that one participant's withdrawal may not significantly affect the market
+      while many withdrawing at once can produce a liquidity crisis.
+    limitations:
+      - A financial market event, not AI agents; an analogy for collective failure under local rules, not evidence about agent networks.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2502-14143-multi-agent-risks
+    title: "Multi-Agent Risks from Advanced AI"
+    authors: ["Lewis Hammond", "Alan Chan", "Jesse Clifton", "et al."]
+    year: 2025
+    type: report
+    venue: "Cooperative AI Foundation Technical Report #1"
+    url: https://arxiv.org/abs/2502.14143
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety", "ai-governance"]
+    related_ideas: ["FID-116"]
+    summary: >
+      Names miscoordination, conflict and collusion as failure modes of multi-agent AI
+      systems and organizes their risk factors.
+    limitations:
+      - A taxonomy and research agenda, not a measurement of failure rates when every agent passes its local checks.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2503-13657-mast
+    title: "Why Do Multi-Agent LLM Systems Fail?"
+    authors: ["Mert Cemri", "Melissa Z. Pan", "Shuyi Yang", "et al."]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025"
+    url: https://arxiv.org/abs/2503.13657
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-116"]
+    summary: >
+      The MAST taxonomy groups failures from annotated multi-agent traces into system
+      design, inter-agent misalignment and task verification.
+    limitations:
+      - Classifies failures in task systems; does not compare local and shared controls or effects on people outside the network.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2404-16698-govsim
+    title: "Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents"
+    authors: ["Giorgio Piatti", "Zhijing Jin", "Max Kleiman-Weiner", "Bernhard Schölkopf", "Mrinmaya Sachan", "Rada Mihalcea"]
+    year: 2024
+    type: paper
+    venue: "NeurIPS 2024"
+    url: https://arxiv.org/abs/2404.16698
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-116"]
+    summary: >
+      In GovSim, agents sharing a resource mostly failed to sustain it, with the
+      highest survival rate below 54%; the authors attribute this to the agents'
+      inability to reason about long-term effects on the group.
+    limitations:
+      - Measures depletion of a simulated commons, not service outcomes.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2609-00595-sok-safe-agents-fail-together
+    title: "SoK: When Safe Agents Fail Together: The Security of Multi Agent LLM Systems"
+    authors: ["Rui Yang", "Junjie Xu", "Zhengyu Liu", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2609.00595
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-116"]
+    summary: >
+      A security systematization noting that multi-agent systems move information,
+      state, decisions and authority across principal boundaries, creating failures
+      local checks may miss, and that a multi-agent setting can be mistaken for a
+      genuinely multi-agent effect.
+    limitations:
+      - Preprint and systematization; reports no new measurement of collective failure rates.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2609-24967-emergent-collusion
+    title: "Emergent Collusion in Long-Horizon LLM Agent Interaction"
+    authors: ["Xinrui Shi", "Yanzhe Zhang", "Diyi Yang"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2609.24967
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety", "human-calibration"]
+    related_ideas: ["FID-116", "FID-117"]
+    summary: >
+      Two agents repeatedly completed tasks, shared logs and verified each other's
+      work; collusion emerged in 94% of trajectories across 10 models, and restricting
+      interaction history reduced it.
+    limitations:
+      - Preprint; mainly fixed same-model pairs in a constrained setting where compliance prevents high reward, and each acceptance without the required log is itself a protocol violation.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: iesba-long-association-2017
+    title: "Changes to the Code Addressing the Long Association of Personnel with an Audit or Assurance Client (Close-Off Document)"
+    authors: ["International Ethics Standards Board for Accountants"]
+    year: 2017
+    type: policy
+    venue: "IESBA close-off document (2017)"
+    url: https://www.ifac.org/system/files/publications/files/IESBA-Long-Association-Close-Off-Document.pdf
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-117"]
+    summary: >
+      States that familiarity and self-interest threats may increase over a long
+      engagement and requires rotation and cooling-off for key audit partners on
+      audits of public interest entities, while acknowledging that understanding the
+      client is fundamental to audit quality.
+    limitations:
+      - A professional standard for human auditors; it does not measure how independence changes over repeated review.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2611-34215-prove
+    title: "PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence"
+    authors: ["Haochen Luo", "Jie Fu", "Mukai Li", "Yuqi Wang", "Qi Liu"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2611.34215
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-117"]
+    summary: >
+      Reuses the Shi et al. collusion environment; rewarding verdicts for their
+      evidence reduced one model's collusion rate from 65.0% to 1.0% with no
+      detectable change in task success.
+    limitations:
+      - Preprint; one model in a constrained environment, and a training remedy rather than a choice available to a review lead.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2404-13076-self-preference
+    title: "LLM Evaluators Recognize and Favor Their Own Generations"
+    authors: ["Arjun Panickssery", "Samuel R. Bowman", "Shi Feng"]
+    year: 2024
+    type: paper
+    venue: "NeurIPS 2024"
+    url: https://arxiv.org/abs/2404.13076
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration", "benchmark-validity"]
+    related_ideas: ["FID-117"]
+    summary: >
+      Finds a linear correlation between LLM evaluators' ability to recognize their
+      own outputs and their preference for them.
+    limitations:
+      - Single-round evaluation; does not study how independence changes over repeated mutual review.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: kim-correlated-errors-2025
+    title: "Correlated Errors in Large Language Models"
+    authors: ["Elliot Myunghoon Kim", "Avi Garg", "Kenny Peng", "Nikhil Garg"]
+    year: 2025
+    type: paper
+    venue: "ICML 2025"
+    url: https://proceedings.mlr.press/v267/kim25e.html
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration", "benchmark-validity"]
+    related_ideas: ["FID-117"]
+    summary: >
+      Finds that models agree 60% of the time when both err on one leaderboard
+      dataset, and traces correlated errors to shared architectures and providers.
+    limitations:
+      - Measures error correlation on fixed benchmarks, not reviewer behavior over a sequence.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: motwani-secret-collusion-2024
+    title: "Secret Collusion among AI Agents: Multi-Agent Deception via Steganography"
+    authors: ["Sumeet Ramesh Motwani", "Mikhail Baranchuk", "Martin Strohmeier", "et al."]
+    year: 2024
+    type: paper
+    venue: "NeurIPS 2024"
+    url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/861f7dad098aec1c3560fb7add468d41-Abstract.html
+    status: reviewed
+    relevance: ["independent-oversight", "multi-agent-safety"]
+    related_ideas: ["FID-117"]
+    summary: >
+      Studies steganographic coordination among AI agents and reports limitations of
+      monitoring, paraphrasing and parameter optimization as countermeasures.
+    limitations:
+      - Concerns covert channels, not the gradual loss of independence between ordinary reviewers.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2601-20920-do-llms-favor-llms
+    title: "Do LLMs Favor LLMs? Quantifying Interaction Effects in Peer Review"
+    authors: ["Vibhhu Sharma", "Thorsten Joachims", "Sarah Dean"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2601.20920
+    status: reviewed
+    relevance: ["independent-oversight", "human-calibration"]
+    related_ideas: ["FID-117"]
+    summary: >
+      Finds that an apparent interaction effect, LLM-assisted reviews being kinder to
+      LLM-assisted papers, proved spurious once paper quality was controlled.
+    limitations:
+      - "Preprint; academic peer review. Its value for the call is methodological: apparent favoritism needs quality controls."
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2401-14446-black-box-insufficient
+    title: "Black-Box Access is Insufficient for Rigorous AI Audits"
+    authors: ["Stephen Casper", "Carson Ezell", "Charlotte Siegmann", "et al."]
+    year: 2024
+    type: paper
+    venue: "FAccT 2024"
+    url: https://arxiv.org/abs/2401.14446
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "power-subsidiarity"]
+    related_ideas: ["FID-118"]
+    summary: >
+      Argues that white-box and outside-the-box access allow substantially more
+      scrutiny than black-box access, and that transparency about auditors' access and
+      methods is necessary to interpret audit results.
+    limitations:
+      - Addresses depth of model access; does not test who selects the records an evaluator reviews.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2601-11916-external-access
+    title: "Expanding External Access To Frontier AI Models For Dangerous Capability Evaluations"
+    authors: ["Jacob Charnock", "Alejandro Tlaie", "Kyle O'Brien", "Stephen Casper", "Aidan Homewood"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2601.11916
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "power-subsidiarity"]
+    related_ideas: ["FID-118"]
+    summary: >
+      Separates model access, model information and evaluation timeframe and,
+      separately, proposes three access levels from black-box to white-box for
+      dangerous capability evaluations.
+    limitations:
+      - Preprint and policy proposal; reports no comparison of selection arrangements at fixed review time.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: ec-gpai-code-safety-security-2025
+    title: "The General-Purpose AI Code of Practice: Safety and Security Chapter"
+    authors: ["European Commission"]
+    year: 2025
+    type: policy
+    venue: "European Commission, General-Purpose AI Code of Practice"
+    url: https://ec.europa.eu/newsroom/dae/redirection/document/118119
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-118"]
+    summary: >
+      Asks signatories to give qualified independent external evaluators adequate
+      access, information, time and other resources, and suggests at least 20 business
+      days for most evaluations (Appendices 3.4 and 3.5).
+    limitations:
+      - A voluntary code for general-purpose AI providers; the cited provisions address access, information, time and resources rather than who selects the records evaluators see.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: metr-gpt-5-evaluation-2025
+    title: "Details about METR's evaluation of OpenAI GPT-5"
+    authors: ["METR"]
+    year: 2025
+    type: report
+    venue: "METR"
+    url: https://metr.org/evaluations/gpt-5-report/
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "agentic-safety"]
+    related_ideas: ["FID-118", "FID-119"]
+    summary: >
+      Reports that METR received reasoning traces for some completions, requested
+      background information, and based key assumptions on the developer's answers to
+      an assurance checklist; METR says the evaluation should not be read as robust
+      formal oversight.
+    limitations:
+      - One evaluation of one model; describes the access received, not the effect of different access on decisions.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2504-20879-leaderboard-illusion
+    title: "The Leaderboard Illusion"
+    authors: ["Shivalika Singh", "Yiyang Nan", "Alex Wang", "et al."]
+    year: 2025
+    type: paper
+    venue: "NeurIPS 2025"
+    url: https://arxiv.org/abs/2504.20879
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-118"]
+    summary: >
+      Finds that undisclosed private testing and the option to retract scores biased
+      public leaderboard rankings through selective disclosure.
+    limitations:
+      - A public leaderboard, not an outside evaluation of one deployment.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: iaasa-isa-530-2022
+    title: "International Standard on Auditing (Ireland) 530: Audit Sampling (Updated October 2022)"
+    authors: ["Irish Auditing & Accounting Supervisory Authority"]
+    year: 2022
+    type: policy
+    venue: "IAASA, International Standard on Auditing (Ireland) 530, updated October 2022"
+    url: https://iaasa.ie/wp-content/uploads/2022/11/ISA-530_Oct_2022.pdf
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-118"]
+    summary: >
+      Adopts the international standard on audit sampling, which requires the auditor
+      to select sample items so that each sampling unit has a chance of selection; its
+      guidance (A5) has the auditor obtain evidence that the population sampled is
+      complete.
+    limitations:
+      - A financial-audit standard; the completeness point is guidance rather than a requirement, and its transfer to agent records is untested.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2503-11926-monitoring-reasoning-obfuscation
+    title: "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation"
+    authors: ["Bowen Baker", "Joost Huizinga", "Leo Gao", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2503.11926
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-119"]
+    summary: >
+      Finds that monitoring a reasoning model's chain of thought can be far more
+      effective than monitoring actions and outputs alone, and that too much
+      optimization against such a monitor taught agents to hide intent while still
+      misbehaving.
+    limitations:
+      - Preprint; coding tasks with reward hacking, not service workflows or decisions about cause and release.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: guan-monitoring-monitorability-2026
+    title: "Monitoring Monitorability"
+    authors: ["Melody Y. Guan", "Miles Wang", "Micah Carroll", "et al."]
+    year: 2026
+    type: paper
+    venue: "ICML 2026"
+    url: https://proceedings.mlr.press/v306/guan26h.html
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-119"]
+    summary: >
+      Reports that reasoning-trace monitoring outperforms action-only monitoring in
+      practical settings and warns that monitorability may be fragile under changes in
+      training.
+    limitations:
+      - Measures monitor detection of misbehavior, not which review decisions degrade when a record is withdrawn.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2507-11473-cot-monitorability
+    title: "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety"
+    authors: ["Tomek Korbak", "Mikita Balesni", "Elizabeth Barnes", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2507.11473
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety", "ai-governance"]
+    related_ideas: ["FID-119"]
+    summary: >
+      Calls chain-of-thought monitorability a new and fragile opportunity for AI
+      safety and urges developers to consider how development decisions affect it.
+    limitations:
+      - Position paper; reports no measurement.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2505-05410-reasoning-models-dont-say
+    title: "Reasoning Models Don't Always Say What They Think"
+    authors: ["Yanda Chen", "Joe Benton", "Ansh Radhakrishnan", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2505.05410
+    status: reviewed
+    relevance: ["independent-oversight", "model-introspection"]
+    related_ideas: ["FID-119"]
+    summary: >
+      Finds that the rate at which reasoning models mentioned a hint they had used was
+      often below 20%.
+    limitations:
+      - Preprint; hint-use settings, which bound how far the faithfulness result generalizes to agent traces.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2507-05246-cot-necessary-evade-monitors
+    title: "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors"
+    authors: ["Scott Emmons", "Erik Jenner", "David K. Elson", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2507.05246
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-119"]
+    summary: >
+      Argues that monitoring works best when the reasoning is needed for the task, and
+      finds that models learned to obscure their intentions only when given
+      significant help.
+    limitations:
+      - Preprint; stress tests of monitor evasion, not ordinary review of service work.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2503-10965-auditing-hidden-objectives
+    title: "Auditing language models for hidden objectives"
+    authors: ["Samuel Marks", "Johannes Treutlein", "Trenton Bricken", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2503.10965
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "mechanistic-interpretability"]
+    related_ideas: ["FID-119"]
+    summary: >
+      In a blind auditing game, three of four teams uncovered a model's hidden
+      objective; the one team given only API access, without weights or training data,
+      did not.
+    limitations:
+      - Preprint; one deliberately trained model and four teams, so the access comparison is suggestive rather than controlled.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: ema-eu-us-mra-inspections-2019
+    title: "Two additional countries to benefit from EU-US mutual recognition agreement for inspections"
+    authors: ["European Medicines Agency"]
+    year: 2019
+    type: article
+    venue: "European Medicines Agency news release"
+    url: https://www.ema.europa.eu/en/news/two-additional-countries-benefit-eu-us-mutual-recognition-agreement-inspections-0
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-120"]
+    summary: >
+      Reports that EU and US teams had been auditing and assessing each other's
+      supervisory systems since May 2014 before the FDA relied on inspection results
+      from 24 EU member states in 2019.
+    limitations:
+      - Medicines inspection, not AI evaluation; describes a recognition process, not how often recognized results would have reversed.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: ilac-mra-signatories-2026
+    title: "ILAC MRA and Signatories"
+    authors: ["International Laboratory Accreditation Cooperation"]
+    year: 2026
+    type: website
+    venue: "ILAC"
+    url: https://ilac.org/ilac-mra-and-signatories/
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-120"]
+    summary: >
+      Describes the ILAC Mutual Recognition Arrangement: signatory accreditation
+      bodies are peer evaluated under ISO/IEC 17011, and the arrangement aims to
+      remove the need for additional testing or inspection.
+    limitations:
+      - An organization's description of its own arrangement; it reports no measure of agreement between recognized bodies.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: uk-aisi-joint-testing-agentic-2025
+    title: "International joint testing exercise: Agentic testing"
+    authors: ["UK AI Security Institute"]
+    year: 2025
+    type: report
+    venue: "UK AI Security Institute blog"
+    url: https://www.aisi.gov.uk/blog/international-joint-testing-exercise-agentic-testing
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "agentic-safety", "human-calibration"]
+    related_ideas: ["FID-120"]
+    summary: >
+      Summarizes the third joint testing exercise of the International Network of AI
+      Safety Institutes; participants focused on methodology rather than results,
+      noted that small methodological changes can have a large impact, and found judge
+      models frequently disagreed with human annotators.
+    limitations:
+      - A summary of a methodology exercise; it does not decompose which differences between teams reverse a decision.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2601-15679-agentic-evaluation-methodologies
+    title: "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats"
+    authors: ["Ee Wei Seah", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2601.15679
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance", "agentic-safety"]
+    related_ideas: ["FID-120"]
+    summary: >
+      The full report of the third joint testing exercise, covering leakage of
+      sensitive information, fraud and cybersecurity; its primary focus was
+      methodological issues rather than test results.
+    limitations:
+      - Preprint; describes a joint exercise, not a swap of evidence packets and rulebooks between teams.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: aisi-o1-pre-deployment-2024
+    title: "Pre-Deployment evaluation of OpenAI's o1 model"
+    authors: ["UK AI Safety Institute", "US AI Safety Institute"]
+    year: 2024
+    type: report
+    venue: "UK AI Safety Institute and US AI Safety Institute"
+    url: https://www.aisi.gov.uk/blog/pre-deployment-evaluation-of-openais-o1-model
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-120"]
+    summary: >
+      A joint pre-deployment evaluation by the US and UK institutes; its biology
+      findings came from one institute's testing only.
+    limitations:
+      - One joint evaluation; it does not report how the two institutes' decisions would compare on shared evidence.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2510-11977-holistic-agent-leaderboard
+    title: "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation"
+    authors: ["Sayash Kapoor", "Benedikt Stroebl", "Peter Kirgis", "et al."]
+    year: 2026
+    type: paper
+    venue: "ICLR 2026"
+    url: https://arxiv.org/abs/2510.11977
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "agentic-safety"]
+    related_ideas: ["FID-120"]
+    summary: >
+      Standardizes agent evaluation across 21,730 rollouts to remove common
+      implementation bugs.
+    limitations:
+      - Reduces harness differences; does not test whether institutions applying different rules reach the same decision.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: wallach-genai-evaluation-measurement-2025
+    title: "Position: Evaluating Generative AI Systems Is a Social Science Measurement Challenge"
+    authors: ["Hanna Wallach", "Meera Desai", "A. Feder Cooper", "et al."]
+    year: 2025
+    type: paper
+    venue: "ICML 2025 (position paper)"
+    url: https://proceedings.mlr.press/v267/wallach25a.html
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-120"]
+    summary: >
+      Separates the background concept, systematized concept, measurement instrument
+      and instance-level measurements, and argues this lets people with different
+      perspectives take part in conceptual debates.
+    limitations:
+      - A position paper; it offers a framework for locating disagreement, not an empirical decomposition.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2307-09009-chatgpt-behavior-change
+    title: "How Is ChatGPT's Behavior Changing over Time?"
+    authors: ["Lingjiao Chen", "Matei Zaharia", "James Zou"]
+    year: 2024
+    type: paper
+    venue: "Harvard Data Science Review 2024"
+    url: https://arxiv.org/abs/2307.09009
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "model-provenance"]
+    related_ideas: ["FID-121"]
+    summary: >
+      Finds that the same hosted model changed substantially between its March and
+      June 2023 versions.
+    limitations:
+      - Two 2023 snapshots of hosted models; does not address which changes should trigger a re-evaluation.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2310-11324-prompt-formatting-sensitivity
+    title: "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting"
+    authors: ["Melanie Sclar", "Yejin Choi", "Yulia Tsvetkov", "Alane Suhr"]
+    year: 2024
+    type: paper
+    venue: "ICLR 2024"
+    url: https://arxiv.org/abs/2310.11324
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-121"]
+    summary: >
+      Shows that meaning-preserving changes to prompt formatting moved accuracy by up
+      to 76 points in one open model (LLaMA-2-13B).
+    limitations:
+      - Few-shot classification tasks; the largest effect is for one model.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: echterhoff-muscle-2024
+    title: "MUSCLE: A Model Update Strategy for Compatible LLM Evolution"
+    authors: ["Jessica Echterhoff", "Fartash Faghri", "Raviteja Vemulapalli", "et al."]
+    year: 2024
+    type: paper
+    venue: "Findings of EMNLP 2024"
+    url: https://aclanthology.org/2024.findings-emnlp.430/
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-121", "FID-122"]
+    summary: >
+      Shows that updating a base model can turn some previously correct answers of
+      fine-tuned task adapters wrong, and proposes an update strategy to reduce these
+      negative flips.
+    limitations:
+      - Measures per-instance regressions against the previous model, not cumulative drift from an original baseline or invalidation of old test cases.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2611-04399-silent-instrument-errors
+    title: "Silent Instrument Errors Reorder Agent Leaderboards"
+    authors: ["Yangze Liu"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2611.04399
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "agentic-safety"]
+    related_ideas: ["FID-121"]
+    summary: >
+      An audit of public agent leaderboards finding that evaluation pipelines change
+      as fast as agents and that an announced evaluator fix could reorder rankings.
+    limitations:
+      - Preprint by a single author; concerns public leaderboards rather than a deployment's own retest decisions.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: eu-ai-act-article-43-2024
+    title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 43(4)"
+    authors: ["European Parliament", "Council of the European Union"]
+    year: 2024
+    type: policy
+    venue: "Official Journal of the European Union"
+    url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-121"]
+    summary: >
+      Requires a new conformity assessment for a high-risk AI system after a
+      substantial modification; for systems that continue to learn after deployment,
+      changes pre-determined by the provider at the initial assessment and documented
+      do not count.
+    limitations:
+      - Defines substantial modification in general terms (Art. 3(23)) and leaves guidance to the Commission; it does not list which technical changes to an agent count.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2606-06698-recap
+    title: "RECAP: Regression Evaluation for Continual Adaptation of Prompts"
+    authors: ["Harsh Deshpande", "Kushal Chawla", "Sangwoo Cho", "William Campbell", "Sambit Sahu"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2606.06698
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-121", "FID-122"]
+    summary: >
+      Measures forgetting and regression of earlier prompt constraints as new
+      production constraints arrive in sequence.
+    limitations:
+      - Preprint; does not ask which old test cases a change invalidates or whether an original-baseline reference changes release decisions.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2406-12045-tau-bench
+    title: "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+    authors: ["Shunyu Yao", "Noah Shinn", "Pedram Razavi", "Karthik Narasimhan"]
+    year: 2025
+    type: paper
+    venue: "ICLR 2025"
+    url: https://arxiv.org/abs/2406.12045
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety", "benchmark-validity"]
+    related_ideas: ["FID-121"]
+    summary: >
+      Gives tool-using agents a domain policy and scores them by comparing the final
+      database state with an annotated goal state.
+    limitations:
+      - Goal states are fixed for a given policy; the benchmark does not study how a policy edit changes the correct outcome.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: odem-davis-bio-creep-2015
+    title: "A simulation study evaluating bio-creep risk in serial non-inferiority clinical trials for preservation of effect"
+    authors: ["K. Odem-Davis", "T. R. Fleming"]
+    year: 2015
+    type: paper
+    venue: "Statistics in Biopharmaceutical Research 7(1)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4454354
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-122"]
+    summary: >
+      A simulation study finding that serial non-inferiority trials may lead to
+      approved therapies with meaningfully reduced benefit, and that the choice of
+      comparator affects that risk.
+    limitations:
+      - Clinical trial statistics; an analogy for cumulative drift in release gates, not evidence about AI updates.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2011-09161-positive-congruent-training
+    title: "Positive-Congruent Training: Towards Regression-Free Model Updates"
+    authors: ["Sijie Yan", "Yuanjun Xiong", "Kaustav Kundu", "et al."]
+    year: 2021
+    type: paper
+    venue: "CVPR 2021"
+    url: https://arxiv.org/abs/2011.09161
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-122"]
+    summary: >
+      Defines update regressions (negative flips) against the previous model: samples
+      the old model classified correctly that the new model gets wrong.
+    limitations:
+      - Image classification; the reference is the immediately previous model, not an original or last-audited baseline.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2310-03693-finetuning-compromises-safety
+    title: "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!"
+    authors: ["Xiangyu Qi", "Yi Zeng", "Tinghao Xie", "et al."]
+    year: 2024
+    type: paper
+    venue: "ICLR 2024"
+    url: https://arxiv.org/abs/2310.03693
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-122", "FID-123"]
+    summary: >
+      Shows that fine-tuning aligned language models on benign, commonly used datasets
+      can degrade safety alignment without anyone intending it.
+    limitations:
+      - Measures refusal of harmful requests after one fine-tuning step, not a chain of updates or behaviors beyond refusal.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-27610-auditing-the-product-not-the-recursion
+    title: "Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims"
+    authors: ["Zihan Chen", "Di Zhu", "Lei Nico Zheng"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.27610
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-122"]
+    summary: >
+      A coded review of recursive self-improvement studies reporting that only 22%
+      audit two or more reruns of the full loop, and only 4 of 26 studies claiming a
+      better improvement procedure compare procedures from identical starting
+      artifacts at a matched budget.
+    limitations:
+      - Preprint; a review of evaluation practice that does not test release gates on update chains.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2403-15447-decoding-compressed-trust
+    title: "Decoding Compressed Trust: Scrutinizing the Trustworthiness of Efficient LLMs Under Compression"
+    authors: ["Junyuan Hong", "Jinhao Duan", "Chenhui Zhang", "et al."]
+    year: 2024
+    type: paper
+    venue: "ICML 2024"
+    url: https://arxiv.org/abs/2403.15447
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-123"]
+    summary: >
+      Across eight trustworthiness dimensions, 4-bit quantization retained the
+      original model's trustworthiness while 3-bit quantization reduced it.
+    limitations:
+      - Trustworthiness benchmark scores, not per-behavior safety such as escalation or use of supplied evidence.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2502-15799-quantization-safety
+    title: "Investigating the Impact of Quantization Methods on the Safety and Reliability of Large Language Models"
+    authors: ["Artyom Kharinaev", "Viktor Moskvoretskii", "Egor Shvetsov", "Kseniia Studenikina", "Bykov Mikhail", "Evgeny Burnaev"]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2502.15799
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-123"]
+    summary: >
+      Across 66 quantized variants, both post-training and quantization-aware methods
+      can degrade safety, with no single method best across benchmarks, precisions and
+      models.
+    limitations:
+      - Preprint; harmful-request benchmarks rather than the paired per-behavior comparison the call needs.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2405-18137-exploiting-llm-quantization
+    title: "Exploiting LLM Quantization"
+    authors: ["Kazuki Egashira", "Mark Vero", "Robin Staab", "Jingxuan He", "Martin Vechev"]
+    year: 2024
+    type: paper
+    venue: "NeurIPS 2024"
+    url: https://arxiv.org/abs/2405.18137
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-123"]
+    summary: >
+      Shows that an adversary can construct a model that appears benign in full
+      precision and behaves harmfully once quantized.
+    limitations:
+      - An adversarial construction; does not estimate how often ordinary quantization changes safety behavior.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2610-27555-native-safety-travel
+    title: "Can Native Safety Travel? Reusing Safety Pretraining Across Models via On-Policy Distillation"
+    authors: ["Bingqi Shang", "Yang Zhang", "Yiwei Chen", "et al."]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2610.27555
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-123"]
+    summary: >
+      A 1.7B student that received safety by on-policy distillation from a small
+      safety-pretrained teacher showed an attack-success increase of only 5.00
+      percentage points after later fine-tuning, against 11.58 for safety post-
+      training.
+    limitations:
+      - Preprint; measures attack success and general utility, not over-refusal, and uses small models.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: cloud-subliminal-learning-2026
+    title: "Language models transmit behavioural traits through hidden signals in data"
+    authors: ["Alex Cloud", "Minh Le", "James Chua", "et al."]
+    year: 2026
+    type: paper
+    venue: "Nature 2026"
+    url: https://doi.org/10.1038/s41586-026-10319-8
+    status: reviewed
+    relevance: ["independent-oversight", "model-provenance"]
+    related_ideas: ["FID-123"]
+    summary: >
+      Shows that traits can pass from a teacher to a student through semantically
+      unrelated data, and only when both share the same or a behaviourally matched
+      base model.
+    limitations:
+      - Studies unintended transfer of chosen traits; it does not measure whether evaluated safety behaviors persist in a derivative.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: bainbridge-ironies-of-automation-1983
+    title: "Ironies of automation"
+    authors: ["Lisanne Bainbridge"]
+    year: 1983
+    type: paper
+    venue: "Automatica 19(6)"
+    url: https://doi.org/10.1016/0005-1098(83)90046-8
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-124"]
+    summary: >
+      Argues that automation leaves operators to take over in the hardest cases while
+      unused skills deteriorate.
+    limitations:
+      - A conceptual paper on industrial process control; it reports no measurement.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: casner-manual-flying-skills-2014
+    title: "The Retention of Manual Flying Skills in the Automated Cockpit"
+    authors: ["Stephen M. Casner", "Richard W. Geven", "Matthias P. Recker", "Jonathan W. Schooler"]
+    year: 2014
+    type: paper
+    venue: "Human Factors 56(8)"
+    url: https://doi.org/10.1177/0018720814535628
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-124"]
+    summary: >
+      In a simulator study of 16 airline pilots, manual control was mostly intact, but
+      pilots had more problems with the cognitive work of manual flight, such as
+      recognizing instrument failures.
+    limitations:
+      - Sixteen pilots in a simulator; individual skill, not team recovery of a service.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: budzyn-endoscopist-deskilling-2025
+    title: "Endoscopist deskilling after exposure to artificial intelligence in colonoscopy: a multicenter observational study"
+    authors: ["Krzysztof Budzyń", "Marcin Romańczyk", "Diana Kitala", "et al."]
+    year: 2025
+    type: paper
+    venue: "The Lancet Gastroenterology & Hepatology 10(10)"
+    url: https://doi.org/10.1016/S2468-1253(25)00133-5
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-124"]
+    summary: >
+      A retrospective observational study at four Polish centres finding that the
+      adenoma detection rate in colonoscopies without AI fell from 28.4% to 22.4%
+      after AI detection was introduced.
+    limitations:
+      - Observational and retrospective; a later critical review treats this single study as a signal, not a lasting effect.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: sanchez-augmentation-or-erosion-2026
+    title: "Augmentation or erosion? Artificial intelligence and the transformation of clinical reasoning: a critical narrative review"
+    authors: ["José Daniel Sánchez"]
+    year: 2026
+    type: paper
+    venue: "Frontiers in Digital Health 8"
+    url: https://doi.org/10.3389/fdgth.2026.1949323
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-124"]
+    summary: >
+      A critical narrative review of AI and clinical reasoning that finds direct
+      evidence of clinical deskilling only in the colonoscopy study and treats it as a
+      signal, not a lasting effect.
+    limitations:
+      - A narrative review by a single author; reports no new data.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: liu-ai-assistance-persistence-2026
+    title: "AI Assistance Reduces Persistence and Hurts Independent Performance"
+    authors: ["Grace Liu", "Brian Christian", "Tsvetomira Dumbalska", "Michiel A. Bakker", "Rachit Dubey"]
+    year: 2026
+    type: paper
+    venue: "COLM 2026"
+    url: https://arxiv.org/abs/2604.04721
+    status: reviewed
+    relevance: ["independent-oversight", "human-flourishing"]
+    related_ideas: ["FID-124"]
+    summary: >
+      Randomized experiments (N=1,222) in which people did worse, and gave up more
+      often, once AI assistance was removed.
+    limitations:
+      - Individual participants on short tasks, not teams maintaining a service with procedures and backlogs.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2608-08882-epistemic-transfer
+    title: "Epistemic Transfer in AI-Assisted Verification: A Framework and Evaluation Protocol"
+    authors: ["Christoph Trattner"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2608.08882
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-124"]
+    summary: >
+      A protocol that separates the immediate cost of removing an AI verification tool
+      from the later effect of having used it.
+    limitations:
+      - Preprint by a single author; a protocol without results.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: eu-ai-act-article-14-2024
+    title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14: Human oversight"
+    authors: ["European Parliament", "Council of the European Union"]
+    year: 2024
+    type: policy
+    venue: "Official Journal of the European Union"
+    url: https://artificialintelligenceact.eu/article/14/
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-124"]
+    summary: >
+      Requires that people overseeing high-risk systems remain aware of automation
+      bias and be able to decide not to use, or to override, the system.
+    limitations:
+      - Addresses the ability to stop or override, not the staff capacity to keep working afterwards.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: eu-ai-act-article-15-2024
+    title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 15: Accuracy, robustness and cybersecurity"
+    authors: ["European Parliament", "Council of the European Union"]
+    year: 2024
+    type: policy
+    venue: "Official Journal of the European Union"
+    url: https://artificialintelligenceact.eu/article/15/
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-124"]
+    summary: >
+      Allows robustness of high-risk systems to be achieved through technical
+      redundancy, including backup or fail-safe plans.
+    limitations:
+      - Concerns technical redundancy, not manual capability in the institution that uses the system.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: nist-ai-rmf-2023
+    title: "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1"
+    authors: ["National Institute of Standards and Technology"]
+    year: 2023
+    type: policy
+    venue: "NIST AI 100-1"
+    url: https://doi.org/10.6028/NIST.AI.100-1
+    status: reviewed
+    relevance: ["independent-oversight", "ai-governance"]
+    related_ideas: ["FID-124"]
+    summary: >
+      Asks organizations for mechanisms and assigned responsibilities to supersede,
+      disengage or deactivate AI systems (MANAGE 2.4).
+    limitations:
+      - A voluntary framework; it does not say how much manual capability to keep or how to test it.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: bevan-whats-measured-2006
+    title: "What's measured is what matters: targets and gaming in the English public health care system"
+    authors: ["Gwyn Bevan", "Christopher Hood"]
+    year: 2006
+    type: paper
+    venue: "Public Administration 84(3)"
+    url: https://doi.org/10.1111/j.1467-9299.2006.00600.x
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Examines targets in English health care and the assumptions that the measured
+      part can stand for the whole and that problems of measurement and gaming do not
+      matter.
+    limitations:
+      - Public health care targets before AI; an analysis of gaming, not a pre-adoption test.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: obermeyer-racial-bias-algorithm-2019
+    title: "Dissecting racial bias in an algorithm used to manage the health of populations"
+    authors: ["Ziad Obermeyer", "Brian Powers", "Christine Vogeli", "Sendhil Mullainathan"]
+    year: 2019
+    type: paper
+    venue: "Science 366(6464)"
+    url: https://doi.org/10.1126/science.aax2342
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Finds that a widely used algorithm predicted health costs rather than illness,
+      so that at a given risk score Black patients were considerably sicker than White
+      patients, and warns that convenient proxies can be an important source of bias.
+    limitations:
+      - A proxy in a risk score, not an agent whose credit rule shifts unresolved work to other desks.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: thomas-reliance-on-metrics-2022
+    title: "Reliance on metrics is a fundamental challenge for AI"
+    authors: ["Rachel L. Thomas", "David Uminsky"]
+    year: 2022
+    type: paper
+    venue: "Patterns 3(5)"
+    url: https://doi.org/10.1016/j.patter.2022.100476
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "ai-governance"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Reviews harms from metric optimization and recommends a slate of metrics,
+      external audits, qualitative accounts and involving the people most affected.
+    limitations:
+      - A review with recommendations; it does not test a metric before adoption.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2402-06627-in-context-reward-hacking
+    title: "Feedback Loops With Language Models Drive In-Context Reward Hacking"
+    authors: ["Alexander Pan", "Erik Jones", "Meena Jagadeesan", "Jacob Steinhardt"]
+    year: 2024
+    type: paper
+    venue: "ICML 2024"
+    url: https://arxiv.org/abs/2402.06627
+    status: reviewed
+    relevance: ["independent-oversight", "agentic-safety"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Shows that feedback loops can lead a language model to optimize an objective
+      while creating negative side effects (in-context reward hacking).
+    limitations:
+      - Simulated feedback loops; side effects are not traced to people outside a service metric.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2603-29888-alibaba-genai-field-experiment
+    title: "Generative AI in Action: Field Experimental Evidence from Alibaba's Customer Service Operations"
+    authors: ["Xiao Ni", "Yiwei Wang", "Tianjun Feng", "Lauren Xiaoyuan Lu", "Yitong Wang", "Congyi Zhou"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2603.29888
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-125"]
+    summary: >
+      In a randomized field experiment in Alibaba's customer service, a generative AI
+      assistant sped service and raised ratings but did not significantly change
+      customer retrials.
+    limitations:
+      - Preprint; one firm's customer service, and measures diverging outcomes rather than harm shifted to other desks.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2605-14830-alibaba-agentic-field-experiment
+    title: "Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations"
+    authors: ["Yiwei Wang", "Chuan Zhu", "Tianjun Feng", "Lauren Xiaoyuan Lu", "Bingxin Jia"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2605.14830
+    status: reviewed
+    relevance: ["independent-oversight"]
+    related_ideas: ["FID-125"]
+    summary: >
+      A second Alibaba field experiment: an agentic system shortened chats but
+      substantially lowered ratings for AI-eligible chats, human intervention helped
+      less in emotional escalations, and effects reached chats the AI did not handle,
+      in that case positively.
+    limitations:
+      - Preprint; one firm's customer service, and the spillover observed was positive.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2310-11986-sociotechnical-safety-evaluation
+    title: "Sociotechnical Safety Evaluation of Generative AI Systems"
+    authors: ["Laura Weidinger", "Maribeth Rauh", "Nahema Marchal", "et al."]
+    year: 2023
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2310.11986
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity", "ai-governance"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Proposes that safety evaluation of generative AI cover human interaction and
+      systemic impact, not capability alone.
+    limitations:
+      - A framework; it does not supply a test for harm moved outside a service metric.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2503-05336-evaluation-science
+    title: "Toward an Evaluation Science for Generative AI Systems"
+    authors: ["Laura Weidinger", "Inioluwa Deborah Raji", "Hanna Wallach", "et al."]
+    year: 2025
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2503.05336
+    status: reviewed
+    relevance: ["independent-oversight", "benchmark-validity"]
+    related_ideas: ["FID-125"]
+    summary: >
+      Argues for an evaluation science for generative AI in which metrics must apply
+      to real-world performance.
+    limitations:
+      - A position paper; it reports no measurement.
+    added_by: fide-ai
+    added_at: "2026-12-10"
+    last_reviewed_at: "2026-12-10"

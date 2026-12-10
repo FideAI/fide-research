@@ -39,6 +39,8 @@ tags:
     description: Chatbot use near mental health, crisis, dependency, overvalidation, and escalation.
   model-provenance:
     description: Evidence about which model produced an output, model substitution behind APIs, lineage and distillation, attribution of generated text, and its limits.
+  independent-oversight:
+    description: Evidence, access, review capacity, correction, re-evaluation and fallback arrangements that let people outside an AI system verify and intervene in its work.
   model-introspection:
     description: Model self-report, internal-state access, semantic invariance, metacognition, and introspection evaluation.
   model-persona:

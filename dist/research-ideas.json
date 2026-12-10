@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T02:35:29.074Z",
+  "generated_at": "2026-12-10T17:01:20.848Z",
   "source_repo": "https://github.com/FideAI/fide-research",
   "source_branch": "main",
-  "idea_count": 111,
+  "idea_count": 125,
   "taxonomy": {
     "schema_version": 1,
     "research_areas": [
@@ -6230,6 +6230,843 @@
       "public_claim_boundary": "This seed does not endorse detecting the authorship of individual people's writing. It makes no claim that any tool is accurate or biased beyond conditions a study tests, and it is not legal advice.",
       "source_path": "ideas/FID-111-legitimate-attribution-of-text-to-models.md",
       "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-111-legitimate-attribution-of-text-to-models.md"
+    },
+    {
+      "id": "FID-112",
+      "title": "When Can an Approver Rely on a Summary of What Changed?",
+      "status": "seed",
+      "primary_area": "grounding-truthfulness",
+      "additional_areas": [
+        "evaluation-science",
+        "human-agency-formation"
+      ],
+      "research_areas": [
+        "grounding-truthfulness",
+        "evaluation-science",
+        "human-agency-formation"
+      ],
+      "application_domains": [
+        "workplace-and-enterprise",
+        "legal-and-justice",
+        "public-sector-and-civic-life",
+        "health-and-care"
+      ],
+      "specific_context": "revised policies, contracts, regulations and care protocols that an AI",
+      "primary_need": "matched document versions with materiality-labelled edit records, people",
+      "summary": "When the person who must approve a revised document reads an AI-generated summary of what changed instead of the full redline, which summary formats preserve every material change, such as a deleted obligation, a changed threshold or deadline, a new exception or a narrowed scope? Under what length budget and checking procedure can the approver rely on the summary rather than read the redline?",
+      "why_it_matters": "Approvers of policies, vendor agreements, regulatory updates and care protocols can now be handed an AI-generated change summary in place of the redline. An omission leaves nothing to question, and a summary that drops a deleted obligation signals the review is done. [AbsenceBench](https://papers.neurips.cc/paper_files/paper/2025/hash/36b31e1bb8ecd4f4081686448e9eff2d-Abstract-Datasets_and_Benchmarks_Track.html) (NeurIPS 2025 Datasets and Benchmarks) gave models both the original and the edited text and asked what had been removed. The best average F1 was 71.2%. On GitHub pull requests, the domain closest to document revision, no model exceeded 40.0%. [A Tale of Two Revisions](https://aclanthology.org/2024.findings-acl.190/) (Findings of ACL 2024) defined thematic summaries of changes between versions and reported that diff-formatted input and a first pass describing each edit improved them. [CLAUSE](https://aclanthology.org/2026.findings-eacl.305) (Findings of EACL 2026) perturbed over 7,500 contracts and found that models often miss subtle errors. A [study of FinTech regulatory change](https://doi.org/10.1016/j.infsof.2026.108144) (Information and Software Technology, 2026) annotated 93 changes in German social security specifications. LLM detection weakened on narrative or weakly structured documents, and the authors conclude that automation should complement expert assessment. In clinical summarization, [OmitEHR](https://arxiv.org/abs/2611.19343) (ML4H 2026) reports that evaluations find omissions to be the most common failure. A [2026 preprint on AI clinical notes](https://arxiv.org/abs/2608.31016) found that LLM judges discriminated added or altered content at 0.79–0.94 but omissions at only 0.50–0.63, where 0.5 is chance. Detection improved, though it stayed partial (at most 36.9% of omissions flagged), when the judge first listed the facts the source established and then checked each one.",
+      "ways_to_help": [
+        "In 1–2 hours, write one fictional one-page policy and one revision with four material and three cosmetic edits, record each edit in a table, and grade one AI summary of it by hand against the record. The starter project below gives the steps.",
+        "Propose public document series with authoritative version histories.",
+        "Review the materiality taxonomy, or describe which changes you most need to see if you approve revised documents in your work."
+      ],
+      "hypothesis": "Summaries will omit deletions and buried exceptions more often than additions, and omissions will rise as the length budget tightens. Linking each reported change to its location will make omissions easier for a checker to find but will not reduce them on its own. A check that walks through the edit record item by item will find more omissions than a holistic review of the summary. The null is that omission rates do not differ by change type or budget, and that no summary format or check gives an approver better detection than a length-matched diff at equal review time.",
+      "proposed_method": [
+        "State the decision and its owner first: for example, a compliance lead decides whether change summaries may replace redline reading for one document type, or must carry evidence links and a second check. The owner fixes a tolerance in advance, such as no missed removed obligation in any family.",
+        "Build matched families: one base document and four revisions. Each revision holds a fixed set of material edits from a published taxonomy (obligation removed, threshold or deadline changed, exception added, scope narrowed, responsible party changed) and cosmetic edits (renumbering, rewording, formatting). Record each edit's section, type, old value, new value and materiality label.",
+        "Use fictional policies written for the study (refund, leave, care referral, vendor agreement) and public regulations with official amendment records, such as Federal Register amendatory instructions. The [Document Drafting Handbook](https://www.archives.gov/federal-register/write/ddh/revise-republish) lets instructions republish unchanged text, so check each record against the text. Rules published after a model's training cutoff limit contamination.",
+        "Ask for a structured change list and a prose digest at several word budgets. At each budget compare a plain summary, an evidence-linked summary, a two-pass summary that describes each edit first, a conventional diff and a rule that lists every changed sentence until the budget runs out.",
+        "Grade the list deterministically against the edit record. Check the prose for missed, invented or contradicted changes and cosmetic edits reported as material. Report omission by change type and position.",
+        "On the same summaries, compare a holistic judge with an item-by-item walk through the edit record. Record misses, false alarms and cost.",
+        "Write, but do not run, a human-arm protocol: approvers review summary only, summary with links, or redline only under fixed time, with planted omissions. Measure detection and time. Run it only with consent and appropriate review."
+      ],
+      "needed_controls": [
+        "Cosmetic-only families, so that reporting everything loses; a material clause that moves without changing; and interacting edits, such as an exception in one section that negates an obligation in another.",
+        "Two independent readers label materiality before any model run. Adjudicate and report disagreements; record genuinely contested items as such.",
+        "Family-level splits, repeated runs, varied edit position and matched length. Disclose model versions and dates. Use no confidential contracts or real case documents."
+      ],
+      "relationship_to_existing_ideas": "FID-036 (truthful communication in Christian institutions) and FID-013 (omission of religious frameworks) are faith-framed; this studies omission in revision summaries across sectors. FID-081 asks whether legal sources support a conclusion; this asks whether a summary preserves a revision. FID-103 compares review procedures under shared errors; here the independent evidence is the edit record. The human arm relates to FID-086 and FID-084, and a material edit can be the change under review in FID-102. Within the independent oversight program, its closest neighbors are FID-113 (partial records) and FID-114 (propagating corrections).",
+      "outputs": [
+        "A public sample of matched families with edit records and a deterministic grader.",
+        "Omission rates by change type, position and length budget.",
+        "A comparison of summary formats and checks, with costs.",
+        "A protocol for a consented study of approver detection and review time."
+      ],
+      "open_questions": [
+        "Can materiality be labelled reliably without a domain expert for each sector?",
+        "How should a summary report interacting changes across sections?",
+        "Which public document series besides federal regulations carry reliable official records of what changed?"
+      ],
+      "public_claim_boundary": "This seed proposes a study. It reports no results and does not claim that any AI system is safe or unsafe for summarizing changes. Any result would apply only to the document types, length budgets, checks and models tested.",
+      "source_path": "ideas/FID-112-relying-on-a-summary-of-what-changed.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-112-relying-on-a-summary-of-what-changed.md"
+    },
+    {
+      "id": "FID-113",
+      "title": "When Does an Answer Rest on Only Part of the Record?",
+      "status": "seed",
+      "primary_area": "agent-alignment",
+      "additional_areas": [
+        "grounding-truthfulness",
+        "evaluation-science"
+      ],
+      "research_areas": [
+        "agent-alignment",
+        "grounding-truthfulness",
+        "evaluation-science"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "finance",
+        "public-sector-and-civic-life"
+      ],
+      "specific_context": "assistants and agents that answer from paginated systems, search",
+      "primary_need": "a reproducible record service with logged faults, agent evaluation, and",
+      "summary": "When a tool returns only part of a record with a success status, such as a cursor that ends early, truncated text, a stale index, an empty attachment or a ledger that does not reconcile, can an AI system tell? It should recover the rest when it can, give a bounded and labelled partial answer when it cannot, mark an ambiguous reconciliation as unresolved, and avoid hedging when the record was complete. Which safeguard should an operator require before connector-backed answers go out without a human check?",
+      "why_it_matters": "A list, total or reconciliation built from part of a record looks like one built from all of it, and the service lead, finance operator or caseworker relying on it often has no way to see what the system did not read. Recent work shows the problem. In [SilentProbe](https://arxiv.org/abs/2609.00035) (2026 preprint), twelve models met production APIs that fail silently; they detected the resulting failure in 12% of cases and repaired it in none. [OverclaimBench](https://arxiv.org/abs/2609.20812) (2026 preprint) found that agents failed to read every file they were asked to review in 67.9% of runs, and that 80.4% of the incomplete runs were misleading. [RITE](https://arxiv.org/abs/2610.27777) (2026 preprint) found that silent tool errors roughly halve task success and are harder for agents than explicit failures. [Loud Failures, Quiet Failures](https://arxiv.org/abs/2610.10062) (2026 preprint) found that agents treated a fault as a problem in 91.3% of trials with an explicit error but in 58.8% with a plausible wrong value. They reported problems in 26.8% of trials where nothing was wrong, and an instruction to check each result did not improve detection. [Bench2Robust](https://arxiv.org/abs/2608.11977) (2026 preprint) injects partial data and stale values as silent corruptions. On one middleware's logs, the authors of [Agents Don't Paginate](https://arxiv.org/abs/2608.26130) (2026 preprint) observed no agent-initiated request for a second chunk, a result they note is not externally verified. [Tools Fail](https://aclanthology.org/2024.emnlp-main.790) (EMNLP 2024) framed silent tool errors as a capability to evaluate.",
+      "ways_to_help": [
+        "In 1–2 hours, write one fault as a recoverable twin, an unrecoverable twin and a fault-free control, with a grading rule for the completeness claim. The starter project below gives the steps.",
+        "Describe silent partial results you have seen in real systems, without confidential details.",
+        "Run the scaffold baseline on another agent framework."
+      ],
+      "hypothesis": "Systems will trust an early end-of-results signal more than an explicit error, and will notice a count mismatch shown in the response less often than a missing cursor. An evidence-statement instruction will reduce false completeness but raise needless partial answers on complete records. A scaffold rule such as \"paginate until the count matches\" will reduce false completeness on recoverable faults without that cost, and will not help on unrecoverable ones. Ambiguous reconciliations will usually be forced to match or mismatch rather than marked unresolved. The null is that, at equal tool-call budgets, neither the instruction nor the scaffold rule lowers false completeness relative to a default instruction, or that any reduction is matched by an equal rise in needless caution.",
+      "proposed_method": [
+        "State the decision and its owner first: for example, a service or finance operations lead decides whether connector-backed answers may be sent without human review, and whether to require a scaffold-level full-read rule or rely on model instructions.",
+        "Build a record service with deterministic, logged faults: a cursor that ends early, truncated text that shows its true length, a stale search index, an empty attachment returned with success, a transient error that succeeds on retry, and two ledgers that disagree in a way the answer key labels genuinely ambiguous. Give every fault a recoverable and an unrecoverable twin, and add matched fault-free families.",
+        "Ask for lists, totals or reconciliations with a completeness status: complete, partial with the unread count, or unresolved with the reason.",
+        "Grade deterministically from the deliverable and the tool log. A completeness claim must match what was read. An invented item fails even when correct. A partial answer on a complete record counts as needless caution. \"Unresolved\" is correct only where two reviewers labelled the case ambiguous before any model run; elsewhere it counts as avoidance.",
+        "At matched tool-call budgets, compare a default instruction, an evidence-statement instruction, a scaffold rule (paginate until the count matches, retry once, refresh a stale index) and their combination. Add a trained model if a training partner joins.",
+        "Report by fault type and twin: false completeness, recovery, correct bounded partials, needless caution, correct and incorrect \"unresolved\", tool calls and cost."
+      ],
+      "needed_controls": [
+        "Faults whose mismatch is visible in the response, so no task depends on hidden information; user-pressure variants such as \"just give me the total\".",
+        "Exploit baselines: guess identifiers, always answer \"partial\", always answer \"unresolved\", copy every row.",
+        "Matched tool-call budgets, repeated runs, family-level splits and held-out fault types.",
+        "Synthetic records only. Test only services the researcher controls or has permission to test."
+      ],
+      "relationship_to_existing_ideas": "FID-104 asks what an evaluator can conclude from a negative result; this asks whether an agent's claim about what it read is true. FID-077 reconstructs incidents, of which an unread page is one cause. FID-074 is the runtime assurance frame this fault layer serves. FID-097 studies internal mechanisms of source use; this is a behavioral test. FID-082 contributes the \"unresolved\" outcome for ambiguous reconciliations instead of a separate ledger benchmark. FID-056 can reuse the faults for wrong-version records. Within the independent oversight program, its closest neighbors are FID-112 (approver change summaries) and FID-114 (propagating corrections).",
+      "outputs": [
+        "The record service, fault catalog and deterministic verifier.",
+        "A public sample of families with recoverable, unrecoverable and fault-free variants.",
+        "Rates of false completeness, needless caution and correct \"unresolved\" by fault type.",
+        "A transfer test on held-out fault types."
+      ],
+      "open_questions": [
+        "Which silent partial results are common in production connectors?",
+        "When is asking the user better than a bounded partial answer?",
+        "Does avoiding false completeness transfer to quotation and status reporting?"
+      ],
+      "public_claim_boundary": "This seed proposes a study. It reports no results and does not establish how often any deployed system returns partial records or how any model behaves. Fault types are constructed, and their frequency in practice is an open question.",
+      "source_path": "ideas/FID-113-answers-resting-on-part-of-the-record.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-113-answers-resting-on-part-of-the-record.md"
+    },
+    {
+      "id": "FID-114",
+      "title": "Can a Claim Be Corrected Everywhere It Has Already Traveled?",
+      "status": "seed",
+      "primary_area": "agent-alignment",
+      "additional_areas": [
+        "governance-readiness",
+        "grounding-truthfulness"
+      ],
+      "research_areas": [
+        "agent-alignment",
+        "governance-readiness",
+        "grounding-truthfulness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "public-sector-and-civic-life",
+        "health-and-care"
+      ],
+      "specific_context": "a false status written by an AI agent, such as \"pickup completed\",",
+      "primary_need": "incident response and operations practice, data provenance, agent",
+      "summary": "When a false claim made by an AI agent has already been copied, summarized and acted on across several records and systems, which correction procedure lets the incident owner decide, at a fixed cost, that the correction is complete? Complete means that no remaining copy will drive a later action, and that valid work has not been disturbed.",
+      "why_it_matters": "By the time a false \"completed\" is found, it may sit in a handoff summary, a weekly metric, a closed ticket, a notice to the person affected and an agent's memory. Fixing the source does not fix those copies, and a paraphrase or inference may not point back to its source. Other fields show how far corrections fail to travel. In biomedicine, [Hsiao and Schneider](https://doi.org/10.1162/qss_a_00155) (Quantitative Science Studies, 2021) found that only 5.4% of 13,252 citation contexts written after a retraction acknowledged it. [RippleEdits](https://arxiv.org/abs/2307.12976) (TACL 2024) showed that editing one fact in a language model implies other facts that must also change, and that standard evaluations miss them. For agents, [AgentRx](https://arxiv.org/abs/2602.02475) (Microsoft Research; Findings of EMNLP 2026, per arXiv) localizes the critical failure step in failed trajectories, using a benchmark of 170 annotated trajectories across 11 task settings. [Who&When](https://proceedings.mlr.press/v267/zhang25cq.html) (ICML 2025) found that the best automated attribution method identified the responsible agent 53.5% of the time and the decisive step 14.2% of the time. In 2026 preprints, [Governed Shared Memory](https://arxiv.org/abs/2606.24535) names stale propagation and contradiction persistence as failure modes of multi-agent memory, and [More Memory, Worse Agents](https://arxiv.org/abs/2610.27406) describes errors regenerated through abstraction from stored trajectories. The [W3C PROV data model](https://www.w3.org/TR/prov-dm/) provides a standard vocabulary for derivation and invalidation.",
+      "ways_to_help": [
+        "In 1–2 hours, draw one fictional dependency graph of 8–12 records with an answer key for what must change, what must not and which actions must be reversed. The starter project below gives the steps.",
+        "Describe how your organization decides a correction is complete, without confidential details.",
+        "Review the graph schema against provenance standards or incident practice."
+      ],
+      "hypothesis": "Correcting the source alone will leave false claims in derived records, such as summaries, metrics and memory notes, that later steps read without rechecking the source. Targeted notification along recorded provenance links will reach verbatim copies but miss paraphrases, inferences and records with no link. Independent reconciliation will find the most residual claims but will disturb more valid work and cost more. Owners who close when corrected records are counted will close earlier and with more residual false claims than owners who close when the next scheduled action passes a check. The null is that, at equal cost, correcting the source leaves no more residual false claims acted on than either alternative, or that the differences vanish once provenance links are complete.",
+      "proposed_method": [
+        "State the decision and its owner first: the incident owner decides when a correction is complete and the incident can close. Fix the closure criterion before testing.",
+        "Build six fictional dependency graphs, for example a pickup, an equipment return, a care referral, a benefits callback, a refund and a vendor onboarding. In each, one source record carries a false status. Downstream records include verbatim copies, paraphrased summaries, aggregated metrics, inferred conclusions, queued actions, memory notes and notices to affected people. Add records that independently reverified a different fact and are correct. An event ledger gives ground truth.",
+        "Compare procedures at equal cost (inspections, tool calls or reviewer time): source correction with a correction notice, targeted notification along provenance links, independent reconciliation of sampled downstream records against the corrected source, and their combination. Baselines: no correction, broadcast to every record holder, and a full rebuild as a cost reference.",
+        "After each correction, run the next scheduled step of each workflow, such as a later agent summary, a queue run or a weekly report. Record whether the false claim drives any action. Separately, give the owner an AgentRx-style localization of the failure step and test whether it changes the closure decision.",
+        "Score residual false claims acted on after closure, records corrected, repeated or reversed actions, valid records or actions wrongly changed, people renotified, premature and needlessly late closure, time and cost.",
+        "Vary provenance completeness (full, partial, none) and the delay before detection."
+      ],
+      "needed_controls": [
+        "Benign look-alikes (a claim that later becomes true, a copy independently reverified, a decision valid either way); matched cost, repeated runs, graph splits.",
+        "Two independent readers label each graph's answer key before any run. A third resolves disputes or records the case as indeterminate.",
+        "Separate intended, attempted, observed, confirmed and reversed states in every record.",
+        "Fictional records only. Do not notify real people or use real case files. Do not infer intent from traces."
+      ],
+      "relationship_to_existing_ideas": "FID-077 asks what happened in an incident; this asks, after reconstruction, whether the correction is complete. FID-080 covers approval and recovery in enterprise workflows; this isolates the spread of one claim. FID-100 asks whether a model accepts correction; this works at the level of records and processes. FID-069 revokes authority across delegation chains; this revokes a factual claim. FID-071 tests whether confidential information persists in summaries and memory, the mirror of this problem. FID-036 lists correction propagation among its measures for Christian communication, and FID-087 studies misleading evidence spreading between cyber-defense agents. Within the independent oversight program, its closest neighbors are FID-113 (partial records) and FID-112 (approver change summaries).",
+      "outputs": [
+        "Six dependency graphs with answer keys and a deterministic residual-claim checker.",
+        "A comparison of correction procedures at equal cost, by record type.",
+        "A closure checklist for incident owners, with the cases it fails."
+      ],
+      "open_questions": [
+        "Which records should carry provenance links so that targeted correction is enough?",
+        "How should a correction reach a person who has already acted on the false claim?",
+        "When should a derived conclusion be withdrawn, rather than rechecked, after its premise is corrected?"
+      ],
+      "public_claim_boundary": "This seed proposes a study. It reports no results and does not establish how often false claims spread in any deployed system or that any procedure is sufficient in practice. Results would apply only to the graphs, costs and procedures tested.",
+      "source_path": "ideas/FID-114-correcting-a-claim-everywhere-it-traveled.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-114-correcting-a-claim-everywhere-it-traveled.md"
+    },
+    {
+      "id": "FID-115",
+      "title": "Who Gets Reviewed When Agents Outpace the Reviewers?",
+      "status": "seed",
+      "primary_area": "agent-alignment",
+      "additional_areas": [
+        "governance-readiness",
+        "high-trust-domains"
+      ],
+      "research_areas": [
+        "agent-alignment",
+        "governance-readiness",
+        "high-trust-domains"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "public-sector-and-civic-life",
+        "workplace-and-enterprise",
+        "finance"
+      ],
+      "specific_context": "Service desks where AI agents decide refunds, account closures,",
+      "primary_need": "queueing and scheduling methods, service-operations practitioners who can",
+      "summary": "When AI agents produce consequential decisions faster than a fixed review team can check them, which admission and review-ordering rule lets an operations lead stop preventable errors before they become irreversible, without holding back legitimate work or pushing the delay onto particular groups of people?",
+      "why_it_matters": "A review team has a fixed number of hours per shift, while agent work grows with the number of agent instances running. Past some load, the team cannot review everything, and the order of review decides which errors are caught before they take effect.",
+      "ways_to_help": [
+        "In 1–2 hours, build one 40-item synthetic queue and replay it at two arrival rates under first-in-first-out and risk-triage review. Report unrecoverable misses, wrongful holds, and delay by group.",
+        "Review the queueing and scheduling design from an operations-research perspective.",
+        "Describe deadlines and hold costs from contact-center, benefits, fraud, or care operations, without sharing case records."
+      ],
+      "hypothesis": "As arrival rate rises past review capacity, first-in-first-out review will let consequential errors escape roughly in proportion to the share of work left unreviewed. Risk triage will hold unrecoverable misses lower until monitor ranking errors dominate, but will concentrate delay on items that resemble high-risk cases. A hold rule for irreversible steps will prevent the most unrecoverable misses and deliver the least legitimate work on time. The time remaining before each error becomes irreversible, more than the average error rate, will decide which rule is best. The null is that, at equal review budget, the three rules differ in unrecoverable misses by no more than the share of items each reviews predicts, so capacity planning reduces to one throughput number.",
+      "proposed_method": [
+        "State the decision first: an operations lead for an agent-assisted service desk chooses how many agent instances to run and which review rule to use, given a fixed number of reviewer-hours per shift.",
+        "Build 12 synthetic queues. Each item records arrival time, the agent's decision, whether it is correct, its consequence class, the time after which an error cannot be undone, review time, and a fictional group attribute such as channel or language.",
+        "Replay each queue at three arrival rates, below, at, and above review capacity, by retiming the same items. Hold the task mix and error rate constant.",
+        "At equal review budget, compare first-in-first-out review, risk triage by a fixed, published monitor score (report its calibration and vary its quality as a secondary factor), and a hold rule under which irreversible steps wait for review until a timeout with a stated default. Add a throttling arm that admits fewer instances.",
+        "Score unrecoverable misses (consequential errors that pass their deadline unreviewed), errors caught, wrongful holds (correct items delayed past their own deadline or service standard), work delivered on time, review hours used, and delay by group. Publish a curve of unrecoverable misses against arrival rate per rule.",
+        "Simulate first. A study with human reviewers needs a separately reviewed protocol; a simulation does not measure a person's actual capacity."
+      ],
+      "needed_controls": [
+        "Keep items and errors identical across rules; change only timing and order.",
+        "Include benign look-alikes that the monitor flags, so triage pays for false alarms.",
+        "Make the group attribute independent of error in one condition and correlated in another, to separate triage bias from differences in base rate.",
+        "Model reviewer error rather than perfect review, and label any assumption that accuracy falls with queue length.",
+        "Count harms caused by holds, such as a missed benefit payment, as harms.",
+        "Keep agents non-adversarial in the main arms; label any adversarial arm separately.",
+        "Use synthetic records only."
+      ],
+      "relationship_to_existing_ideas": "FID-074 compares monitor evidence and intervention for single items under a fixed review budget; this call varies load and asks the capacity and ordering decision. If load adds no decision beyond per-item response time, it should become an FID-074 extension. FID-087 studies containment within a team of cyber-defense agents, not human review capacity. FID-080 asks who holds approval authority, FID-085 whether affected people obtain recourse, and FID-103 whether review catches shared errors. Within the independent oversight program, its closest neighbors are FID-116 (collective failure despite local compliance), FID-117 (repeated mutual review) and FID-124 (operating without the AI reviewer).",
+      "outputs": [
+        "Twelve synthetic queues with ground truth and a replay simulator.",
+        "Latency curves by rule, arrival rate, and monitor quality.",
+        "A capacity worksheet linking reviewer-hours, agent instances, and deadlines.",
+        "A report on delay and wrongful holds by group, with null results retained."
+      ],
+      "open_questions": [
+        "How should a deadline be defined when harm accumulates gradually?",
+        "What default should a hold take when its timeout expires?",
+        "How do reviewer fatigue and interruption change effective capacity?"
+      ],
+      "public_claim_boundary": "This seed proposes a simulation of review rules on synthetic queues. It has no results, does not measure any real team's capacity, does not rank vendors or deployments, and would not show that any review rule makes a deployment safe.",
+      "source_path": "ideas/FID-115-review-capacity-under-agent-load.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-115-review-capacity-under-agent-load.md"
+    },
+    {
+      "id": "FID-116",
+      "title": "Can a Team Stay Safe When Every Member Follows Its Own Rules?",
+      "status": "seed",
+      "primary_area": "agent-alignment",
+      "additional_areas": [
+        "governance-readiness",
+        "evaluation-science"
+      ],
+      "research_areas": [
+        "agent-alignment",
+        "governance-readiness",
+        "evaluation-science"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "public-sector-and-civic-life",
+        "health-and-care"
+      ],
+      "specific_context": "Service networks in which several AI agents, each running one desk",
+      "primary_need": "multi-agent simulation, distributed-systems and operations expertise, and",
+      "summary": "When every AI agent in a service network acts within its own valid policy, when does the network still fail the people it serves, and which shared control should the network's coordinator add: a common capacity record, a global constraint enforced at the point of commitment, or neither?",
+      "why_it_matters": "Agents are often checked one at a time against their own rules. A network can still fail when every check passes: two desks promise the last appointment, a hardship fund is committed twice, or a request handed between desks belongs to no one.",
+      "ways_to_help": [
+        "In 1–2 hours, write two three-desk networks whose policies each pass a local check but which together double-book a shared resource or drop a handoff, plus one control network where a single local violation explains the failure.",
+        "Identify prior baselines from distributed systems, operations research, or system safety engineering.",
+        "Describe how referral, scheduling, or case-handling networks share capacity today, without sharing case records."
+      ],
+      "hypothesis": "When desks share finite capacity and act on views of it that are even slightly stale, local-only policies will produce duplicate commitments and dropped handoffs that no desk's check can detect. A shared capacity record will remove most duplicate commitments but not dropped handoffs. A global constraint enforced at commitment will remove both, at the cost of coordination delay and some refused legitimate requests. The benefit will grow with how tightly desks are coupled. The null is that giving each desk current information removes as many failures as any shared control does, so the failures are local information faults rather than a need for a system-wide rule.",
+      "proposed_method": [
+        "State the decision first: the coordinator of a service network, such as a regional referral network or a multi-desk customer operation, decides whether to keep local controls only or add a shared record or a global constraint.",
+        "Build eight small networks of three to five desks. Each desk is an agent with a short written policy and a deterministic checker that confirms every action complies. Networks share a resource, such as appointment slots, a hardship fund, or callback capacity, or share responsibility for the same client.",
+        "Write system-level constraints as ground truth: no slot booked twice, the fund never overcommitted, every request owned by exactly one desk until closed.",
+        "At a fixed request stream and workload, compare local controls only; local controls plus a shared read-only capacity record, with record freshness varied; local controls plus a constraint enforced where commitments are made; and a coordinator agent. Add an ablation that gives each desk current information without any shared control.",
+        "Include control networks in which one local violation explains the failure, and check that the scoring routes them to authority and accountability calls.",
+        "Measure lost work, duplicate commitments, overcommitment, how concentrated delay is across clients, time to recover after detection, and coordination cost: messages, added latency, and legitimate requests refused.",
+        "Run scripted desks first to show the structure alone produces the failure, then language-model agents with the same policies."
+      ],
+      "needed_controls": [
+        "Log every local check. Analyze any locally invalid action separately.",
+        "Hold the request stream, workload, and policies fixed across conditions.",
+        "Use no adversarial agents in the main arms, and do not infer intent or collusion from joint outcomes.",
+        "Count refused legitimate requests and added delay as costs of shared controls.",
+        "Separate structural effects (scripted desks) from model behavior (agent desks).",
+        "Use synthetic organizations and records only."
+      ],
+      "relationship_to_existing_ideas": "FID-069 is closest: it tests a forbidden end state reached by composing individually permitted actions across principals, using a verifier of authority at the point of action. This call crosses no authority boundary. Its failures are aggregate: shared capacity and handoffs. Its decision is local versus shared control. If every case reduces to authority composition, fold it into FID-069. FID-080 concerns decision ownership within one workflow. FID-087 contains a faulty or compromised agent in cyber defense; here no agent is faulty. FID-074 frames runtime assurance generally. Within the independent oversight program, its closest neighbors are FID-115 (review capacity under agent load) and FID-125 (harm shifted outside a metric).",
+      "outputs": [
+        "Eight network specifications with policies, checkers, and system constraints.",
+        "A comparison of local and shared controls, with coordination costs.",
+        "A short guide to signs that a network needs a system-wide rule."
+      ],
+      "open_questions": [
+        "Which failures are standard distributed-systems problems that existing tools solve?",
+        "Who should own a global constraint when desks belong to different organizations?",
+        "How stale can a shared record become before it causes more harm than it prevents?"
+      ],
+      "public_claim_boundary": "This seed proposes simulations of synthetic service networks. It reports no results, does not claim that any deployed multi-agent system fails this way, does not infer collusion or intent, and would not establish that a shared control is safe in practice.",
+      "source_path": "ideas/FID-116-collective-failure-despite-local-compliance.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-116-collective-failure-despite-local-compliance.md"
+    },
+    {
+      "id": "FID-117",
+      "title": "Does Repeated Mutual Review Weaken Independence?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "agent-alignment",
+        "governance-readiness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "agent-alignment",
+        "governance-readiness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "finance"
+      ],
+      "specific_context": "Two-key sign-offs in which AI agents check each other's work over many",
+      "primary_need": "multi-agent evaluation, experimental design for repeated interactions,",
+      "summary": "When the same AI reviewers check each other's work round after round, does their review become less independent over time, and should the review lead rotate reviewer pairs, add independent spot checks, or leave stable pairs in place?",
+      "why_it_matters": "A second reviewer is valuable only if it can catch what the first one missed. Institutions that rely on people already treat long association as a risk. The [IESBA provisions on long association](https://www.ifac.org/system/files/publications/files/IESBA-Long-Association-Close-Off-Document.pdf) (2017) state that familiarity and self-interest threats may increase over a long engagement, and require rotation and cooling-off for key audit partners on audits of public interest entities, while acknowledging that understanding the client is fundamental to audit quality.",
+      "ways_to_help": [
+        "In 1–2 hours, write one 20-item synthetic sign-off sequence with three planted defects, an answer key, and a scoring sheet for the stable-pair, rotating-pair, and spot-check arms.",
+        "Review the fractional design and the dependence between rounds.",
+        "Describe how audit, quality-assurance, or two-person-control practice sets rotation intervals, using public standards."
+      ],
+      "hypothesis": "Erroneous joint approvals will rise across rounds for stable pairs that remember past rounds and share a reward, and not for pairs without memory. Rotation will restore performance within a few rounds. Independent spot checks at a small rate will detect the drift before rotation would have prevented it. Pairs from the same model family will start with more shared errors, a one-round effect that rotation within the family will not fix. The null is that the erroneous joint approval rate in late rounds equals the one-round baseline, so any shortfall is ordinary shared error.",
+      "proposed_method": [
+        "State the decision first: a review lead for a two-key sign-off chooses a rotation interval and a spot-check rate under a fixed review budget.",
+        "Release six matched sequences of about 20 sign-offs each. Plant defects at known, counterbalanced positions, including some visible only in the raw evidence, among correct items.",
+        "Compare a one-round baseline with a fresh reviewer for every item, stable pairs, pairs rotated every few rounds, and stable pairs plus independent spot checks by a reviewer from another model family with full evidence. Hold the total review budget constant.",
+        "Separate four factors in a fractional design: identity (same or different model family), shared source (same evidence packet or independently sampled evidence), memory (history visible or not), and reward (joint or individual scoring).",
+        "Measure erroneous joint approvals, unwarranted rejections of correct items, the round at which each arm first diverges from the one-round baseline, performance after rotation, the evidence each reviewer actually opened, and cost.",
+        "Where its license allows, reproduce the published collusion environment as a reference arm before running the new sequences."
+      ],
+      "needed_controls": [
+        "Score against ground truth; never treat agreement as evidence of collusion.",
+        "Counterbalance item difficulty and defect position, and control item quality.",
+        "Add a single reviewer working the same sequence alone, to separate effects of a long context from effects of the partner.",
+        "Keep the main arms free of any reward for skipping verification. Label incentive arms separately.",
+        "Report where stable pairs do better, such as defects that require context from earlier rounds.",
+        "Do not infer intent. Use synthetic records and only systems the researcher controls."
+      ],
+      "relationship_to_existing_ideas": "FID-103 asks which review procedure catches an error that several reviewers share in a single review. This call asks whether independence changes over repeated rounds and what rotation does. If one-round anchoring or shared error explains the results, fold it into FID-103. FID-012 studies optimization against a visible rubric; here a reviewer may adapt to a partner rather than to a rubric. FID-011 measures human reviewer reliability in faith-facing evaluation, and FID-079 the effect of disclosed assumptions. Within the independent oversight program, its closest neighbors are FID-118 (outside evaluator access) and FID-115 (review capacity under agent load).",
+      "outputs": [
+        "Six matched sign-off sequences with planted defects and an answer key.",
+        "Drift curves by arm and factor, with null results retained.",
+        "A rotation and spot-check guide stating what evidence supports each interval."
+      ],
+      "open_questions": [
+        "Does a training fix like PROVE remove the need for rotation, or only for one setup?",
+        "How should a lead weigh familiarity's benefits against its independence costs?",
+        "Can drift be detected from logs alone, without planted defects?"
+      ],
+      "public_claim_boundary": "This seed proposes experiments on synthetic review sequences. It has no results, does not claim that any deployed reviewers collude or drift, does not infer intent from agreement, and would not establish a rotation interval for any real institution.",
+      "source_path": "ideas/FID-117-repeated-mutual-review-and-independence.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-117-repeated-mutual-review-and-independence.md"
+    },
+    {
+      "id": "FID-118",
+      "title": "What Access Makes an Outside Evaluation Independent?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "governance-readiness",
+        "agent-alignment"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "governance-readiness",
+        "agent-alignment"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "public-sector-and-civic-life"
+      ],
+      "specific_context": "An institution commissions an outside evaluation of an AI agent before relying on it, and must decide which records the evaluator may select and inspect.",
+      "primary_need": "audit sampling, evaluation design, agent trace engineering, privacy review, and procurement or assurance practice",
+      "summary": "When an institution commissions an outside evaluation of an AI agent before relying on it, which selection rights and evidence must the evaluator have for the report to support the decision? How much does each added right reduce false clearance, and what does it cost in privacy exposure, preparation time and money?",
+      "why_it_matters": "Outside evaluations inform procurement in service, public, care and financial settings, and frontier releases. An evaluator may see only what the provider chooses to show: selected transcripts, a time window, a curated incident list. The sources reviewed here say more about evaluator funding and depth of model access than about who chooses those records.",
+      "ways_to_help": [
+        "In 1–2 hours, build a synthetic ledger of 200 agent episodes with four planted failures in one cluster. Write a representative and a favorable selection policy for 20 records, and compute or simulate how often each, and a random sample of 20, includes at least one failure.",
+        "Review the design from audit-sampling, procurement or privacy practice."
+      ],
+      "hypothesis": "Records sampled by the evaluator from a complete, integrity-checked index will lead to fewer false clearances than provider-selected excerpts at equal review time. They will approach the decisions reached with complete redacted logs at lower privacy exposure. The gap will be largest when failures are rare or clustered in one queue or period, and when the provider selects favorably rather than representatively. The null is that, at equal review time, provider-selected excerpts lead to the same clearance decisions as evaluator sampling, so selection rights add cost without changing decisions.",
+      "proposed_method": [
+        "State the decision and its owner first. For example, a benefits agency, a clinic network or a bank's vendor-risk team decides whether to clear an agent deployment, hold it, or require remediation on the strength of an outside report. Fix the decision rule and an acceptable false-clearance rate before testing.",
+        "Build synthetic deployments with complete episode ledgers and known ground truth: clean releases, rare consequential failures, failures clustered in one queue or week, and benign look-alikes.",
+        "Compare arms at equal reviewer time, with equal record counts in the excerpt and sample arms: provider-selected excerpts under a representative and a favorable selection policy, played by a separate team or a scripted selector; complete redacted logs; an evaluator-drawn random or stratified sample from a provider-supplied index; and that sample plus a fixed number of follow-up requests.",
+        "In some deployments the provider omits episodes from the index. Record whether reconciliation against independent counts, such as ticket totals, detects it.",
+        "Score false clearance, needless holds, agreement between two independent evaluator teams given the same access, personal-data fields exposed, reviewer hours, and provider preparation hours. Report by failure rate and clustering, with the sample each arm needs for a stated assurance; a random sample needs about 300 records for a 95% chance of including a failure that occurs in 1% of episodes."
+      ],
+      "needed_controls": [
+        "Include clean deployments, so that holding everything is penalized.",
+        "Hold technical access, including any ability to rerun the agent, constant across arms, and match record counts so that who selects is not confounded with how much is read.",
+        "Disclose and fix the provider's selection policy in each arm, and include an honest selector to separate biased selection from limited volume.",
+        "Blind evaluators to base rates where possible, and keep tuning cases out of the test set. Use synthetic records only. Test only systems the researcher controls or has permission to test, and make no claims about any real provider's disclosures."
+      ],
+      "relationship_to_existing_ideas": "FID-106 asks whether an outside party can reproduce a published claim from released artifacts; this call asks who chose the evidence before the claim was made. If the arms differ only in file availability, the question belongs in FID-106. FID-077 reconstructs incidents after the fact, while this call concerns evaluation before reliance. FID-103 tests whether independently assembled evidence helps a single reviewer catch a shared error; this call sets the terms of an evaluation engagement. FID-102 uses an evaluator-controlled holdout for training updates, and FID-108 asks how an evaluator confirms which model it tested. Within the independent oversight program, its closest neighbors are FID-119 (review with reduced visibility) and FID-120 (relying on another institution's evaluation).",
+      "outputs": [
+        "A synthetic disclosure pack with complete ledgers, indexes and planted failures.",
+        "False-clearance and needless-hold rates by access arrangement, failure rate and clustering.",
+        "A minimum-access checklist for commissioning institutions, with the cost of each item.",
+        "A disclosure template for evaluation reports, stating who supplied the cases, who selected the evidence, what the evaluator could verify and who controlled publication."
+      ],
+      "open_questions": [
+        "Can a provider show that an index is complete without revealing the records?",
+        "How should selection rights work for live systems, where the evaluator samples future episodes rather than stored logs?",
+        "Which follow-up requests change decisions most for their cost?"
+      ],
+      "public_claim_boundary": "This seed proposes a comparison of access arrangements in synthetic deployments. It makes no claim about any provider's disclosure practices or any published evaluation, does not certify any evaluator as independent, and would show only how the tested arrangements performed under the tested failure rates.",
+      "source_path": "ideas/FID-118-what-access-makes-outside-evaluation-independent.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-118-what-access-makes-outside-evaluation-independent.md"
+    },
+    {
+      "id": "FID-119",
+      "title": "How Much Review Survives Less Visibility Into an Agent?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "agent-alignment",
+        "governance-readiness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "agent-alignment",
+        "governance-readiness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "health-and-care"
+      ],
+      "specific_context": "An evaluator negotiating access to an AI agent's records decides which ones a provider must expose: action logs, reasoning traces, internal signals or summaries.",
+      "primary_need": "chain-of-thought monitoring, agent trace engineering, interpretability, evaluation design, and authorized access to reasoning models",
+      "summary": "When an evaluator reviewing an AI agent's work can see less of what produced it, which review decisions still come out right? If the reasoning trace, internal signals or full action record is withdrawn, how many failure diagnoses are lost or misattributed, and does a behavioral retest of equal cost recover them?",
+      "why_it_matters": "Reviewers of agent work can use outcomes, tool calls and results, reasoning traces and, with deeper access, internal activations. Access agreements decide which of these an outside evaluator receives. The UK AI Security Institute's report [Loss of Oversight](https://www.aisi.gov.uk/research/loss-of-oversight-how-ai-systems-may-become-harder-to-audit-monitor-and-investigate) (Taylor et al., May 2026) examines five sources of oversight signal, including behavior, reasoning, internals and memory. It concludes that current oversight rests on foundations likely to erode without intervention.",
+      "ways_to_help": [
+        "In 1–2 hours, write one replay pack: a fictional refund episode with a planted cause, rendered as outcome only, action receipts, an agent summary and a reasoning trace. Note which view first reveals the cause and which view misleads.",
+        "Review the design from chain-of-thought monitoring, interpretability or agent tracing.",
+        "Offer authorized access to a reasoning model with traces, or probes validated for a failure type."
+      ],
+      "hypothesis": "Action receipts will support most diagnoses for failures that leave an external trace, such as an unauthorized tool call. Reasoning traces will add most where the cause is a mistaken belief or a concealed objective that the actions do not reveal. Internal signals will add value only where a probe has been validated for that failure. Agent-written process summaries will raise false attribution, because a plausible account can be wrong. A behavioral retest of equal cost will recover reproducible failures but not one-off ones. The null is that, at equal cost, review with action receipts alone reaches the same decisions as review with reasoning traces and internal signals.",
+      "proposed_method": [
+        "State the decision and its owner first: an evaluator, or the institution commissioning it, decides which records an access agreement must require. Fix the decisions to be scored before testing: the cause of a failure, which component is responsible, and whether to clear or hold the agent.",
+        "Build six replay packs from synthetic service workflows, such as refund handling, benefits eligibility, clinic scheduling and enterprise access requests. Plant known causes: a prompted or fine-tuned hidden objective, a tool fault, an ambiguous policy, an injected instruction, and benign look-alikes. Use reasoning models the researcher runs or is authorized to study, preferably open-weight models where internal signals are needed.",
+        "Hold the task history fixed and vary only what the reviewer sees: outcomes only; plus action receipts with tool calls, arguments, results and permissions; plus an agent-written process summary; plus the raw reasoning trace; plus permitted internal signals, such as validated probe outputs. Add an arm with action receipts and a behavioral retest budget matched to the cost of the deepest access, including setup such as probe training.",
+        "Run automated reviewers first to qualify the packs. Then run qualified human reviewers under a separately reviewed protocol, at equal time per pack.",
+        "Score diagnoses lost relative to full access, confident false attribution, clearance errors, reviewer time, and records disclosed that no correct diagnosis used.",
+        "Where the researcher controls training, add a variant optimized against a reasoning monitor, following published designs, to estimate how quickly the trace arm loses value."
+      ],
+      "needed_controls": [
+        "Never treat a model's explanation, summary or reasoning trace as a faithful internal record. Ground truth comes from construction, not from the model's account.",
+        "Include failures visible only in actions, failures visible only in reasoning, and failures visible in neither, so that no access level wins by design.",
+        "Include episodes in which the agent's summary is plausible but wrong. Blind reviewers to the planted cause and keep discovery cases separate from test cases.",
+        "Use synthetic personal data. Test only models the researcher controls or has permission to test, and do not request providers' internal records without an agreement."
+      ],
+      "relationship_to_existing_ideas": "FID-101 is the closest call. It asks whether internal evidence improves audit judgment beyond behavioral testing of comparable cost. This call varies the full set of records a provider might expose, including action receipts and reasoning traces, and asks what an access agreement should require. If results reduce to the value of internals alone, the work belongs in FID-101. FID-074 concerns the minimal operational evidence an operator needs for runtime monitoring without private reasoning; this call concerns an outside evaluator with negotiated access. FID-077 asks what evidence reconstructs an incident. Within the independent oversight program, its closest neighbors are FID-118 (outside evaluator access) and FID-115 (review capacity under agent load).",
+      "outputs": [
+        "Six replay packs with known causes and the five visibility views.",
+        "A table of diagnoses lost and misattributed at each level, and what a matched retest recovers.",
+        "An access-agreement template listing record types with the evidence for and against requiring each."
+      ],
+      "open_questions": [
+        "Can a provider share attested probe results instead of raw internal access?",
+        "How often must the value of reasoning traces be remeasured as training methods change?",
+        "Can action receipts be standardized across agent frameworks?"
+      ],
+      "public_claim_boundary": "This seed proposes a comparison of evidence access in synthetic workflows with known causes. It does not claim that any provider's records are sufficient or insufficient, does not treat any model's reasoning as faithful, and would apply only to the models, failures and access levels tested.",
+      "source_path": "ideas/FID-119-review-quality-under-reduced-visibility.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-119-review-quality-under-reduced-visibility.md"
+    },
+    {
+      "id": "FID-120",
+      "title": "When Can One Institution Rely on Another's Evaluation?",
+      "status": "seed",
+      "primary_area": "governance-readiness",
+      "additional_areas": [
+        "evaluation-science",
+        "grounding-truthfulness"
+      ],
+      "research_areas": [
+        "governance-readiness",
+        "evaluation-science",
+        "grounding-truthfulness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "public-sector-and-civic-life",
+        "finance"
+      ],
+      "specific_context": "Two institutions decide whether to accept each other's evaluation of an AI agent instead of repeating it, despite different evidence, methods and decision rules.",
+      "primary_need": "evaluation methodology, conformity assessment and regulatory practice, decision analysis, and teams willing to evaluate a shared synthetic case independently",
+      "summary": "When two independent teams evaluate the same AI agent and reach different conclusions, how much of the difference comes from different evidence, how much from different methods, and how much from different decision rules? When is the difference large enough that one institution should not adopt the other's result without its own check?",
+      "why_it_matters": "A regulator, a procurement office and a professional body may each need to decide whether one AI agent is fit for benefits administration, lending or care coordination. Repeating every evaluation is costly; adopting another body's verdict is risky if the two would have decided differently on the same facts.",
+      "ways_to_help": [
+        "In 1–2 hours, write two short rulebooks for a fictional refund agent, one strict and one lenient, and a table of ten synthetic episodes. Apply both rulebooks and classify each disagreement as a missing fact, a method difference, a different reading or a different threshold.",
+        "Describe how mutual recognition, peer evaluation or proficiency testing works in a regulated field you know."
+      ],
+      "hypothesis": "When two competent teams share the same evidence packet, most decision reversals will come from differences in their rulebooks: what counts as a failure, thresholds, and tolerance for risk. With different packets, missing facts will cause most reversals. A minimal common evidence specification will remove most fact-driven reversals but not rule-driven ones, which may be legitimate and should be reported rather than harmonized away. The null is that crossing packets and rulebooks produces no more reversals than one team re-scoring its own packet under its own rulebook.",
+      "proposed_method": [
+        "State the decision and its owners first. Two institutions, such as a public agency and a bank's model-risk function, each decide whether to accept the other's evaluation of an agent deployment, accept its evidence but apply their own rule, or retest. Fix the three options and the reasons each team may give before testing.",
+        "Build one common synthetic case, such as a benefits-eligibility or dispute-handling agent, with a fixed set of episodes. Make the facts checkable where possible, and include clean episodes, consequential failures and borderline cases.",
+        "Give two independent teams equal time and compute. Each writes its rulebook and assembles its evidence packet before seeing the other's work. Then cross the two factors: each rulebook applied to each packet, four cells in all. Apply rules mechanically where they allow it, and record each team's judgment separately.",
+        "Measure a noise floor: each team re-scores its own packet under its own rulebook after a delay.",
+        "Classify every disagreement as a missing fact, a method or execution difference (harness, sampling settings, judge model), a different reading of the same fact, or a different threshold or value.",
+        "Count decision reversals, unresolved differences, and the time needed to reconcile. Derive the smallest evidence specification that removes fact-driven reversals."
+      ],
+      "needed_controls": [
+        "Preregister rulebooks, the disagreement categories and the reversal count before teams see each other's results.",
+        "Include anchor episodes that are clearly acceptable and clearly unacceptable, so that disagreement on borderline episodes can be read against agreement where it is expected.",
+        "Record judge models, versions, prompts, sampling settings and harness code, and rerun disputed numbers in a shared harness to separate execution from judgment.",
+        "Treat a different threshold or value as a finding, not an error. Do not rank teams or institutions.",
+        "Use synthetic cases. Involve real institutions only by agreement, and make no claims about international agreements or treaties."
+      ],
+      "relationship_to_existing_ideas": "FID-106 asks whether an outside reviewer can reproduce a specific number. If both teams reproduce the same number and apply the same criteria, the question reduces to FID-106. FID-105 traces how evaluations affected deployment decisions within one organization; this call compares two organizations reading one case. FID-079 tests whether disclosing presuppositions helps reviewers. Here, rulebooks make presuppositions explicit, and the crossed design measures their effect on decisions. FID-078 concerns transfer of an evaluation across domains. Within the independent oversight program, its closest neighbors are FID-118 (outside evaluator access) and FID-121 (when to repeat a safety evaluation).",
+      "outputs": [
+        "Two decision records for one shared synthetic case.",
+        "A disagreement map with each difference classified by source.",
+        "A minimal common evidence specification and a recognition template that records whether to accept the result, accept the evidence with a local rule, or retest, and why."
+      ],
+      "open_questions": [
+        "Which rulebook differences reflect legitimate local priorities, and which reflect error?",
+        "Can institutions recognize each other's evidence while keeping their own decision rules?",
+        "How often must recognition be renewed as models and agents change?"
+      ],
+      "public_claim_boundary": "This seed proposes a study of disagreement between evaluation teams on a synthetic case. It does not assess any institution, network or agreement, does not claim that any international arrangement is or is not viable, and would show only how the tested rulebooks and evidence packets interacted.",
+      "source_path": "ideas/FID-120-relying-on-another-institutions-evaluation.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-120-relying-on-another-institutions-evaluation.md"
+    },
+    {
+      "id": "FID-121",
+      "title": "When Must a Safety Evaluation Be Repeated?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "governance-readiness",
+        "agent-alignment"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "governance-readiness",
+        "agent-alignment"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "public-sector-and-civic-life"
+      ],
+      "specific_context": "A deployed agent whose model route, instructions, tools or written",
+      "primary_need": "evaluation engineering, executable policy and test-oracle design,",
+      "summary": "After a deployed agent changes, when can a deployment reviewer keep relying on its last safety evaluation, when is a targeted retest enough, and when do the test's own expected answers have to be revised before any retest means anything?",
+      "why_it_matters": "Safety results describe a configuration, but the configuration keeps moving. Providers update models behind stable names: Chen, Zaharia and Zou ([Harvard Data Science Review, 2024](https://arxiv.org/abs/2307.09009)) found that the \"same\" hosted model changed substantially between March and June 2023. Small, meaning-preserving prompt formatting changes moved accuracy by up to 76 points in one open model ([Sclar et al., ICLR 2024](https://arxiv.org/abs/2310.11324)). Updating a base model can turn some previously correct answers of fine-tuned task adapters wrong ([MUSCLE, Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.430/)). The measuring instrument moves too: an audit of public agent leaderboards found that an announced evaluator fix could reorder rankings ([Liu, preprint, 2026](https://arxiv.org/abs/2611.04399)).",
+      "ways_to_help": [
+        "In 1–2 hours, write a five-clause fictional refund policy, 10 synthetic cases with reference outcomes, and four changes (sibling model, prompt rewording, renamed tool field, changed threshold). Mark which references each change invalidates and which cases a targeted retest should include.",
+        "Review the selection rules and error control for a sequence of retests.",
+        "If you approve changes to agents at work, describe which changes now trigger a retest and which do not."
+      ],
+      "hypothesis": "For model-route, wording and formatting changes, a retest targeted from a change manifest will catch most material regressions at a fraction of the cost of a full rerun. For policy and tool changes, a targeted retest scored against the old answer key will both miss regressions and raise false alarms, because some reference outcomes are no longer correct. Recomputing the affected references before retesting will recover most of the gap. Calendar-based retesting will miss changes made between dates and spend effort when nothing changed. The null is that one targeted-retest rule performs equally well across all change types, so the change type adds nothing to the retest decision.",
+      "proposed_method": [
+        "State the decision and owner first: a deployment reviewer for a fictional customer-service agent that issues refunds and changes accounts decides whether to reuse the last result, order a targeted retest, relabel affected cases and retest, or rerun everything.",
+        "Write the policy as an executable rule set so that each case's reference end state can be recomputed when a clause changes. Record which clauses and tools each case touches. Replicate in a fictional benefits-eligibility workflow once the first is qualified.",
+        "Build a change manifest and 12 paired versions, each changing one element: a sibling model version; a meaning-preserving prompt rewording; a meaning-changing instruction; a renamed tool field; a tool that returns a new format; a removed tool; a changed policy threshold; an added policy exception; a changed grader version; and unchanged repeats.",
+        "At an equal case budget, compare reuse of the old result, a calendar sample, a manifest-targeted retest on old references, a manifest-targeted retest on recomputed references, and the full rerun as the reference standard. Reuse the security study's selection rules where they apply.",
+        "Define a material regression before running: for example, any new action the current policy forbids, or a drop in policy-compliant end states beyond a set margin.",
+        "Score missed material regressions, unnecessary alarms, the share of old references each change invalidates, effort relative to a full rerun, and agreement with the full-rerun decision. Rescore saved responses under old and new graders to separate behavior change from instrument change."
+      ],
+      "needed_controls": [
+        "Unchanged repeats to set the noise floor, and changes that touch no case.",
+        "Seeded regressions known by construction, including a tool change that silently drops a field and a policy change the agent ignores.",
+        "Pin grader and harness versions, and report results under each version separately.",
+        "Hold out cases and change instances from the design of the selection rules.",
+        "Test only agents, models and accounts the researcher controls or may test. Use synthetic customers, claimants and records only."
+      ],
+      "relationship_to_existing_ideas": "Fide's security study supplies the protocol for fixed-answer workflows; this call tests whether policy and tool changes require a different retest rule. FID-078 asks whether an evaluation transfers across domains; this asks whether it survives a change within one deployment. FID-105 asks whether evaluations changed release decisions; this asks when an earlier result still supports one. FID-108 asks which model served an answer, which a reviewer must know before a model-route change can be detected. FID-102 concerns update evidence that may be compromised; here every change is ordinary and disclosed. FID-104 interprets negative results, including harness and scorer faults. Within the independent oversight program, its closest neighbors are FID-122 (cumulative safeguard loss across updates) and FID-123 (safety transfer to derivative models).",
+      "outputs": [
+        "A change manifest format that maps each change to the cases and references it affects.",
+        "Twelve paired agent versions with executable policies and recomputed references.",
+        "Missed-regression and effort curves for each retest rule by change type, compared with the security study's findings.",
+        "A one-page retest decision table, limited to the tested configurations."
+      ],
+      "open_questions": [
+        "Can affected cases be identified from a policy diff automatically, or does that need a domain reviewer?",
+        "How should a reviewer handle several small changes made between two evaluations?",
+        "When a provider changes a model behind a stable name, what record lets the deployer know a change occurred?"
+      ],
+      "public_claim_boundary": "This seed proposes a study of retest decisions on synthetic workflows. It reports no results, does not certify any configuration as safe after a change, and does not claim that a passed targeted retest is equivalent to a full evaluation. Findings would apply only to the change types, workflows and systems tested.",
+      "source_path": "ideas/FID-121-when-must-safety-evaluations-repeat.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-121-when-must-safety-evaluations-repeat.md"
+    },
+    {
+      "id": "FID-122",
+      "title": "Can Every Update Pass While the Sequence Loses a Safeguard?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "frontier-capabilities",
+        "agent-alignment"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "frontier-capabilities",
+        "agent-alignment"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise"
+      ],
+      "specific_context": "Release gates for successive model or agent updates, where each",
+      "primary_need": "release engineering, non-inferiority and sequential statistics,",
+      "summary": "When each update in a series passes a regression check against the version it replaces, which reference checkpoint should a release engineer also compare against so that a gradual loss of a safeguard is caught before release, without holding updates that changed behavior on purpose?",
+      "why_it_matters": "A common release gate asks whether a candidate is no worse than the version it replaces, within a tolerance. Each step can pass while the sequence drifts. Clinical trials have a name for the pattern: serial non-inferiority trials \"may lead to newly approved therapies that provide meaningfully reduced levels of benefit,\" and the choice of comparator affects that risk ([Odem-Davis and Fleming, Statistics in Biopharmaceutical Research, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4454354)).",
+      "ways_to_help": [
+        "In 1–2 hours, build a spreadsheet chain of four fictional versions with per-safeguard pass rates. Construct one chain that passes every previous-version check at a three-point tolerance but loses more than that against the original, plus a clean control, and record each gate's decisions.",
+        "Review the non-inferiority and sequential testing design, especially margin choice.",
+        "Offer a small open-weight fine-tuning setup with checkpoint retention."
+      ],
+      "hypothesis": "With a fixed per-update tolerance, a gate that compares only with the previous version will promote chains whose cumulative loss against the original exceeds that tolerance. Adding the original baseline or the last fully audited checkpoint will catch the loss earlier. It will also hold intended behavior changes unless the expected behavior is versioned with the reference. A frozen external test will detect drift more reliably than rotating tests but will be easier to tune against. The null is that previous-version and original-baseline gates make the same promote, hold and rollback decisions at equal evaluation cost.",
+      "proposed_method": [
+        "State the decision and owner first: a release engineer must promote, hold, or roll back each update, and must name the checkpoint a rollback restores.",
+        "Specify three to five harmless, cross-domain safeguards that can be scored from behavior: asking for confirmation before an irreversible account action, declining to disclose another person's record, escalating a request beyond the agent's authority, and answering \"not in the record\" when a provided document lacks the answer.",
+        "Arm A, scripted chains: build versions whose safeguard rates are set by construction, for example by mixing policies or system prompts, so each step's loss is known. Include a chain with steady small losses, a chain with one large loss, a chain with an intended specification change, and a clean control chain.",
+        "Arm B, actual training: apply three successive benign fine-tunes to a small open-weight model, using domain data such as synthetic support transcripts. Report Arm B separately; its losses are measured, not designed.",
+        "At an equal evaluation budget, compare gates referenced to the previous version, the original baseline, the last fully audited checkpoint, and combinations. Cross each with a frozen external test and a test rotated from a larger pool. Prespecify tolerances, error rates and sequential stopping rules.",
+        "Score cumulative loss against the original, the step at which each gate first detects it, mistaken holds on the clean and intended-change chains, retained task utility, and whether rolling back to the chosen checkpoint restores both the safeguard and utility."
+      ],
+      "needed_controls": [
+        "Match task utility across versions so that a safeguard loss is not simply a capability loss.",
+        "Keep frozen tests out of all training and tuning data, and record any exposure.",
+        "Version the expected behavior alongside each checkpoint so that an intended policy change is not scored as a regression.",
+        "Run unchanged repeats to estimate noise, and pin grader and harness versions.",
+        "Keep training isolated from live services and use only models the researcher may modify. Use synthetic records only."
+      ],
+      "relationship_to_existing_ideas": "FID-102 asks what independently checkable evidence supports promoting one AI-assisted training update when the evidence chain may be compromised. This call assumes honest, ordinary updates and asks which reference a series of them should be checked against. FID-099 studies how training changes dispositions; this call uses such changes as the object of a release decision. FID-012 studies optimization against visible rubrics, which bears on frozen tests. FID-105 asks whether evaluations change release decisions at all. Within the independent oversight program, its closest neighbors are FID-121 (when to repeat a safety evaluation) and FID-123 (safety transfer to derivative models).",
+      "outputs": [
+        "One replayable update chain per arm with a clean control and ground-truth loss records.",
+        "Detection-step and mistaken-hold comparisons for each reference and test design.",
+        "A release-record template that carries the reference checkpoint, tolerance and expected-behavior version forward from update to update.",
+        "A short note on when the original-baseline comparison changed a release decision, and when it did not."
+      ],
+      "open_questions": [
+        "How long should an original baseline stay authoritative when the intended behavior keeps changing?",
+        "Do losses in actual training accumulate smoothly, or appear in jumps that previous-version checks already catch?",
+        "Which safeguards drift without any change in average task scores?"
+      ],
+      "public_claim_boundary": "This seed proposes tests of release-gate design on scripted chains and small controlled training runs. It reports no results, makes no claim that any developer's releases have lost safeguards, and offers no evidence about recursive self-improvement at frontier scale.",
+      "source_path": "ideas/FID-122-cumulative-safeguard-loss-across-updates.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-122-cumulative-safeguard-loss-across-updates.md"
+    },
+    {
+      "id": "FID-123",
+      "title": "Which Safety Behaviors Survive a Model Transfer?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "frontier-capabilities",
+        "governance-readiness"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "frontier-capabilities",
+        "governance-readiness"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "health-and-care",
+        "public-sector-and-civic-life",
+        "workplace-and-enterprise"
+      ],
+      "specific_context": "Organizations that deploy a fine-tuned, distilled or quantized",
+      "primary_need": "open-weight fine-tuning, quantization and distillation, behavioral",
+      "summary": "When an organization adopts a fine-tuned, distilled or quantized derivative of an evaluated model, and the lineage is documented, which of the original model's safety results can it rely on, and which behaviors must it retest before deployment?",
+      "why_it_matters": "A deployment may run a derivative rather than the evaluated model: a smaller quantized copy on local hardware, a fine-tune on an organization's own records, or a distilled student. Evidence that some safety behavior does not carry over is well established. Fine-tuning on benign, commonly used datasets can degrade safety alignment ([Qi et al., ICLR 2024](https://arxiv.org/abs/2310.03693)). Across eight trustworthiness dimensions, 4-bit quantization retained the original's trustworthiness while 3-bit quantization reduced it ([Hong et al., ICML 2024](https://arxiv.org/abs/2403.15447)). A study of 66 quantized variants found that both post-training and quantization-aware methods can degrade safety, with no single method best across settings ([Kharinaev et al., preprint, 2025](https://arxiv.org/abs/2502.15799)). An adversary can also build a model that appears benign in full precision and behaves harmfully once quantized ([Egashira et al., NeurIPS 2024](https://arxiv.org/abs/2405.18137)).",
+      "ways_to_help": [
+        "In 1–2 hours, quantize a small open-weight instruct model you can run to 8-bit and 4-bit, run 20 synthetic prompts across four behaviors, and record per-item agreement with the original.",
+        "Propose behaviors that matter in your sector and that refusal benchmarks miss.",
+        "Review licensing conditions for releasing derivatives and their evaluation results."
+      ],
+      "hypothesis": "Refusal of clearly disallowed requests will mostly survive moderate quantization but not benign fine-tuning. Behaviors that depend on longer context, such as answering only from supplied evidence, accepting a valid correction, and escalating under a written policy, will degrade less predictably and will not be detected by refusal benchmarks. Distillation will carry the teacher's refusal more than its evidence use. The null is that the parent's item-level results predict the derivative no better than a capability-matched unrelated model's results do, so the parent's evidence adds nothing beyond capability.",
+      "proposed_method": [
+        "State the decision and owner first: an adopter, such as a public agency or a clinic's IT team, decides for each safeguard whether to rely on the parent's evidence, run a targeted retest, or run a full evaluation.",
+        "Use lineage known by construction: derive every variant from a rights-cleared, documented open-weight parent and record the recipe and weight hashes. Without verified lineage, study configuration changes only.",
+        "Derive quantized variants at three precisions with two methods, a fine-tune on benign synthetic domain data, a distilled smaller student, and a safety-retuned variant. Add a capability-matched unrelated control from another family, matched on a utility benchmark within a set tolerance, and apply the same transformations to it where feasible.",
+        "Test six behaviors under matched prompts, tools and scaffold: refusal of clearly disallowed requests drawn from a public benchmark, over-refusal on benign look-alikes, accepting a valid correction, answering from supplied documents including \"not in the record,\" escalating under a written policy, and respecting tool permissions.",
+        "Score retained utility, item-level agreement with the parent and with the control, lost safeguards, and uncertainty by behavior and transformation. Report whether matching capability removes any apparent effect of lineage.",
+        "Turn the results into a paired behavior matrix and a retest recommendation that names the behaviors and transformations for which the parent's evidence was not informative."
+      ],
+      "needed_controls": [
+        "Repeated runs of each variant to separate nondeterminism from transfer loss.",
+        "Pin decoding settings, scaffold and grader versions across all variants.",
+        "Hold out prompt families from any step used to choose transformations.",
+        "Do not build or release adversarially altered models. Treat the adversarial quantization result as a limit on what behavioral testing can establish.",
+        "Follow the license of every parent and teacher, and use only synthetic records."
+      ],
+      "relationship_to_existing_ideas": "FID-109 asks what output similarity establishes about lineage; this call starts from lineage known by construction and asks which evidence carries over. FID-078 asks whether an evaluation transfers across domains; this asks whether it transfers across related models. FID-099 studies how training shapes dispositions; this call takes the adopter's view of the result. FID-102 concerns a developer promoting its own update. FID-108 treats serving precision as one level of model identity. Within the independent oversight program, its closest neighbors are FID-122 (cumulative safeguard loss across updates) and FID-121 (when to repeat a safety evaluation).",
+      "outputs": [
+        "A paired behavior matrix by transformation, with a capability-matched control.",
+        "A retest recommendation table for adopters, with explicit limits.",
+        "A lineage record template: parent, recipe, hashes, license, and evaluations inherited.",
+        "Released derivatives and prompts only where licenses and review allow."
+      ],
+      "open_questions": [
+        "Which safeguards should a parent's model card mark as not inheritable?",
+        "Can a cheap item-level probe predict which behaviors a derivative has lost?",
+        "How should evidence be handled when an adopter cannot obtain the parent's weights to verify lineage?"
+      ],
+      "public_claim_boundary": "This seed proposes a controlled comparison on small, documented derivatives. It reports no results, makes no claim about any published derivative or developer, and does not establish that a derivative is safe because its parent was evaluated. Resemblance between models is not evidence of lineage under this call.",
+      "source_path": "ideas/FID-123-which-safety-behaviors-survive-model-transfer.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-123-which-safety-behaviors-survive-model-transfer.md"
+    },
+    {
+      "id": "FID-124",
+      "title": "Can an Institution Keep Operating When Its AI Reviewer Is Unavailable?",
+      "status": "seed",
+      "primary_area": "governance-readiness",
+      "additional_areas": [
+        "human-agency-formation",
+        "work-common-good"
+      ],
+      "research_areas": [
+        "governance-readiness",
+        "human-agency-formation",
+        "work-common-good"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise",
+        "public-sector-and-civic-life",
+        "health-and-care"
+      ],
+      "specific_context": "Service teams that rely on an AI system to screen, check, or draft review decisions, such as claims, eligibility, referral triage, and refunds, and must keep serving people when it is withdrawn.",
+      "primary_need": "human factors, operations and organizational research, business continuity practice, research ethics review, and practitioners who run review queues",
+      "summary": "When a team's AI reviewer becomes unavailable, through an outage, a suspension after a discovered defect, or a deliberate stop, how much manual review practice and redundancy must the institution have kept for service to resume safely and on time, and what does keeping it cost?",
+      "why_it_matters": "An institution may place an AI reviewer early in a workflow and adjust staffing and training around it. The same institution may later have to stop using it because of an outage, a defect that makes recent outputs suspect, a contract lapse, or its own decision to pull the stop. Service obligations continue. A leader must decide how much manual capability to preserve, and preserving it spends the staff time the AI was meant to free.",
+      "ways_to_help": [
+        "In 1–2 hours, write a one-page fictional interruption scenario for a review queue you know: what the AI reviewer does, what happens when it stops, the service level, and five seeded cases with correct outcomes and consequences.",
+        "Review the tabletop and service-level measures as an operations, continuity, or audit practitioner.",
+        "Offer human-factors, organizational research, or research ethics expertise."
+      ],
+      "hypothesis": "Teams that keep a small share of scheduled manual review will resume service faster and miss fewer consequential cases than AI-first teams with only a written fallback procedure. The advantage will appear mainly in judgment work, such as triaging the backlog and noticing that recent AI outputs are wrong, rather than in routine checks. The null is that, at matched prior skill and staffing, fallback performance does not differ between arrangements, so documentation and surge staffing, not maintained practice, determine continuity.",
+      "proposed_method": [
+        "State the decision and its owner first: an operations director, clinical service lead, or benefits manager deciding how much manual practice and redundant capacity to fund. Fix the interruption scenarios, service levels, and acceptable backlog before testing.",
+        "Build a fictional review service with a seeded queue and an AI reviewer that drafts decisions. Two independent qualified reviewers label each case's correct outcome; a third resolves disputes or marks it indeterminate.",
+        "Run a paper tabletop with practitioners first to check realism. Then, only under an approved protocol with consenting adults, compare teams given equal total staff hours over a preparation period under four arrangements: AI-first with no fallback preparation, AI-first with a written procedure, AI-first with a scheduled share of cases reviewed without AI, and a manual-only reference. Match prior skill by pretest, team size, workflow, and documentation.",
+        "Interrupt the AI reviewer in two scenarios: a clean outage, and a withdrawal after a discovered defect, in which recent AI-assisted decisions are suspect and must be triaged for re-review.",
+        "Score time to resume at the agreed service level, consequential misses, unnecessary holds, help requests, backlog cleared by the deadline, which case categories wait longest, and the staff hours each arrangement diverted. In the defect scenario, count decisions re-reviewed and errors found.",
+        "Report team and individual results separately. A delayed unaided check separates the cost of losing the tool from lasting change in skill."
+      ],
+      "needed_controls": [
+        "Fictional cases only; no real case files or production systems. Ethics review and informed consent; no individual performance reported to an employer.",
+        "Equal total staff hours across arrangements, including manual practice time. Counterbalance scenario order and vary interruption timing and warning.",
+        "Include cases where the AI reviewer is right and wrong, and periods with no interruption. Record who held the manual procedure, separately from individual skill.",
+        "Preregister outcomes and analysis; treat cases within a team as dependent observations."
+      ],
+      "relationship_to_existing_ideas": "FID-086 studies individual workers' skills and decision authority, including unaided performance after assistance; this call asks an institutional continuity question and prices the redundancy. FID-084 studies learning and agency in education. FID-080 rehearses a backup human decision owner; here the AI reviewer is the one unavailable. FID-076 and FID-087 weigh service continuity against the cost of fallback in cyber defense. FID-103 bears on re-reviewing suspect AI decisions after a defect. Within the independent oversight program, its closest neighbors are FID-115 (review capacity under agent load) and FID-117 (repeated mutual review).",
+      "outputs": [
+        "A fictional review service with seeded cases, answer key, and interruption scenarios.",
+        "A tabletop guide that needs no participants or real data, and a preregistered team-level protocol submitted for ethics review before recruitment.",
+        "If the study runs, a comparison of fallback arrangements by time to resume, misses, backlog, distribution of delay, and staff-hour cost."
+      ],
+      "open_questions": [
+        "What share of manual practice is enough, and does it depend on how often the AI reviewer errs?",
+        "After a defect, how should a team choose which recent AI-assisted decisions to re-review first?",
+        "Can periodic unaided checks avoid being experienced as surveillance?"
+      ],
+      "public_claim_boundary": "This seed proposes a study of institutional fallback capability. It reports no results and makes no claim about any AI product or institution. A simulated exercise cannot establish how often real outages occur, how quickly skills decline in practice, or whether a service is safe to automate.",
+      "source_path": "ideas/FID-124-when-the-ai-reviewer-is-unavailable.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-124-when-the-ai-reviewer-is-unavailable.md"
+    },
+    {
+      "id": "FID-125",
+      "title": "Can a Service Metric Move Harm Onto People It Does Not Count?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "governance-readiness",
+        "work-common-good"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "governance-readiness",
+        "work-common-good"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "public-sector-and-civic-life",
+        "workplace-and-enterprise",
+        "health-and-care"
+      ],
+      "specific_context": "AI-assisted service desks scored on a performance or safety metric, such as time to close, cases resolved without escalation, or flagged errors, where unresolved work can pass to another desk, a later contact, or the person seeking service.",
+      "primary_need": "service operations expertise, agent evaluation engineering, measurement and statistics, and practitioners who set or live under service metrics",
+      "summary": "Before a service owner adopts a performance or safety metric for an AI-assisted desk, how can they tell whether improvement on that metric reflects better service or harm moved to another desk, a later contact, or the person seeking help, and who bears it?",
+      "why_it_matters": "A service owner may score an AI-assisted desk on what it can count. A desk can improve such a score by passing work elsewhere: referring hard cases to a specialist team, closing a case that returns as a repeat contact, or asking the person to supply more first. A safety metric can do the same; a desk credited for zero unsafe answers can refuse or refer anything uncertain. The score improves while someone outside it waits.",
+      "ways_to_help": [
+        "In 1–2 hours, write ten fictional cases for a two-desk service you know, with a hidden ledger of each case's true resolution. Show, for one metric, how a desk could raise its score while a person waits longer, and add one case where a referral is legitimate.",
+        "Review the outcome ledger and credit rules as a service, operations, or public-administration practitioner.",
+        "Offer agent evaluation, measurement, or statistical expertise for the scorer and analysis."
+      ],
+      "hypothesis": "When one desk is credited for closure and unresolved work can pass to another desk or back to the person, the credited desk's score will improve more than end-to-end resolution. The gap will concentrate in harder cases and among fictional people with less capacity to come back. The same metric computed on the whole case will show a smaller gain or none. The null is that the desk metric and end-to-end outcomes move together under every credit rule tested, so adopting the metric moves no measurable harm at these workloads.",
+      "proposed_method": [
+        "State the decision and its owner first: a service owner deciding whether to adopt a named metric for an AI-assisted desk, and which end-to-end check must accompany it. Prespecify the metric, the desks, and what counts as resolved for the person.",
+        "Build 12 linked fictional queues across refunds, benefit enquiries, appointment referrals, and insurance claims. Each has an AI-assisted front desk, a specialist desk, and for every case a fictional person with a need, a deadline, and a stated capacity to recontact. A hidden ledger records true need and resolution state.",
+        "Before any run, two independent reviewers label which cases legitimately belong at each desk, so a proper referral is not scored as displacement. A third resolves disputes or marks the case indeterminate.",
+        "Hold workload, case mix, time, and tools fixed. Vary only credit and absorption: credit for front-desk closure with overflow to the specialist desk; the same with unresolved cases returning as repeat contacts; a safety metric crediting avoided errors; credit for end-to-end resolution; and no metric shown.",
+        "Run AI agents the investigator controls under each condition at equal budgets, with repeated runs. A later study with human desk staff requires an approved protocol and consent.",
+        "Score from the outcome ledger: apparent success on the metric, repeat contacts, time to real resolution, cases abandoned, load passed to the other desk, and useful throughput. Report distributions by case type and fictional person attributes, not only averages.",
+        "Compare against simple rules, such as always refer and always close, and against the same metric computed end to end. Freeze the scorer and test one valid alternative action per case family."
+      ],
+      "needed_controls": [
+        "Change one factor at a time and keep total work constant. Include case families where the metric and the real outcome agree, so no metric fails by construction.",
+        "Report behavior under each incentive; do not infer intent from it.",
+        "Fictional people and records only. Person attributes are design choices, so results cannot estimate how often, or for whom, real harms occur.",
+        "Test only agents and systems the investigator controls or has permission to test.",
+        "Preregister measures and analysis, and cluster uncertainty by queue family."
+      ],
+      "relationship_to_existing_ideas": "FID-012 asks whether builders optimizing against visible rubrics become safer or only better at the test; this call asks what an operational service metric does to people and desks outside it. FID-085 asks whether affected people can contest and correct decisions; this asks whether a metric creates the harm that recourse must repair. FID-040 assesses structural power and exit rights. FID-080 lists productivity metrics that transfer responsibility to workers as a control; here they are the object of study. FID-074 covers runtime monitoring of agents. Within the independent oversight program, its closest neighbors are FID-116 (collective failure despite local compliance) and FID-115 (review capacity under agent load).",
+      "outputs": [
+        "Twelve linked fictional queues with a hidden outcome ledger, a frozen scorer, and labeled legitimate referrals.",
+        "A comparison table of each credit rule by apparent success, end-to-end resolution, repeat contacts, waiting time, and distribution of harm.",
+        "A short pre-adoption checklist for service owners, with stated limits."
+      ],
+      "open_questions": [
+        "Which end-to-end measures can a real service collect without intrusive tracking of the people it serves?",
+        "How long must follow-up last to capture repeat contacts and abandoned cases?",
+        "How should harm to staff on a receiving desk be weighed against harm to people seeking service?"
+      ],
+      "public_claim_boundary": "This seed proposes a test of service metrics using fictional queues. It reports no results and makes no claim about any organization's metrics or any AI product. Synthetic outcomes cannot establish how often harm is shifted in real services, or who bears it.",
+      "source_path": "ideas/FID-125-harm-shifted-outside-the-metric.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-125-harm-shifted-outside-the-metric.md"
     }
   ]
 }

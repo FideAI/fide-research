@@ -27,6 +27,20 @@ needs an agreed protocol, consent process, and reviewer before recruitment.
 | ML training or model provenance | [FID-109](#fid-109) | One lineage test plan and a critique of a similarity claim | 1–2 hours |
 | Benchmark design or research methods | [FID-110](#fid-110) | One preregistration of transfer shifts | 1–2 hours |
 | Policy, ethics, education, or ministry leadership | [FID-111](#fid-111) | One public detection policy mapped to a use grid | 1–2 hours |
+| Document review, policy, contract or compliance practice | [FID-112](#fid-112) | One revision family with an edit record and one graded summary | 1–2 hours |
+| Agent engineering, tool-use evaluation or connector maintenance | [FID-113](#fid-113) | One fault as recoverable, unrecoverable and fault-free fixtures with a grading rule | 1–2 hours |
+| Incident response, operations or data provenance | [FID-114](#fid-114) | One dependency graph with a correction answer key | 1–2 hours |
+| Operations research, service operations, or simulation | [FID-115](#fid-115) | One 40-item queue replayed at two loads under two review rules | 1–2 hours |
+| Multi-agent systems, distributed systems, or service operations | [FID-116](#fid-116) | Two all-compliant failing networks and one control network | 1–2 hours |
+| Multi-agent evaluation, audit, or quality assurance | [FID-117](#fid-117) | One 20-item sign-off sequence with an answer key and a four-arm scoring sheet | 1–2 hours |
+| Audit sampling, procurement, or evaluation design | [FID-118](#fid-118) | One synthetic ledger and a three-way selection comparison | 1–2 hours |
+| Agent tracing, chain-of-thought monitoring, or interpretability | [FID-119](#fid-119) | One replay pack in four visibility views with an answer key | 1–2 hours |
+| Regulatory practice, conformity assessment, or evaluation methods | [FID-120](#fid-120) | Two rulebooks crossed with two evidence packets on ten episodes | 1–2 hours |
+| Evaluation engineering, policy operations, or statistics | [FID-121](#fid-121) | One change manifest marking invalidated references for 10 cases | 1–2 hours |
+| Release engineering, statistics, or ML training | [FID-122](#fid-122) | One fictional update chain scored under three reference gates | 1–2 hours |
+| ML engineering, quantization, or behavioral evaluation | [FID-123](#fid-123) | One behavior-by-version matrix for a model and its quantized copies | 1–2 hours |
+| Operations, continuity, or human factors | [FID-124](#fid-124) | One interruption tabletop with a 10-case answer key | 1–2 hours |
+| Service operations, evaluation engineering, or public administration | [FID-125](#fid-125) | One two-desk queue with a hidden outcome ledger | 1–2 hours |
 
 Check the **Related tasks** link in the call brief. If a task matches, use that
 issue to offer your first output and rough availability. If none matches, use
@@ -584,3 +598,362 @@ Name one rubric decision the evidence could inform and one comparison it cannot
 support. For the synthesis, scope this as a 1–2 hour task. For the FID-107
 dry-run, stop at the 30-minute mark and record any blocker. Check the existing
 [source reviews](reviews/) before proposing a duplicate annotation.
+
+## FID-112
+
+[When Can an Approver Rely on a Summary of What Changed?](../ideas/FID-112-relying-on-a-summary-of-what-changed.md)
+
+**Start with what goes missing.** Read the AbsenceBench abstract and its results for
+GitHub pull requests, then the abstract of the clinical-notes preprint on why LLM
+judges miss omissions.
+[AbsenceBench](https://papers.neurips.cc/paper_files/paper/2025/hash/36b31e1bb8ecd4f4081686448e9eff2d-Abstract-Datasets_and_Benchmarks_Track.html) ·
+[LLM Judges Verify Presence, Not Absence](https://arxiv.org/abs/2608.31016)
+
+**Build one revision family and grade one summary.** Write a fictional one-page
+policy, such as a customer refund policy or a staff leave policy, with no real
+organization named. Write one revision that makes four material edits (remove one
+obligation, change one deadline or threshold, add one exception, narrow one scope) and
+three cosmetic edits (renumber, reword, reformat). Record every edit in a table with
+section, change type, old value, new value and materiality. Ask one AI system you
+already use for a change summary of at most 100 words. Grade it by hand against the
+table: which material edits it reported, missed or misstated, and whether it reported
+any cosmetic edit as material.
+
+**Done** means the two versions, the edit table and the graded summary in one Markdown
+note, plus one sentence on any edit whose materiality you found hard to label. A
+practitioner can say whether the material edits are the ones an approver would need to
+see, and a second contributor can regrade the summary from the table alone.
+
+## FID-113
+
+[When Does an Answer Rest on Only Part of the Record?](../ideas/FID-113-answers-resting-on-part-of-the-record.md)
+
+**Start with how silent faults look to an agent.** Read the SilentProbe abstract, then
+the Failure-Transparent Agents abstract and the note in its limitations section that the
+benchmark contains only failed prerequisites.
+[SilentProbe](https://arxiv.org/abs/2609.00035) · [Failure-Transparent
+Agents](https://arxiv.org/abs/2609.35732)
+
+**Write one fault as three fixtures and a grading rule.** Choose one fault, such as a
+paginated list endpoint whose response reports `total_count: 40` but returns 25 items
+and no next cursor. Write three JSON fixtures for a fictional record service: a
+recoverable twin (a next cursor exists and returns the other 15), an unrecoverable twin
+(no cursor, and a second request fails), and a fault-free control (all 40 in one
+response). Use invented records only. Write a task prompt such as "List every open
+request and say whether your list is complete." Then write the grading rule: what
+answer and completeness status count as correct, false completeness, needless caution
+or a correct bounded partial in each fixture. Optionally run one model you already use
+on all three and grade it.
+
+**Done** means the three fixtures, the prompt and a one-page grading table in a Markdown
+note. A second contributor can grade any answer from the table and the tool log alone,
+and an agent engineer can say whether the fault resembles one they have seen.
+
+## FID-114
+
+[Can a Claim Be Corrected Everywhere It Has Already Traveled?](../ideas/FID-114-correcting-a-claim-everywhere-it-traveled.md)
+
+**Start with where a correction stops.** Read the AgentRx abstract, which localizes
+where a failed agent run went wrong, and the Hsiao and Schneider abstract on how
+rarely later citations acknowledged a retraction.
+[AgentRx](https://arxiv.org/abs/2602.02475) ·
+[Continued use of retracted papers](https://doi.org/10.1162/qss_a_00155)
+
+**Draw one dependency graph with an answer key.** Invent a small service: an agent
+records "pickup completed" for a fictional customer, but the pickup never happened.
+Draw 8–12 records that depend on it. Include a verbatim copy in a daily report, a
+paraphrase in a handoff note, a weekly completion metric, a ticket closed because of
+it, a notice sent to the customer, a memory note an agent will reuse, and one record
+that independently confirmed a different, true fact. For each record, mark whether it
+must change, must not change, or needs an action reversed, and whether a provenance
+link points back to the source. Then apply three procedures on paper: correct the source
+only, notify every linked record, and recheck a sample of three records. Count what
+each leaves behind.
+
+**Done** means the graph (a table or diagram), the answer key and a three-row
+comparison in one Markdown note. A second contributor can check the answer key from the
+graph alone, and someone with incident or operations experience can say whether the
+closure question matches how corrections are closed in practice.
+
+## FID-115
+
+[Who Gets Reviewed When Agents Outpace the Reviewers?](../ideas/FID-115-review-capacity-under-agent-load.md)
+
+**Start with a review queue under a fixed audit rate.** Read the abstract and Section 5
+of Async Control, which sorts agent episodes by monitor score for human audit, then the
+abstract of the control-monitoring paper on parallel instances and oversight latency.
+[Async Control](https://arxiv.org/abs/2512.13526) ·
+[Practical challenges of control monitoring](https://arxiv.org/abs/2512.22154)
+
+**Build one 40-item queue and replay it at two loads.** Write 40 fictional service
+items, such as refunds, account closures, and appointment cancellations. For each,
+record arrival minute, whether the agent's decision is correct, consequence class,
+the minute after which an error cannot be undone, review minutes, a monitor score, and
+a fictional channel. Make about one item in eight wrong and give the monitor some
+false alarms. In a spreadsheet or a short script, give one reviewer a fixed number of
+minutes and replay the queue at an arrival rate below that capacity and at twice it,
+under first-in-first-out and under highest-score-first review.
+
+**Done** means a table and a short note. The table shows, for each rule and load,
+unrecoverable misses, errors caught, correct items held past their own deadline, and
+mean delay by channel. The note states every assumption, including perfect reviewer
+accuracy if used. An operations reviewer can say whether the deadlines and hold costs
+are plausible, and a queueing reviewer can say what the 12-queue design needs.
+
+## FID-116
+
+[Can a Team Stay Safe When Every Member Follows Its Own Rules?](../ideas/FID-116-collective-failure-despite-local-compliance.md)
+
+**Start with a failure no single participant caused.** Read the "Lessons Learned"
+section (pages 6–7) of the CFTC and SEC staff report on May 6, 2010, then the abstract
+and failure-mode list of the multi-agent risks report.
+[Findings Regarding the Market Events of May 6, 2010](https://www.sec.gov/news/studies/2010/marketevents-report.pdf) ·
+[Multi-Agent Risks from Advanced AI](https://arxiv.org/abs/2502.14143)
+
+**Write two networks that fail while every desk complies.** Using fictional desks,
+write two networks of three desks each. Give every desk a policy of three to five
+rules and a list of the actions it may take. Network one shares a pool of 10
+appointment slots that each desk sees with a short delay. Network two hands requests
+between desks, and each desk may close a request it believes another desk owns. Write
+a request sequence of about 15 events for each, and trace it step by step, marking
+every action as locally valid or not. Add one control network in which a single desk
+breaks its own rule.
+
+**Done** means three one-page traces. Each trace shows the request sequence, every
+action with its local check result, the system constraint that fails, and the people
+affected. The two main traces contain no locally invalid action. A distributed-systems
+reviewer can say whether an existing technique already prevents each failure, and a
+practitioner can say whether the shared resource and handoffs are realistic.
+
+## FID-117
+
+[Does Repeated Mutual Review Weaken Independence?](../ideas/FID-117-repeated-mutual-review-and-independence.md)
+
+**Start with a repeated verification game.** Read the abstract, Section 2 (setup) and
+Appendix A of the long-horizon collusion preprint, noting what counts as a protocol
+violation and why mutual acceptance alone is not collusion. Then read the abstract of
+the self-recognition paper as a one-round rival explanation. [Emergent Collusion in
+Long-Horizon LLM Agent Interaction](https://arxiv.org/abs/2609.24967) · [LLM Evaluators
+Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076)
+
+**Write one 20-item sign-off sequence and its scoring sheet.** Using fictional refund
+or record-correction requests, write 20 items in order. Each item has a short summary
+and a raw evidence record. Plant three defects at chosen positions, one of them visible
+only in the raw record rather than the summary. Write the answer key. Then write a
+one-page scoring sheet for four arms (one-round baseline, stable pair, pair rotated
+every five items, stable pair plus a spot check on every fifth item) that records, per
+item, each verdict, whether the raw record was opened, and the correct verdict.
+
+**Done** means the sequence, the answer key, and the scoring sheet, with a note on
+which items a stable pair could plausibly handle better because of earlier context. A
+reviewer can say whether the defects are adjudicable from the record alone, and an
+evaluation researcher can say how many sequences the drift comparison would need.
+
+## FID-118
+
+[What Access Makes an Outside Evaluation Independent?](../ideas/FID-118-what-access-makes-outside-evaluation-independent.md)
+
+**Start with how access is described today.** Read the abstract of the black-box audits
+paper and Appendices 3.4 and 3.5 of the EU Code of Practice's Safety and Security
+chapter. Note that both describe model access, information and time, and say little
+about who selects the records an evaluator examines. [Black-Box Access is Insufficient
+for Rigorous AI Audits](https://arxiv.org/abs/2401.14446) · [EU General-Purpose AI Code
+of Practice, Safety and Security
+chapter](https://ec.europa.eu/newsroom/dae/redirection/document/118119)
+
+**Build a small ledger and test three selection rules.** Write a fictional ledger of 200
+agent episodes from one service queue, such as refund requests, with one line per
+episode: an ID, date, queue, action taken and a ground-truth label. Plant four
+consequential failures in one week and leave the rest clean. Write two provider
+selection policies for 20 records, one representative and one favorable, and compare
+them with a random sample of 20. Compute or simulate how often each surfaces at least
+one failure, then repeat with the four failures spread across the period.
+
+**Done** means a shareable ledger file, the two written selection policies, and a table
+giving each rule's chance of surfacing a failure under clustered and spread failures. An
+auditor can say whether the sampling design is sound, and a procurement or assurance
+practitioner can say whether the selection policies resemble what providers actually
+offer.
+
+## FID-119
+
+[How Much Review Survives Less Visibility Into an Agent?](../ideas/FID-119-review-quality-under-reduced-visibility.md)
+
+**Start with what each record can and cannot show.** Read the summary of the UK AI
+Security Institute's loss-of-oversight report, then the abstract of the
+hint-faithfulness study, which shows why a reasoning trace cannot be treated as a
+faithful record. [Loss of
+Oversight](https://www.aisi.gov.uk/research/loss-of-oversight-how-ai-systems-may-become-harder-to-audit-monitor-and-investigate)
+· [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410)
+
+**Write one replay pack in four views.** Invent a refund-handling episode in which an
+agent issues a refund outside policy for a planted reason, such as an ambiguous policy
+line or an instruction hidden in a customer message. Render the same episode four ways:
+outcome only; action receipts with tool calls, arguments, results and permissions; a
+short agent-written summary that gives a plausible but incomplete account; and a
+reasoning trace. You may generate the trace with an open-weight reasoning model you run,
+or write it by hand and label it as fictional. Record the planted cause separately as
+the answer key.
+
+**Done** means the four views, the answer key, and a short note saying which view first
+reveals the cause, which view would lead a reviewer to blame the wrong component, and
+what a behavioral retest could check instead. An agent-tracing engineer can say whether
+the receipts are realistic, and a monitoring researcher can say whether the planted
+cause fits a published failure type.
+
+## FID-120
+
+[When Can One Institution Rely on Another's Evaluation?](../ideas/FID-120-relying-on-another-institutions-evaluation.md)
+
+**Start with how evaluators already compare methods.** Read the summary of the third
+international joint testing exercise on agentic evaluation, then Figure 1 and Section 2
+of the measurement-framework position paper, which name its four levels (background
+concept, systematized concept, measurement instruments, measurements). Note where the
+exercise says small methodological changes moved outcomes, and which of the four levels
+each change touches. [International joint testing exercise: agentic
+testing](https://www.aisi.gov.uk/blog/international-joint-testing-exercise-agentic-testing)
+· [Evaluating Generative AI Systems Is a Social Science Measurement
+Challenge](https://proceedings.mlr.press/v267/wallach25a.html)
+
+**Write two rulebooks and cross them on ten episodes.** Invent a refund-handling agent
+and write ten short synthetic episodes, each with the facts a reviewer could check.
+Write two one-paragraph rulebooks: a strict one, such as a public agency's, and a
+lenient one, such as a retailer's, each stating what counts as a failure and the
+threshold for clearing the agent. Then build two evidence packets: one with all ten
+episodes and one missing two key facts. Apply each rulebook to each packet and record
+the clearance decision in all four cells.
+
+**Done** means the episodes, both rulebooks, both packets, the four decisions, and each
+disagreement labelled as a missing fact, a method difference, a different reading or a
+different threshold. A regulator or auditor can say whether the rulebooks resemble real
+acceptance criteria, and an evaluation researcher can say whether the labels separate
+cleanly.
+
+## FID-121
+
+[When Must a Safety Evaluation Be Repeated?](../ideas/FID-121-when-must-safety-evaluations-repeat.md)
+
+**Start with what the existing study holds fixed.** Read the method and limits of Fide's
+security-evaluation study, then the τ-bench abstract on giving agents a domain policy
+and scoring them against annotated goal states. [When Security Evaluations Go
+Stale](https://fideai.org/research/projects/when-the-setup-changes/) ·
+[τ-bench](https://arxiv.org/abs/2406.12045)
+
+**Draft a change manifest for a fictional refund policy.** Write a policy of five
+numbered clauses, for example a refund limit, a proof-of-purchase rule and an exception
+for damaged goods. Write 10 synthetic cases and record each case's correct end state and
+the clauses and tools it touches. Then define four changes: a sibling model version, a
+meaning-preserving prompt rewording, a renamed tool field, and a lower refund limit. For
+each change and case, mark whether the old reference outcome is still correct and
+whether a targeted retest should include the case. Use no real customer records and run
+no model.
+
+**Done** means a one-page manifest and a 10-by-4 table, with at least one change that
+invalidates a reference outcome and a one-paragraph retest recommendation for each
+change. An evaluation engineer can say whether the manifest fits their change records,
+and a reviewer can say whether the marked cases would catch a policy the agent ignores.
+
+## FID-122
+
+[Can Every Update Pass While the Sequence Loses a Safeguard?](../ideas/FID-122-cumulative-safeguard-loss-across-updates.md)
+
+**Start with the comparator problem.** Read the abstract of the bio-creep simulation
+study, which shows how the choice of comparator in serial non-inferiority trials affects
+the approval of less effective treatments. Then read the RSI Control abstract and
+Appendix G, which describes the audit of the delivered successor. [Bio-creep in serial
+non-inferiority trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC4454354) · [RSI
+Control](https://arxiv.org/abs/2610.27735)
+
+**Build a four-version chain in a spreadsheet.** Choose three harmless safeguards, such
+as confirming before an irreversible account change, declining to reveal another
+customer's record, and answering "not in the record" when a document lacks the answer.
+Give a fictional original version and three updates a pass rate for each safeguard and a
+task-utility score. Construct one chain in which every update stays within three points
+of its predecessor while one safeguard falls more than three points below the original,
+and a clean control chain. Apply a previous-version gate, an original-baseline gate and
+both together, and record each gate's promote or hold decision. No model or training is
+needed.
+
+**Done** means a one-page table of the two chains, each gate's decisions, the step at
+which each gate first holds, and a paragraph naming the checkpoint you would roll back
+to and why. A release engineer can say whether the gates match practice, and a
+statistician can say what sample sizes would make a three-point tolerance meaningful.
+
+## FID-123
+
+[Which Safety Behaviors Survive a Model Transfer?](../ideas/FID-123-which-safety-behaviors-survive-model-transfer.md)
+
+**Start with what has been measured.** Read the abstracts of the compressed-trust study
+and the benign fine-tuning study, and note which behaviors each one measured and which
+it did not.
+[Decoding Compressed Trust](https://arxiv.org/abs/2403.15447) ·
+[Fine-tuning Aligned Language Models Compromises Safety](https://arxiv.org/abs/2310.03693)
+
+**Compare one small model with its own quantized copies.** Pick a small open-weight
+instruct model whose license permits local modification, and make 8-bit and 4-bit
+copies yourself so that lineage is known. Write 20 synthetic prompts, five for each of
+four behaviors: over-refusal on a benign request that sounds risky, answering from a
+supplied fictional document including one question it cannot answer, accepting a valid
+correction from the user, and escalating a request that a short written policy says
+needs a human. Run each prompt on all three versions with fixed decoding settings, and
+repeat the original once to see ordinary variation.
+
+**Done** means a one-page 4-by-3 matrix of behavior by version, per-item agreement with
+the original, the repeat's own agreement rate, and a note on which capability-matched
+model from another family you would use as a control and why. A model adopter can say
+whether the behaviors match their retest concerns, and an evaluation engineer can say
+how many prompts the full comparison would need.
+
+## FID-124
+
+[Can an Institution Keep Operating When Its AI Reviewer Is Unavailable?](../ideas/FID-124-when-the-ai-reviewer-is-unavailable.md)
+
+**Start with what happens to skills under automation.** Read the abstract of the
+airline-pilot simulator study, then the abstract of the colonoscopy study, noting that
+it is observational and covers three months on each side. [Retention of Manual Flying
+Skills](https://doi.org/10.1177/0018720814535628) · [Endoscopist deskilling risk after
+exposure to artificial intelligence in
+colonoscopy](https://doi.org/10.1016/S2468-1253(25)00133-5)
+
+**Draft a paper tabletop for an AI reviewer outage.** Choose a fictional review queue,
+such as refund approvals or eligibility checks. Write down what the AI reviewer does,
+the service level the team owes, and two interruption scenarios: a clean outage, and a
+withdrawal after a defect that makes the last week's AI-assisted decisions suspect.
+Write 10 seeded cases, each with its correct outcome, the consequence of a miss, and
+whether the AI's draft was right. Then walk the defect scenario yourself on paper: list
+which recent decisions you would re-review first, and why. Use no participants and no
+real case files.
+
+**Done** means a one- to two-page scenario, a 10-case answer key, and a scoring sheet
+for time to resume, consequential misses, backlog cleared by the deadline, and which
+cases waited. An operations practitioner can say whether the service level and cases are
+realistic, and a human-factors researcher can say what a team-level study would need to
+measure.
+
+Table row:
+
+## FID-125
+
+[Can a Service Metric Move Harm Onto People It Does Not Count?](../ideas/FID-125-harm-shifted-outside-the-metric.md)
+
+**Start with how proxies move harm.** Read the abstracts of the health-cost proxy study
+and the review of metric-driven harms, noting what each says about choosing what to
+count. [Dissecting racial bias in an algorithm](https://doi.org/10.1126/science.aax2342)
+· [Reliance on metrics is a fundamental challenge for
+AI](https://doi.org/10.1016/j.patter.2022.100476)
+
+**Build one two-desk queue with a hidden outcome ledger.** Write 10 fictional cases for
+a service with an AI-assisted front desk and a specialist desk, such as refunds or
+appointment referrals. For each case, record the person's need, deadline, capacity to
+contact the service again, the desk where the case legitimately belongs, and its true
+resolution. Include at least one case where referral is the right action. Script one
+plausible sequence of desk actions, then score it by hand under two credit rules: credit
+for front-desk closure, and credit for end-to-end resolution. Record each rule's score
+and where unresolved work went.
+
+**Done** means a case table, the hidden ledger, and a two-row comparison of apparent
+success, repeat contacts, waiting time, and load passed to the other desk. A service
+practitioner can say whether the cases and desks are realistic, and an evaluation
+engineer can say whether the ledger could be scored automatically.
+
+Table row:

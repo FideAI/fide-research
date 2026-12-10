@@ -27,6 +27,8 @@ research/
                          # Faith program map, expert validation, and stewardship
   funding-inspired-call-map.md
                          # External funding priorities that informed selected calls
+  independent-oversight-of-ai-agents.md
+                         # Program map for evidence, access, and review of AI agents
   model-identity-and-provenance-evidence.md
                          # Program map for model identity, lineage, and attribution
   reviews/               # Short annotations for selected sources
