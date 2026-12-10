@@ -14,7 +14,7 @@ candidate is checked against the version it replaces.
 Primary need: release engineering, non-inferiority and sequential statistics,
 small-scale open-weight fine-tuning, and behavioral test design
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-122%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/261) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-122%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-122) · [Source review](../research/reviews/independent-oversight-2026.md)
 

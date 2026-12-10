@@ -14,7 +14,7 @@ benefit determinations, or referrals faster than a fixed review team can check t
 Primary need: queueing and scheduling methods, service-operations practitioners who can
 qualify deadlines and hold costs, and simulation engineering
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-115%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/254) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-115%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-115) · [Source review](../research/reviews/independent-oversight-2026.md)
 

@@ -14,7 +14,7 @@ under its own written policy, draw on shared capacity or hand work to one anothe
 Primary need: multi-agent simulation, distributed-systems and operations expertise, and
 practitioners who run referral, scheduling, or case-handling networks
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-116%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/255) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-116%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-116) · [Source review](../research/reviews/independent-oversight-2026.md)
 

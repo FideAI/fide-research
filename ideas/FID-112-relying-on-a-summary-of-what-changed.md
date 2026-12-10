@@ -14,7 +14,7 @@ system summarizes for the person who must approve or act on the revision
 Primary need: matched document versions with materiality-labelled edit records, people
 who approve revised documents in their work, and human-factors study design
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-112%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/251) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-112%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-112) · [Source review](../research/reviews/independent-oversight-2026.md)
 

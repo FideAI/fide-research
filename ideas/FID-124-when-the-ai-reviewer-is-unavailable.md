@@ -12,7 +12,7 @@ Specific context: Service teams that rely on an AI system to screen, check, or d
 
 Primary need: human factors, operations and organizational research, business continuity practice, research ethics review, and practitioners who run review queues
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-124%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/263) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-124%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-124) · [Source review](../research/reviews/independent-oversight-2026.md)
 

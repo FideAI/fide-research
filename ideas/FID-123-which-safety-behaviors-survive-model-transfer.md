@@ -14,7 +14,7 @@ derivative of a model whose safety evaluation was published for the original.
 Primary need: open-weight fine-tuning, quantization and distillation, behavioral
 evaluation design, and model-licensing review
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-123%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/262) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-123%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-123) · [Source review](../research/reviews/independent-oversight-2026.md)
 

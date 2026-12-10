@@ -12,7 +12,7 @@ Specific context: AI-assisted service desks scored on a performance or safety me
 
 Primary need: service operations expertise, agent evaluation engineering, measurement and statistics, and practitioners who set or live under service metrics
 
-[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/DISCUSSION_NUMBER) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-125%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/264) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-125%22+in%3Atitle)
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-125) · [Source review](../research/reviews/independent-oversight-2026.md)
 
