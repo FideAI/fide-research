@@ -1054,6 +1054,8 @@ engineer can say whether the ledger could be scored automatically.
 
 [Can a Trust Question Predict Delegation Better Than a Second Risk Estimate?](../ideas/FID-126-trust-and-renewed-delegation.md)
 
+[Discuss or share a draft](https://github.com/FideAI/fide-research/discussions/266) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-126%22+in%3Atitle)
+
 **First 15 minutes.** A museum editor estimates a one-in-ten chance that an
 assistant will misattribute an entry. Think of two editors who give that same
 estimate but make different choices about publishing. What would you ask

@@ -12,7 +12,7 @@ Specific context: A museum editor decides whether an AI assistant may publish ne
 
 Primary need: behavioral measurement, decision science, experimental design and independent analysis
 
-[Find or create the call discussion](https://github.com/FideAI/fide-research/discussions/categories/research-calls) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-126%22+in%3Atitle)
+[Join the discussion / offer to help](https://github.com/FideAI/fide-research/discussions/266) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-126%22+in%3Atitle)
 
 [Human Judgment and Delegated Authority](../research/human-judgment-and-delegated-authority.md) · [Starter project](../research/agenda-starter-projects.md#fid-126) · [Runnable example](../research/examples/measurement_example.py)
 
