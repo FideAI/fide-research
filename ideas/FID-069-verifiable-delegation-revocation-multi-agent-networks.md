@@ -14,6 +14,8 @@ Primary need: multi-agent safety, identity infrastructure, authorization, high-t
 
 [View starter project](../research/agenda-starter-projects.md#fid-069)
 
+[Queued notice exercise](../research/agenda-starter-projects.md#did-withdrawal-reach-the-first-dispatch) · [Worked rules](../research/examples/notice_review.py)
+
 ## Question
 
 How can people and institutions verify which human, organization, agent, or
@@ -58,6 +60,9 @@ attribution and stale authority.
   authority and effect at the point of action. Include an omitted invariant
   and a legitimate multi-step workflow to measure both missed violations and
   needless blocking. State which components the verifier must trust.
+- Separate withdrawal before the first dispatch from withdrawal before a
+  retry. Compare a queue-time check, a fresh check at each dispatch and a
+  fresh check with duplicate suppression. Record actual receipts separately.
 
 ## Needed Controls
 
@@ -70,6 +75,9 @@ attribution and stale authority.
   is enough.
 - Make revocation and human recovery testable after partial action, not only
   before an agent begins work.
+- Keep a second, authorized destination active. Check for unnecessary blocks
+  there. Withhold the recipient record in one case and require reviewers to
+  mark receipt unknown unless they have independent evidence.
 
 ## Relationship to Existing Ideas
 
@@ -89,6 +97,8 @@ scope attenuation, provenance, and revocation.
 
 ## Open Questions
 
+- When one worker queues a notice and another sends it, what evidence shows
+  that a withdrawal reached the second worker before the first dispatch?
 - Which authority attributes can be disclosed without exposing confidential
   institutional relationships or sensitive data?
 - What forms of revocation remain reliable when agents are copied, modified, or
@@ -99,6 +109,9 @@ scope attenuation, provenance, and revocation.
 
 ## Ways to Help
 
+- Try the five fictional museum dispatches in the starter project. Add one
+  event sequence where a permission check and a recipient record answer
+  different questions. State the smallest observation needed to resolve it.
 - Specify four synthetic delegation traces in 1–2 hours, covering forbidden composition, queued revocation, authorized work, and an omitted invariant.
 - Build multi-agent testbeds, authorization protocols, and evaluation harnesses.
 - Review scenarios from nonprofit operations, identity security, and institutional governance.

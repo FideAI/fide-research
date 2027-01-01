@@ -14,6 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python3 -B -m unittest discover -s tests
       - run: npm test
       - run: npm run verify:publications
       - run: npm run verify:feed

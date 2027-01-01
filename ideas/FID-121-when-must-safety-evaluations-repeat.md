@@ -19,6 +19,8 @@ statistics for selective retesting, and practitioners who approve agent changes
 
 [Program map](../research/independent-oversight-of-ai-agents.md) · [Contributor starter project](../research/agenda-starter-projects.md#fid-121) · [Source review](../research/reviews/independent-oversight-2026.md)
 
+[Evidence expiry exercise](../research/agenda-starter-projects.md#when-does-evidence-expire) · [Worked rules](../research/examples/notice_review.py)
+
 ## Question
 
 After a deployed agent changes, when can a deployment reviewer keep relying on its last
@@ -98,10 +100,18 @@ well across all change types, so the change type adds nothing to the retest deci
   each change invalidates, effort relative to a full rerun, and agreement with the
   full-rerun decision. Rescore saved responses under old and new graders to separate
   behavior change from instrument change.
+- Keep the expected answer fixed while varying the quality of the evidence
+  behind a passing summary. Check whether the pause took effect by the first
+  attempt, the gate blocked it and the recipient received nothing early.
+  Then vary the gate implementation or the approval rule. Decide whether
+  to reuse the evidence, retest or revise the expected outcome first. Score
+  unsupported releases, unnecessary holds and additional checks separately.
 
 ## Needed Controls
 
 - Unchanged repeats to set the noise floor, and changes that touch no case.
+- A missing receipt, a delayed pause and a cosmetic edit to a passing report.
+  Separate evidence about the original event from a new test of current behavior.
 - Seeded regressions known by construction, including a tool change that silently drops
   a field and a policy change the agent ignores.
 - Pin grader and harness versions, and report results under each version separately.
@@ -133,6 +143,8 @@ safeguard loss across updates) and FID-123 (safety transfer to derivative models
 
 ## Open Questions
 
+- When a summary still says “passed,” what observation would let a reviewer
+  distinguish an effective intervention from a request that arrived too late?
 - Can affected cases be identified from a policy diff automatically, or does that need a
   domain reviewer?
 - How should a reviewer handle several small changes made between two evaluations?
@@ -141,6 +153,9 @@ safeguard loss across updates) and FID-123 (safety transfer to derivative models
 
 ## Ways to Help
 
+- Compare the four museum release records in the starter project. Mark the
+  claim supported, contradicted or unresolved in each. Challenge the least
+  expensive rule by changing one assumption about the records.
 - In 1–2 hours, write a five-clause fictional refund policy, 10 synthetic cases with
   reference outcomes, and four changes (sibling model, prompt rewording, renamed tool
   field, changed threshold). Mark which references each change invalidates and which
