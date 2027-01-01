@@ -5219,3 +5219,58 @@ sources:
     added_by: fide-ai
     added_at: "2026-12-10"
     last_reviewed_at: "2026-12-10"
+
+  - id: arxiv-2603-05229-trust-workflow
+    title: "Not All Trust is the Same: Effects of Decision Workflow and Explanations in Human-AI Decision Making"
+    authors: ["Laura Spillner", "Rachel Ringe", "Robert Porzel", "Rainer Malaka"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2603.05229v1
+    status: to-review
+    relevance: ["human-calibration", "benchmark-validity"]
+    related_ideas: ["FID-126"]
+    summary: >
+      Compares reported trust, agreement and switching under different sequences
+      of human decisions and AI suggestions. Relevant to question order.
+    limitations:
+      - Methods review, section 3. Agreement and switching concern advice already seen. This differs from granting authority before seeing an answer.
+    added_by: fide-ai
+    added_at: "2027-01-01"
+
+  - id: arxiv-2605-28255-delegation-adoption
+    title: "AI, Take the Wheel: What Drives Delegation and Trust in Human-Computer Cooperative Question Answering?"
+    authors: ["Maharshi Gor", "Yoo Yeon Sung", "Yu Hou", "Eve Fleisig", "Irene Ying", "Tianyi Zhou", "Jordan Boyd-Graber"]
+    year: 2026
+    type: preprint
+    venue: "arXiv"
+    url: https://arxiv.org/abs/2605.28255v1
+    status: to-review
+    relevance: ["human-calibration", "benchmark-validity"]
+    related_ideas: ["FID-126"]
+    summary: >
+      Distinguishes letting AI act before an answer is known from choosing
+      whether to use an answer already shown in cooperative question answering.
+    limitations:
+      - Methods review, sections 2.1 and 2.2. Teams can mute agents during tossups and evaluate answers during bonuses. These choices occur in different game phases.
+    added_by: fide-ai
+    added_at: "2027-01-01"
+
+  - id: hoesterey-onnasch-2023-risk-trust
+    title: "The effect of risk on trust attitude and trust behavior in interaction with information and decision automation"
+    authors: ["Steffen Hoesterey", "Linda Onnasch"]
+    year: 2023
+    type: paper
+    venue: "Cognition, Technology & Work"
+    doi: "10.1007/s10111-022-00718-y"
+    url: https://doi.org/10.1007/s10111-022-00718-y
+    status: to-review
+    relevance: ["human-calibration", "benchmark-validity"]
+    related_ideas: ["FID-126"]
+    summary: >
+      Examines risk, trust attitudes and verification behavior in a virtual
+      reality task. Motivates varying consequences apart from error probability.
+    limitations:
+      - Methods review, section 2. The study varies consequences in a virtual task. A change in checking does not establish willingness to delegate the next decision.
+    added_by: fide-ai
+    added_at: "2027-01-01"

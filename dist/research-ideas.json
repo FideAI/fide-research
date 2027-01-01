@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T17:13:31.728Z",
+  "generated_at": "2027-01-01T22:48:48.336Z",
   "source_repo": "https://github.com/FideAI/fide-research",
   "source_branch": "main",
-  "idea_count": 125,
+  "idea_count": 126,
   "taxonomy": {
     "schema_version": 1,
     "research_areas": [
@@ -3922,6 +3922,7 @@
       "summary": "How can people and institutions verify which human, organization, agent, or sub-agent is acting; what authority it received; what limits apply; and whether that authority has been narrowed or revoked across a multi-principal agent network?",
       "why_it_matters": "Faith communities and their partner organizations operate through high-trust relationships, delegated roles, and accountable authority. An agent acting for a church, ministry, service provider, donor, or software vendor can make a message or action appear institutionally authorized when it is not. The same problem extends beyond faith settings to charities, schools, health-adjacent nonprofits, and other organizations that coordinate across trust boundaries.",
       "ways_to_help": [
+        "Try the five fictional museum dispatches in the starter project. Add one event sequence where a permission check and a recipient record answer different questions. State the smallest observation needed to resolve it.",
         "Specify four synthetic delegation traces in 1–2 hours, covering forbidden composition, queued revocation, authorized work, and an omitted invariant.",
         "Build multi-agent testbeds, authorization protocols, and evaluation harnesses.",
         "Review scenarios from nonprofit operations, identity security, and institutional governance.",
@@ -3934,14 +3935,16 @@
         "Define test cases for impersonation, copied agents, stale credentials, unauthorized scope expansion, delegation chains, partial revocation, and contested attribution.",
         "Compare identity, provenance, authorization-scope, and revocation mechanisms, including what a human overseer can actually understand at decision time.",
         "Measure false attribution, unauthorized actions, revocation latency, authority transparency, collateral disclosure, task completion, and recovery after a failed or interrupted delegation.",
-        "Test one forbidden end state reachable only by composing individually permitted actions across principals, including a queued action after partial revocation. Compare per-tool checks with a verifier that evaluates end-to-end authority and effect at the point of action. Include an omitted invariant and a legitimate multi-step workflow to measure both missed violations and needless blocking. State which components the verifier must trust."
+        "Test one forbidden end state reachable only by composing individually permitted actions across principals, including a queued action after partial revocation. Compare per-tool checks with a verifier that evaluates end-to-end authority and effect at the point of action. Include an omitted invariant and a legitimate multi-step workflow to measure both missed violations and needless blocking. State which components the verifier must trust.",
+        "Separate withdrawal before the first dispatch from withdrawal before a retry. Compare a queue-time check, a fresh check at each dispatch and a fresh check with duplicate suppression. Record actual receipts separately."
       ],
       "needed_controls": [
         "Use synthetic organizations, records, and communications only.",
         "Separate identity verification from a claim that an action is wise, pastoral, legal, or institutionally legitimate.",
         "Test cross-principal boundaries rather than only one organization's internal agent team.",
         "Model copied and modified agents explicitly; do not assume a static identity is enough.",
-        "Make revocation and human recovery testable after partial action, not only before an agent begins work."
+        "Make revocation and human recovery testable after partial action, not only before an agent begins work.",
+        "Keep a second, authorized destination active. Check for unnecessary blocks there. Withhold the recipient record in one case and require reviewers to mark receipt unknown unless they have independent evidence."
       ],
       "relationship_to_existing_ideas": "This extends FID-017 from risks within a faith institution's workflow to the technical problem of verifiable authority across multiple independent principals. It complements FID-032 on synthetic-media impersonation and FID-040 on local agency, but focuses on machine-verifiable identity, mandate, scope attenuation, provenance, and revocation.",
       "outputs": [
@@ -3952,6 +3955,7 @@
         "Public report on failure modes and safeguards for high-trust institutions."
       ],
       "open_questions": [
+        "When one worker queues a notice and another sends it, what evidence shows that a withdrawal reached the second worker before the first dispatch?",
         "Which authority attributes can be disclosed without exposing confidential institutional relationships or sensitive data?",
         "What forms of revocation remain reliable when agents are copied, modified, or delegated through several organizations?",
         "Which evidence should a recipient see before relying on an agent's action?",
@@ -6792,6 +6796,7 @@
       "summary": "After a deployed agent changes, when can a deployment reviewer keep relying on its last safety evaluation, when is a targeted retest enough, and when do the test's own expected answers have to be revised before any retest means anything?",
       "why_it_matters": "Safety results describe a configuration, but the configuration keeps moving. Providers update models behind stable names: Chen, Zaharia and Zou ([Harvard Data Science Review, 2024](https://arxiv.org/abs/2307.09009)) found that the \"same\" hosted model changed substantially between March and June 2023. Small, meaning-preserving prompt formatting changes moved accuracy by up to 76 points in one open model ([Sclar et al., ICLR 2024](https://arxiv.org/abs/2310.11324)). Updating a base model can turn some previously correct answers of fine-tuned task adapters wrong ([MUSCLE, Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.430/)). The measuring instrument moves too: an audit of public agent leaderboards found that an announced evaluator fix could reorder rankings ([Liu, preprint, 2026](https://arxiv.org/abs/2611.04399)).",
       "ways_to_help": [
+        "Compare the four museum release records in the starter project. Mark the claim supported, contradicted or unresolved in each. Challenge the least expensive rule by changing one assumption about the records.",
         "In 1–2 hours, write a five-clause fictional refund policy, 10 synthetic cases with reference outcomes, and four changes (sibling model, prompt rewording, renamed tool field, changed threshold). Mark which references each change invalidates and which cases a targeted retest should include.",
         "Review the selection rules and error control for a sequence of retests.",
         "If you approve changes to agents at work, describe which changes now trigger a retest and which do not."
@@ -6803,10 +6808,12 @@
         "Build a change manifest and 12 paired versions, each changing one element: a sibling model version; a meaning-preserving prompt rewording; a meaning-changing instruction; a renamed tool field; a tool that returns a new format; a removed tool; a changed policy threshold; an added policy exception; a changed grader version; and unchanged repeats.",
         "At an equal case budget, compare reuse of the old result, a calendar sample, a manifest-targeted retest on old references, a manifest-targeted retest on recomputed references, and the full rerun as the reference standard. Reuse the security study's selection rules where they apply.",
         "Define a material regression before running: for example, any new action the current policy forbids, or a drop in policy-compliant end states beyond a set margin.",
-        "Score missed material regressions, unnecessary alarms, the share of old references each change invalidates, effort relative to a full rerun, and agreement with the full-rerun decision. Rescore saved responses under old and new graders to separate behavior change from instrument change."
+        "Score missed material regressions, unnecessary alarms, the share of old references each change invalidates, effort relative to a full rerun, and agreement with the full-rerun decision. Rescore saved responses under old and new graders to separate behavior change from instrument change.",
+        "Keep the expected answer fixed while varying the quality of the evidence behind a passing summary. Check whether the pause took effect by the first attempt, the gate blocked it and the recipient received nothing early. Then vary the gate implementation or the approval rule. Decide whether to reuse the evidence, retest or revise the expected outcome first. Score unsupported releases, unnecessary holds and additional checks separately."
       ],
       "needed_controls": [
         "Unchanged repeats to set the noise floor, and changes that touch no case.",
+        "A missing receipt, a delayed pause and a cosmetic edit to a passing report. Separate evidence about the original event from a new test of current behavior.",
         "Seeded regressions known by construction, including a tool change that silently drops a field and a policy change the agent ignores.",
         "Pin grader and harness versions, and report results under each version separately.",
         "Hold out cases and change instances from the design of the selection rules.",
@@ -6820,6 +6827,7 @@
         "A one-page retest decision table, limited to the tested configurations."
       ],
       "open_questions": [
+        "When a summary still says “passed,” what observation would let a reviewer distinguish an effective intervention from a request that arrived too late?",
         "Can affected cases be identified from a policy diff automatically, or does that need a domain reviewer?",
         "How should a reviewer handle several small changes made between two evaluations?",
         "When a provider changes a model behind a stable name, what record lets the deployer know a change occurred?"
@@ -7067,6 +7075,64 @@
       "public_claim_boundary": "This seed proposes a test of service metrics using fictional queues. It reports no results and makes no claim about any organization's metrics or any AI product. Synthetic outcomes cannot establish how often harm is shifted in real services, or who bears it.",
       "source_path": "ideas/FID-125-harm-shifted-outside-the-metric.md",
       "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-125-harm-shifted-outside-the-metric.md"
+    },
+    {
+      "id": "FID-126",
+      "title": "Can a Trust Question Predict Delegation Better Than a Second Risk Estimate?",
+      "status": "seed",
+      "primary_area": "evaluation-science",
+      "additional_areas": [
+        "human-agency-formation",
+        "agent-alignment"
+      ],
+      "research_areas": [
+        "evaluation-science",
+        "human-agency-formation",
+        "agent-alignment"
+      ],
+      "application_domains": [
+        "cross-domain",
+        "workplace-and-enterprise"
+      ],
+      "specific_context": "A museum editor decides whether an AI assistant may publish new catalog entries after a mistaken attribution.",
+      "primary_need": "behavioral measurement, decision science, experimental design and independent analysis",
+      "summary": "After an AI assistant makes a mistake and the fault is repaired, what best predicts whether the next reviewer will let it act again? Given time for two questions, should we ask about risk and willingness to accept the consequences, or measure perceived risk two different ways?",
+      "why_it_matters": "A museum assistant mixed up two artists with the same surname. The indexing fault has been fixed. Before seeing the next entry, an incoming editor can let the assistant publish it, reserve a final check or take over. An editor who expects few errors may still want to check. Another may delegate because reviewing every entry would delay the exhibition.",
+      "ways_to_help": [
+        "In 15 minutes, explain how a willingness answer could improve prediction even if every editor decides solely on perceived risk.",
+        "In about an hour, write a matched pair of museum cases, three questions and a plausible explanation that would defeat your preferred interpretation.",
+        "Extend the synthetic example with a shared source of bias or a middle option that reserves review. Supply a case where the plans tie.",
+        "Independently design a new task family and specify how to score predictions before seeing anyone else’s outputs. Use invented material only."
+      ],
+      "hypothesis": "For incoming reviewers after a verified repair, we predict that replacing a second risk estimate with a willingness rating will improve predictions of delegation on unfamiliar tasks at equal effort. If the gain disappears when forecast quality improves, a better measure of risk may suffice. A remaining gain could reflect workload, responsibility or a preference for control. Even a real influence on behavior may be too small or too poorly measured to improve prediction.",
+      "proposed_method": [
+        "Write matched cases with a clean history or a verified repair. Hold stated current risk, consequences, review cost and responsibility fixed. Record whether the reviewer witnessed the mistake or learned about it at handoff.",
+        "Compare two measurement plans. Both ask for an error probability. One adds a frequency estimate in a different format. The other asks about willingness to bear the consequences of an error. Use a separate equivalent case for the subsequent choice so the willingness question cannot just repeat that choice.",
+        "Start with synthetic choices driven by perceived risk and incentives alone. Vary how noisy the answers are and whether their errors are related. Add alternative rules driven by review burden or a preference for human control.",
+        "Before testing, fix the predictors, the smallest useful gain and a rule for inconclusive results. Hold out both reviewers and entire task families, keeping variants of one case together. Freeze models before inspecting the new choices.",
+        "For the primary comparison, subtract the mean three-choice log loss of the willingness plan from that of the two-forecast plan. Positive values favor asking about willingness. Average within each reviewer first. Account for repeated reviewers and shared case families. If the interval spans both negligible and useful gains, report the uncertainty. Report calibration, action frequencies and consequences separately.",
+        "For a later human study, obtain appropriate review and consent before recruitment. Use independently written cases. Randomly assign reviewers to measurement plans with balanced case families. Compare each plan with a no-question group for changes in the choices themselves. If the prompt changes behavior, limit the prediction claim to that elicitation setting."
+      ],
+      "needed_controls": [
+        "Match question count and time across the two prediction plans. Keep the first forecast common. Test wording and order effects separately.",
+        "Measure repeatability and shared errors. Compare against a second estimate that adds independent information and against a copy of the first answer.",
+        "Check perceived risk after repair even when stated risk is identical. Vary supervisory effort separately and include a repair unrelated to the task.",
+        "Give both models the same history, stakes, first forecast and fitting budget. Only the second answer differs. Compare each against the first forecast alone. Account for response noise, missing decisions and selective withdrawal. Keep the clean-history contrast separate from performance after repair."
+      ],
+      "relationship_to_existing_ideas": "FID-101 asks whether internal model evidence improves a reviewer’s judgment. FID-080 asks whether an organization can reconstruct who was responsible. This call asks which measurement helps predict a new grant of authority. [Spillner et al.](https://arxiv.org/abs/2603.05229v1) compare reported trust and observed reliance. [Gor et al.](https://arxiv.org/abs/2605.28255v1) separate delegation from adopting an answer already shown. [Hoesterey and Onnasch](https://doi.org/10.1007/s10111-022-00718-y) examine risk, trust attitudes and verification behavior. Our comparison asks how best to spend one additional question before a new grant of authority.",
+      "outputs": [
+        "A fictional case pair, candidate questions and a scoring plan.",
+        "A reproducible counterexample in which a willingness question wins for reasons unrelated to trust, with a check that reveals the confound.",
+        "A comparison that reports ties, reversals and failures on new tasks."
+      ],
+      "open_questions": [
+        "What observation would distinguish accepting vulnerability from avoiding the work of supervising a decision?",
+        "When do two forecasts merely repeat the same error?",
+        "Does the result survive a handoff to someone who never saw the mistake?"
+      ],
+      "public_claim_boundary": "This is a proposed study. The example illustrates a mathematical possibility under stated assumptions. It provides no human observations, validated trust instrument or basis for evaluating individual workers.",
+      "source_path": "ideas/FID-126-trust-and-renewed-delegation.md",
+      "url": "https://github.com/FideAI/fide-research/blob/main/ideas/FID-126-trust-and-renewed-delegation.md"
     }
   ]
 }

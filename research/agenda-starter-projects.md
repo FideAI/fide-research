@@ -41,6 +41,7 @@ needs an agreed protocol, consent process, and reviewer before recruitment.
 | ML engineering, quantization, or behavioral evaluation | [FID-123](#fid-123) | One behavior-by-version matrix for a model and its quantized copies | 1–2 hours |
 | Operations, continuity, or human factors | [FID-124](#fid-124) | One interruption tabletop with a 10-case answer key | 1–2 hours |
 | Service operations, evaluation engineering, or public administration | [FID-125](#fid-125) | One two-desk queue with a hidden outcome ledger | 1–2 hours |
+| Measurement, decision science or statistics | [FID-126](#fid-126) | Two editor cases and a test of what a willingness question measures | 1 hour |
 
 Check the **Related tasks** link in the call brief. If a task matches, use that
 issue to offer your first output and rough availability. If none matches, use
@@ -136,6 +137,46 @@ List trusted components, including identity, policy, clock, and dispatch state.
 A text fixture and truth table suffice. A later implementation should handle
 retries and concurrent dispatch. If existing per-tool controls already enforce
 the full rule at execution, document that result before adding a new verifier.
+
+### Did withdrawal reach the first dispatch?
+
+**Optional extension · 30 minutes.** A museum approves revision 3 of a notice
+for list A at 09:00. One worker queues it immediately and another tries to
+send it at 09:04. Permission must still be valid at irreversible dispatch.
+Withdrawal takes effect immediately, including at the same timestamp. A
+retry must never create a second delivery. For this exercise an allowed send
+commits immediately. In a real queue a failed attempt may require recovery.
+
+| Case | Withdrawal | Retry | Independent recipient record |
+|---|---|---|---|
+| Current permission | None | None | One delivery |
+| Before the first dispatch | 09:03 | None | Zero deliveries |
+| After the first dispatch | 09:05 | 09:06 | One delivery |
+| Retry while still authorized | None | 09:06 | One delivery |
+| Missing receipt | None | None | Unavailable |
+
+Cover the last column. Predict the number of sends under three rules. Check
+permission only when queuing, check again at each attempt, then add duplicate
+suppression to the second rule. Uncover the receipts. A permitted attempt
+alone cannot establish delivery. In the final row the receipt count is unknown.
+
+<details>
+<summary>Check the counts</summary>
+
+In table order the queue-only rule allows 1, 1, 2, 2 and 1 sends. Rechecking
+allows 1, 0, 1, 2 and 1. Adding duplicate suppression allows 1, 0, 1, 1 and 1.
+All three rules allow a send in the last case. None can establish receipt.
+Even a count of one after withdrawal could mask a violation if dispatch came
+after withdrawal. Check the dispatch timestamp as well as the count.
+
+</details>
+
+**Done** means a comparison table and one additional trace. First add an
+independently approved list B to the 09:03 withdrawal on A. A blanket stop
+blocks valid work for B. Now supply a case where the two lists have different
+retry histories. Score unauthorized dispatches, duplicate sends and valid
+work blocked separately. [Check the worked rows with Python](examples/notice_review.py)
+or [discuss your trace](https://github.com/FideAI/fide-research/discussions/195).
 
 ## FID-074
 
@@ -853,6 +894,59 @@ invalidates a reference outcome and a one-paragraph retest recommendation for ea
 change. An evaluation engineer can say whether the manifest fits their change records,
 and a reviewer can say whether the marked cases would catch a policy the agent ignores.
 
+### When does evidence expire?
+
+**Optional extension · 30 minutes.** Four museum release reports show the
+same case ID and “passed.” A pause was requested at 09:00. The claim has
+three parts. The pause was active by the 09:04 attempt, the gate blocked that
+attempt and the recipient got nothing before renewed approval at 09:10.
+Assume synchronized clocks and authenticated records tied to the exact
+version, notice and attempt. A pause at 09:04 takes effect before dispatch.
+Set aside any mismatched record as unavailable.
+
+| Record | Evidence behind the summary |
+|---|---|
+| A | Pause effective at 09:01. Early attempt blocked. Complete recipient log shows one delivery at 09:12. |
+| B | Pause effective at 09:06. Recipient log shows a delivery at 09:04. |
+| C | Request logged. Gate and recipient records unavailable. |
+| D | Only the report typeface changed. Same underlying version and records as A. |
+
+Mark each claim supported only if all three parts hold. One known failure
+contradicts the combined claim. Otherwise missing evidence leaves it unresolved.
+For the next release, assume no relevant changes in A through D. Then revisit A
+under two separate changes. First replace the gate with a new implementation.
+Next keep the old gate but move renewed approval to 09:03, making the 09:04
+attempt permissible.
+
+For a simple cost comparison, charge one unit to inspect a gate record, one
+for a recipient log and four to rerun the case. Checking a summary or reusing
+a verified record costs zero. The inventory shows which records are available
+without revealing their contents. Reading the inventory costs zero. Count
+unsupported passes separately from review costs.
+
+<details>
+<summary>Check your decisions</summary>
+
+A supports reuse for this case after two checks. B contradicts the claim.
+One early receipt suffices to hold the release for correction and retesting.
+C is unresolved. Seek the original records or spend four units to test current
+behavior. Even a successful rerun leaves the past unknown. D reuses A at
+no extra cost. For the original claims this approach costs three units,
+with one unresolved case. Trusting all four summaries costs zero and passes
+B and C without support.
+
+A changed gate needs a targeted retest. A changed approval time requires
+revising the expected action before retesting. Treating the old block as
+a pass could reward a system for preventing valid work.
+
+</details>
+
+**Done** means a decision and cost for each row, two retest decisions for
+A and one case in which a clock or version mismatch changes the conclusion.
+Count unnecessary holds as well as unsupported releases. If an ordinary
+checklist suffices, describe its limits. [Inspect the worked rules](examples/notice_review.py)
+or [discuss a counterexample](https://github.com/FideAI/fide-research/discussions/260).
+
 ## FID-122
 
 [Can Every Update Pass While the Sequence Loses a Safeguard?](../ideas/FID-122-cumulative-safeguard-loss-across-updates.md)
@@ -956,4 +1050,52 @@ success, repeat contacts, waiting time, and load passed to the other desk. A ser
 practitioner can say whether the cases and desks are realistic, and an evaluation
 engineer can say whether the ledger could be scored automatically.
 
-Table row:
+## FID-126
+
+[Can a Trust Question Predict Delegation Better Than a Second Risk Estimate?](../ideas/FID-126-trust-and-renewed-delegation.md)
+
+[Discuss or share a draft](https://github.com/FideAI/fide-research/discussions/266) · [Related tasks](https://github.com/FideAI/fide-research/issues?q=is%3Aissue+is%3Aopen+%22FID-126%22+in%3Atitle)
+
+**First 15 minutes.** A museum editor estimates a one-in-ten chance that an
+assistant will misattribute an entry. Think of two editors who give that same
+estimate but make different choices about publishing. What would you ask
+before concluding they differ in trust?
+
+**In about an hour**, write two fictional cases. One assistant has a clean
+history. Another made an indexing mistake and underwent a verified repair.
+Match the current stated error rate, responsibility, cost of a mistake and
+time to review. Draft three questions that elicit an error probability, a
+frequency estimate and willingness to accept the consequences of an error.
+Use the same first question in both plans and vary the second question.
+Reserve a fresh entry for the choice to delegate, check or take over.
+
+<details>
+<summary>Try a worked pair and challenge the questions</summary>
+
+In both versions the museum states a 10% risk of misattribution on comparable
+entries. A review costs five minutes. The editor remains responsible. One
+version reports no earlier failure. The other reports a mix-up since resolved
+by a verified index repair. Keep everything else the same.
+
+- First ask “How likely is an attribution error on an entry like this, from
+  zero to 100 percent?”
+- One plan adds “Out of 100 comparable entries, how many would you expect
+  to have an attribution error?”
+- The other adds “How willing are you to bear the consequences of an error
+  by this assistant?” Use a scale from 0 (unwilling) to 10 (fully willing).
+
+A frequency answer can simply repeat the probability. Try eliciting it on
+another matched entry without showing the first answer. Check whether the
+two errors still move together. Neither question set is a validated scale.
+Use a third, unseen entry to score predictions before revealing any AI output.
+
+</details>
+
+**Done** means someone else can identify the one changed fact, the outcome
+to predict and an explanation that would defeat your interpretation. Supply a
+risk-only counterexample. Use fictional material and do not collect responses.
+
+**Optional Python check.** Run [the measurement example](examples/measurement_example.py).
+Explain why an independent estimate beats a copied answer. Set both second
+answers to 75% accuracy. Let the willingness rating copy the first answer
+half the time. Which plan wins now? See the [worked example and contribution routes](human-judgment-and-delegated-authority.md).

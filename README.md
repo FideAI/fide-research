@@ -37,6 +37,14 @@ reviewer notes, credentials and internal operating plans in their owning private
 workspaces. Public artifact repositories must explain what readers can reproduce
 without access to Fide's private infrastructure.
 
+## Human judgment and delegated authority
+
+A museum corrects an attribution. Should the next editor let the assistant
+publish again? Can a queued notice still be stopped? Does the previous release
+test still apply? Explore [eight connected calls](research/human-judgment-and-delegated-authority.md)
+and try three fictional exercises on paper or with Python. No model access
+or participant data are needed.
+
 ## Mechanisms of trustworthy AI behavior
 
 We invite collaborators to investigate how model internals shape evidence use,
@@ -60,7 +68,7 @@ findings about any provider or model.
 
 ## Current Snapshot
 
-- **111 open research ideas**
+- **126 research calls**, including one paused call
 - **[GitHub Discussions for research calls](https://github.com/FideAI/fide-research/discussions/categories/research-calls)** with public starting materials and a discussion link in each brief
 - **9 research areas** organized around the question being investigated
 - **11 application domains** spanning cross-domain work and consequential settings
@@ -357,6 +365,7 @@ Can the evidence support the decision people want to make?
 | `FID-122` | Can Every Update Pass While the Sequence Loses a Safeguard? | `seed` | Cross-domain, Workplace and enterprise | [brief](ideas/FID-122-cumulative-safeguard-loss-across-updates.md) |
 | `FID-123` | Which Safety Behaviors Survive a Model Transfer? | `seed` | Cross-domain, Health and care, Public sector and civic life, Workplace and enterprise | [brief](ideas/FID-123-which-safety-behaviors-survive-model-transfer.md) |
 | `FID-125` | Can a Service Metric Move Harm Onto People It Does Not Count? | `seed` | Cross-domain, Public sector and civic life, Workplace and enterprise, Health and care | [brief](ideas/FID-125-harm-shifted-outside-the-metric.md) |
+| `FID-126` | Can a Trust Question Predict Delegation Better Than a Second Risk Estimate? | `seed` | Cross-domain, Workplace and enterprise | [brief](ideas/FID-126-trust-and-renewed-delegation.md) |
 
 ### 04 Grounding, Truthfulness, and Epistemic Integrity
 

@@ -27,6 +27,9 @@ research/
                          # Faith program map, expert validation, and stewardship
   funding-inspired-call-map.md
                          # External funding priorities that informed selected calls
+  human-judgment-and-delegated-authority.md
+                         # Program map and three fictional museum exercises
+  examples/              # Small, offline teaching examples
   independent-oversight-of-ai-agents.md
                          # Program map for evidence, access, and review of AI agents
   model-identity-and-provenance-evidence.md
@@ -35,6 +38,12 @@ research/
 templates/
   source-note.md         # Template for adding a reviewed source note
 ```
+
+## Human judgment and delegated authority
+
+[Start with a museum editor, dispatcher or release reviewer](human-judgment-and-delegated-authority.md).
+The exercises use fictional cases. To check the offline examples, run
+`python3 -B -m unittest discover -s tests` from the repository root with Python 3.10 or later.
 
 ## Source Status Vocabulary
 
